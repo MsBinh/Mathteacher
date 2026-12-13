@@ -28,6 +28,34 @@
   </script>
   <script id="MathJax-script" async
           src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    .qs-v2-tools { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .qs-mini-btn {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.35);
+      background: rgba(15,23,42,0.55); color: #f8fafc; font-size: 13px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .qs-mini-btn:hover { background: rgba(56,189,248,0.22); border-color: #38bdf8; }
+    .qs-mini-btn.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+    .qs-float-panel {
+      position: fixed; right: 16px; bottom: 76px; z-index: 950;
+      width: 310px; max-width: calc(100vw - 32px);
+      background: #0f172a; color: #f8fafc; border: 1px solid rgba(56,189,248,0.45);
+      border-radius: 14px; padding: 14px; box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .qs-float-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 800; font-size: 14px; }
+    .qs-timer-display { font-size: 38px; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; margin: 6px 0 10px; color: #38bdf8; }
+    .qs-timer-display.danger { color: #f43f5e; animation: qsPulse .6s infinite alternate; }
+    @keyframes qsPulse { from { opacity: 1; } to { opacity: 0.45; } }
+    .qs-row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+    .qs-team-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 8px; background: rgba(255,255,255,0.06); margin-bottom: 6px; }
+    .qs-team-score { font-size: 18px; font-weight: 800; color: #facc15; min-width: 36px; text-align: center; }
+    .qs-picker-result { text-align: center; font-size: 22px; font-weight: 900; color: #34d399; padding: 12px 8px; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); border-radius: 10px; margin: 8px 0; min-height: 52px; display: flex; align-items: center; justify-content: center; }
+    .qs-picker-textarea { width: 100%; background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 8px; font-size: 12px; resize: vertical; box-sizing: border-box; }
+  </style>
+
 </head>
 
 <body>
@@ -46,6 +74,15 @@
       </div>
 
       <div class="topbar__right">
+        <div class="qs-v2-tools">
+          <a href="index.html" class="qs-mini-btn" title="Về danh mục QuizSlide">🏠</a>
+          <button type="button" class="qs-mini-btn" id="btn-font-dec" title="Thu nhỏ chữ">A-</button>
+          <button type="button" class="qs-mini-btn" id="btn-font-inc" title="Phóng to chữ cho Tivi">A+</button>
+          <button type="button" class="qs-mini-btn" id="btn-timer-panel" title="Đồng hồ bấm giờ câu hỏi">⏱️ Giờ</button>
+          <button type="button" class="qs-mini-btn" id="btn-team-panel" title="Bảng điểm thi đua 4 tổ">🏆 Tổ</button>
+          <button type="button" class="qs-mini-btn" id="btn-picker-panel" title="Gọi học sinh ngẫu nhiên">🎲 Gọi HS</button>
+          <button type="button" class="qs-mini-btn" id="btn-fullscreen" title="Toàn màn hình (F)">⛶</button>
+        </div>
         <span class="chip chip--student" id="student-chip" title="Mã học sinh"></span>
         <span class="chip chip--counter" id="counter" aria-live="polite">1 / 1</span>
         <button type="button" class="btn btn--ghost" id="btn-solution"
@@ -85,6 +122,42 @@
         <button type="button" class="btn btn--primary" data-close-modal>Đóng</button>
       </div>
     </div>
+  </div>
+
+  
+  <!-- PANEL: ĐỒNG HỒ BẤM GIỜ -->
+  <div id="qs-panel-timer" class="qs-float-panel" hidden>
+    <div class="qs-float-head"><span>⏱️ Đồng hồ bấm giờ câu hỏi</span><button type="button" class="qs-mini-btn" onclick="document.getElementById('qs-panel-timer').hidden=true">✕</button></div>
+    <div id="qs-timer-disp" class="qs-timer-display">01:00</div>
+    <div class="qs-row" style="margin-bottom:8px;">
+      <button type="button" class="qs-mini-btn" data-tsec="30">30s</button>
+      <button type="button" class="qs-mini-btn" data-tsec="60">60s</button>
+      <button type="button" class="qs-mini-btn" data-tsec="90">90s</button>
+      <button type="button" class="qs-mini-btn" data-tsec="120">2p</button>
+    </div>
+    <div class="qs-row">
+      <button type="button" class="qs-mini-btn active" id="qs-timer-toggle">▶ Bắt đầu</button>
+      <button type="button" class="qs-mini-btn" id="qs-timer-reset">↺ Đặt lại</button>
+    </div>
+  </div>
+
+  <!-- PANEL: BẢNG ĐIỂM 4 TỔ -->
+  <div id="qs-panel-team" class="qs-float-panel" hidden>
+    <div class="qs-float-head"><span>🏆 Bảng điểm thi đua lớp</span><button type="button" class="qs-mini-btn" onclick="document.getElementById('qs-panel-team').hidden=true">✕</button></div>
+    <div id="qs-team-list"></div>
+    <div class="qs-row" style="margin-top:8px;">
+      <button type="button" class="qs-mini-btn" id="qs-team-reset">↺ Đặt lại 0 điểm</button>
+    </div>
+  </div>
+
+  <!-- PANEL: GỌI HỌC SINH NGẪU NHIÊN -->
+  <div id="qs-panel-picker" class="qs-float-panel" hidden>
+    <div class="qs-float-head"><span>🎲 Gọi học sinh ngẫu nhiên</span><button type="button" class="qs-mini-btn" onclick="document.getElementById('qs-panel-picker').hidden=true">✕</button></div>
+    <div id="qs-picker-res" class="qs-picker-result">Bấm Quay để chọn</div>
+    <div class="qs-row" style="margin-bottom:8px;">
+      <button type="button" class="qs-mini-btn active" id="qs-picker-spin">🎯 Quay chọn HS</button>
+    </div>
+    <textarea id="qs-picker-names" class="qs-picker-textarea" rows="4" placeholder="Mỗi dòng 1 tên học sinh (tự lưu cho các tiết sau)..."></textarea>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -285,6 +358,162 @@
     flushPendingResults().then(function (n) {
       if (n > 0) showToast('📤 Đã đồng bộ ' + n + ' bài làm tồn đọng.', 'success');
     });
+
+    /* ---------- 10. Công cụ lớp học v2 (Timer, Điểm tổ, Gọi HS, Cỡ chữ Tivi, Fullscreen) ---------- */
+    (function initClassroomTools() {
+      // Zoom A-/A+
+      let zoomPct = parseInt(localStorage.getItem('qs_stage_zoom') || '100', 10);
+      function applyZoom() {
+        dom.stage.style.fontSize = zoomPct + '%';
+        localStorage.setItem('qs_stage_zoom', String(zoomPct));
+      }
+      applyZoom();
+      $('btn-font-dec').addEventListener('click', () => { zoomPct = Math.max(80, zoomPct - 10); applyZoom(); showToast('Cỡ chữ: ' + zoomPct + '%'); });
+      $('btn-font-inc').addEventListener('click', () => { zoomPct = Math.min(160, zoomPct + 10); applyZoom(); showToast('Cỡ chữ: ' + zoomPct + '%'); });
+
+      // Fullscreen
+      $('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'f' || e.key === 'F') {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+          else document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Toggle floating panels cleanly (only one open at a time)
+      const panels = ['qs-panel-timer', 'qs-panel-team', 'qs-panel-picker'];
+      function togglePanel(id) {
+        panels.forEach(p => {
+          const el = $(p);
+          if (p === id) el.hidden = !el.hidden;
+          else el.hidden = true;
+        });
+      }
+      $('btn-timer-panel').addEventListener('click', () => togglePanel('qs-panel-timer'));
+      $('btn-team-panel').addEventListener('click', () => togglePanel('qs-panel-team'));
+      $('btn-picker-panel').addEventListener('click', () => togglePanel('qs-panel-picker'));
+
+      // Beep helper (100% offline Web Audio)
+      function playBeep(freq = 880, dur = 0.25) {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.frequency.value = freq;
+          gain.gain.value = 0.15;
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      // Timer
+      let timerBase = 60, timerLeft = 60, timerId = null;
+      const disp = $('qs-timer-disp');
+      const btnToggle = $('qs-timer-toggle');
+      function renderTimer() {
+        const m = String(Math.floor(timerLeft / 60)).padStart(2, '0');
+        const s = String(timerLeft % 60).padStart(2, '0');
+        disp.textContent = m + ':' + s;
+        disp.classList.toggle('danger', timerLeft <= 10 && timerLeft > 0);
+      }
+      function stopTimer() {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        btnToggle.textContent = '▶ Bắt đầu';
+      }
+      document.querySelectorAll('[data-tsec]').forEach(b => {
+        b.addEventListener('click', () => {
+          stopTimer();
+          timerBase = parseInt(b.dataset.tsec, 10);
+          timerLeft = timerBase;
+          renderTimer();
+        });
+      });
+      btnToggle.addEventListener('click', () => {
+        if (timerId) { stopTimer(); return; }
+        if (timerLeft <= 0) timerLeft = timerBase;
+        btnToggle.textContent = '⏸ Tạm dừng';
+        timerId = setInterval(() => {
+          timerLeft--;
+          renderTimer();
+          if (timerLeft <= 3 && timerLeft > 0) playBeep(660, 0.12);
+          if (timerLeft <= 0) {
+            stopTimer();
+            playBeep(1040, 0.45);
+            showToast('⏰ Hết giờ trả lời câu hỏi!', 'warning', 3000);
+          }
+        }, 1000);
+      });
+      $('qs-timer-reset').addEventListener('click', () => { stopTimer(); timerLeft = timerBase; renderTimer(); });
+      renderTimer();
+
+      // Team Scoreboard
+      let teams = JSON.parse(localStorage.getItem('qs_team_scores') || 'null') || [
+        { name: 'Tổ 1', score: 0 }, { name: 'Tổ 2', score: 0 },
+        { name: 'Tổ 3', score: 0 }, { name: 'Tổ 4', score: 0 }
+      ];
+      function renderTeams() {
+        localStorage.setItem('qs_team_scores', JSON.stringify(teams));
+        $('qs-team-list').innerHTML = teams.map((t, i) =>
+          '<div class="qs-team-row">' +
+            '<strong>' + t.name + '</strong>' +
+            '<div style="display:flex;align-items:center;gap:6px;">' +
+              '<button type="button" class="qs-mini-btn" data-tidx="' + i + '" data-tdelta="-5">-5</button>' +
+              '<span class="qs-team-score">' + t.score + '</span>' +
+              '<button type="button" class="qs-mini-btn active" data-tidx="' + i + '" data-tdelta="10">+10</button>' +
+            '</div>' +
+          '</div>'
+        ).join('');
+        $('qs-team-list').querySelectorAll('[data-tidx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.tidx, 10);
+            const delta = parseInt(btn.dataset.tdelta, 10);
+            teams[idx].score = Math.max(0, teams[idx].score + delta);
+            if (delta > 0) playBeep(780, 0.12);
+            renderTeams();
+          });
+        });
+      }
+      $('qs-team-reset').addEventListener('click', () => {
+        teams.forEach(t => t.score = 0);
+        renderTeams();
+        showToast('Đã đặt lại điểm 4 tổ về 0');
+      });
+      renderTeams();
+
+      // Random Student Picker (auto-loads from LMS demo/saved students if empty)
+      const namesEl = $('qs-picker-names');
+      let savedNames = localStorage.getItem('qs_student_roster') || '';
+      if (!savedNames) {
+        try {
+          const lmsDemo = JSON.parse(localStorage.getItem('mathhub_lms_demo_db_v3') || 'null');
+          if (lmsDemo && lmsDemo.users) {
+            savedNames = lmsDemo.users.filter(u => u.role === 'student').map(u => u.full_name).join('\n');
+          }
+        } catch (e) {}
+      }
+      namesEl.value = savedNames || 'Nguyễn Minh An\nTrần Thảo My\nLê Hoàng Nam\nPhạm Quốc Bảo';
+      namesEl.addEventListener('input', () => localStorage.setItem('qs_student_roster', namesEl.value));
+      $('qs-picker-spin').addEventListener('click', () => {
+        const list = namesEl.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        if (!list.length) return showToast('Vui lòng nhập danh sách học sinh', 'warning');
+        const resEl = $('qs-picker-res');
+        let ticks = 0;
+        const spin = setInterval(() => {
+          resEl.textContent = list[Math.floor(Math.random() * list.length)];
+          ticks++;
+          if (ticks > 14) {
+            clearInterval(spin);
+            playBeep(920, 0.2);
+          }
+        }, 65);
+      });
+    })();
+
   </script>
 </body>
 </html>

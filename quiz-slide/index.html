@@ -1125,11 +1125,13 @@
         </span>
       </a>
 
-      <div class="header__actions">
-        <a href="slide.html?examId=K12/B1_1" class="header__link header__link--accent">
-          <span class="header__link-icon" aria-hidden="true">▶</span>
-          <span>Mở đề mẫu</span>
-        </a>
+      <div class="header__actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <a href="../index.html" class="header__link" style="padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);font-size:13px;font-weight:600;">🏠 Trang chủ</a>
+        <a href="../lms.html" class="header__link" style="padding:8px 12px;border-radius:10px;border:1px solid rgba(16,185,129,0.4);background:rgba(16,185,129,0.14);font-size:13px;font-weight:700;color:#6ee7b7;">🎓 LMS Lớp học Số</a>
+        <button type="button" id="btn-open-quick-import" class="header__link header__link--accent" style="cursor:pointer;">
+          <span class="header__link-icon" aria-hidden="true">📥</span>
+          <span>Nhập đề LMS / 5 cột</span>
+        </button>
       </div>
     </div>
   </header>
@@ -1208,69 +1210,45 @@
               <p class="section__subtitle">Đề minh hoạ 3 loại câu hỏi — dùng để làm quen giao diện</p>
             </div>
           </div>
-          <span class="section__count" data-count-for="featured">3 đề</span>
+          <span class="section__count" data-count-for="featured">2 bộ đề sẵn có</span>
         </div>
 
         <div class="exam-grid" data-grid="featured">
 
           <a href="slide.html?examId=sample-exam"
              class="exam-card exam-card--featured"
-             data-search="đề mẫu 3 loại câu hỏi trắc nghiệm đúng sai trả lời ngắn">
+             data-search="đề mẫu 3 loại câu hỏi trắc nghiệm đúng sai trả lời ngắn sample-exam">
             <div class="exam-card__head">
               <span class="badge badge--sample">Đề mẫu</span>
               <span class="exam-card__code">sample-exam</span>
             </div>
-            <h3 class="exam-card__title">Đề mẫu — 3 loại câu hỏi</h3>
+            <h3 class="exam-card__title">Đề mẫu — 3 loại câu hỏi chuẩn 2025</h3>
             <p class="exam-card__desc">
-              Minh hoạ đầy đủ cả trắc nghiệm 4 lựa chọn, Đúng/Sai và trả lời ngắn.
-              Thích hợp để giáo viên dạo thử giao diện.
+              Minh hoạ đầy đủ trắc nghiệm 4 lựa chọn, Đúng/Sai và trả lời ngắn để giáo viên kiểm tra nhanh giao diện trình chiếu.
             </p>
             <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>10 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>60 phút</span>
-              <span class="meta-item"><span class="meta-item__icon">🎯</span>3 loại</span>
+              <span class="meta-item"><span class="meta-item__icon">📝</span>Đủ 3 phần</span>
+              <span class="meta-item"><span class="meta-item__icon">⏱️</span>Offline 100%</span>
             </div>
             <span class="exam-card__cta" aria-hidden="true">
               <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </span>
           </a>
 
-          <a href="slide.html?examId=K12/GK1"
+          <a href="slide.html?examId=K12/B_1"
              class="exam-card exam-card--featured"
-             data-search="đề mẫu giữa kỳ 1 khối 12 giải tích đạo hàm">
+             data-search="khối 12 bài 1 ứng dụng đạo hàm khảo sát hàm số K12/B_1">
             <div class="exam-card__head">
-              <span class="badge badge--sample">Đề mẫu</span>
-              <span class="exam-card__code">K12/GK1</span>
+              <span class="badge badge--lesson">Khối 12</span>
+              <span class="exam-card__code">K12/B_1</span>
             </div>
-            <h3 class="exam-card__title">Đề giữa kỳ 1 — Khối 12</h3>
+            <h3 class="exam-card__title">Toán 12 — Bài 1 (Dữ liệu chính thức)</h3>
             <p class="exam-card__desc">
-              Bản mẫu đề giữa học kỳ 1 khối 12: ứng dụng đạo hàm, khảo sát hàm số.
+              Bộ câu hỏi trình chiếu lớp 12 có sẵn hình ảnh minh hoạ, hỗ trợ đồng hồ đếm ngược, bảng điểm nhóm và chọn học sinh ngẫu nhiên.
             </p>
             <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>20 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>45 phút</span>
               <span class="meta-item"><span class="meta-item__icon">🎓</span>Khối 12</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K11/GK1"
-             class="exam-card exam-card--featured"
-             data-search="đề mẫu giữa kỳ 1 khối 11 lượng giác">
-            <div class="exam-card__head">
-              <span class="badge badge--sample">Đề mẫu</span>
-              <span class="exam-card__code">K11/GK1</span>
-            </div>
-            <h3 class="exam-card__title">Đề giữa kỳ 1 — Khối 11</h3>
-            <p class="exam-card__desc">
-              Bản mẫu đề giữa học kỳ 1 khối 11: hàm số lượng giác, phương trình lượng giác.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>20 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>45 phút</span>
-              <span class="meta-item"><span class="meta-item__icon">🎓</span>Khối 11</span>
+              <span class="meta-item"><span class="meta-item__icon">🖼️</span>Có hình vẽ</span>
             </div>
             <span class="exam-card__cta" aria-hidden="true">
               <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1278,434 +1256,6 @@
           </a>
 
         </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         KHỐI 12
-         ============================================================ -->
-    <section class="section" id="k12">
-      <div class="container">
-        <div class="section__head">
-          <div class="section__title-wrap">
-            <span class="section__icon section__icon--12" aria-hidden="true">🎓</span>
-            <div>
-              <h2 class="section__title">Khối 12</h2>
-              <p class="section__subtitle">Giải tích &amp; Hình học — Ứng dụng đạo hàm, mũ-logarit, số phức…</p>
-            </div>
-          </div>
-          <span class="section__count" data-count-for="k12">6 đề</span>
-        </div>
-
-        <div class="exam-grid" data-grid="k12">
-
-          <a href="slide.html?examId=K12/B1_1"
-             class="exam-card"
-             data-search="khối 12 bài 1 ứng dụng đạo hàm tính đơn điệu cực trị">
-            <div class="exam-card__head">
-              <span class="badge badge--lesson">Bài học</span>
-              <span class="exam-card__code">K12/B1_1</span>
-            </div>
-            <h3 class="exam-card__title">Ứng dụng đạo hàm — Tính đơn điệu &amp; Cực trị</h3>
-            <p class="exam-card__desc">
-              Xét chiều biến thiên và tìm cực trị của hàm số bằng dấu đạo hàm cấp một.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>15 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>30 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K12/B1_2"
-             class="exam-card"
-             data-search="khối 12 bài 1 ứng dụng đạo hàm GTLN GTNN tiệm cận">
-            <div class="exam-card__head">
-              <span class="badge badge--lesson">Bài học</span>
-              <span class="exam-card__code">K12/B1_2</span>
-            </div>
-            <h3 class="exam-card__title">Ứng dụng đạo hàm — GTLN, GTNN &amp; Tiệm cận</h3>
-            <p class="exam-card__desc">
-              Tìm giá trị lớn nhất, nhỏ nhất trên khoảng/đoạn và xác định tiệm cận của đồ thị.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>15 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>30 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K12/B2_1"
-             class="exam-card"
-             data-search="khối 12 bài 2 hàm số mũ lũy thừa logarit">
-            <div class="exam-card__head">
-              <span class="badge badge--lesson">Bài học</span>
-              <span class="exam-card__code">K12/B2_1</span>
-            </div>
-            <h3 class="exam-card__title">Hàm số mũ — Lũy thừa &amp; Logarit</h3>
-            <p class="exam-card__desc">
-              Công thức lũy thừa, logarit và các phép biến đổi cơ bản.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>15 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>30 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K12/B2_2"
-             class="exam-card"
-             data-search="khối 12 bài 2 phương trình bất phương trình mũ logarit">
-            <div class="exam-card__head">
-              <span class="badge badge--lesson">Bài học</span>
-              <span class="exam-card__code">K12/B2_2</span>
-            </div>
-            <h3 class="exam-card__title">Phương trình &amp; Bất phương trình mũ — logarit</h3>
-            <p class="exam-card__desc">
-              Giải phương trình, bất phương trình mũ và logarit bằng nhiều phương pháp.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>15 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>30 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K12/GK1"
-             class="exam-card"
-             data-search="khối 12 giữa kỳ 1 tổng hợp chương 1">
-            <div class="exam-card__head">
-              <span class="badge badge--midterm">Giữa kỳ</span>
-              <span class="exam-card__code">K12/GK1</span>
-            </div>
-            <h3 class="exam-card__title">Đề giữa học kỳ 1 — Tổng hợp Chương 1</h3>
-            <p class="exam-card__desc">
-              Ôn tập tổng hợp ứng dụng đạo hàm: khảo sát, cực trị, tương giao, tiếp tuyến.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>25 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>45 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K12/CK1"
-             class="exam-card"
-             data-search="khối 12 cuối kỳ 1 tổng hợp chương 1 2">
-            <div class="exam-card__head">
-              <span class="badge badge--final">Cuối kỳ</span>
-              <span class="exam-card__code">K12/CK1</span>
-            </div>
-            <h3 class="exam-card__title">Đề cuối học kỳ 1 — Chương 1 &amp; 2</h3>
-            <p class="exam-card__desc">
-              Đề tổng hợp cuối học kỳ 1: ứng dụng đạo hàm và hàm số mũ — logarit.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>35 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>60 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         KHỐI 11
-         ============================================================ -->
-         <!--
-    <section class="section" id="k11">
-      <div class="container">
-        <div class="section__head">
-          <div class="section__title-wrap">
-            <span class="section__icon section__icon--11" aria-hidden="true">📐</span>
-            <div>
-              <h2 class="section__title">Khối 11</h2>
-              <p class="section__subtitle">Lượng giác &amp; Tổ hợp — Xác suất, dãy số, giới hạn…</p>
-            </div>
-          </div>
-          <span class="section__count" data-count-for="k11">6 đề</span>
-        </div>
-
-        <div class="exam-grid" data-grid="k11">
-
-          <a href="slide.html?examId=K11/B1_1"
-             class="exam-card"
-             data-search="khối 11 bài 1 lượng giác công thức phương trình">
-            <div class="exam-card__head">
-              <span class="badge badge--lesson">Bài học</span>
-              <span class="exam-card__code">K11/B1_1</span>
-            </div>
-            <h3 class="exam-card__title">Lượng giác — Công thức &amp; Phương trình</h3>
-            <p class="exam-card__desc">
-              Công thức lượng giác cơ bản và phương pháp giải phương trình lượng giác thường gặp.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>15 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>30 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K11/B1_2"
-             class="exam-card"
-             data-search="khối 11 bài 1 lượng giác hàm số đồ thị">
-            <div class="exam-card__head">
-              <span class="badge badge--lesson">Bài học</span>
-              <span class="exam-card__code">K11/B1_2</span>
-            </div>
-            <h3 class="exam-card__title">Lượng giác — Hàm số &amp; Đồ thị</h3>
-            <p class="exam-card__desc">
-              Khảo sát hàm số lượng giác sin, cos, tan, cot và đồ thị tương ứng.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>15 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>30 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K11/B2_1"
-             class="exam-card"
-             data-search="khối 11 bài 2 tổ hợp xác suất quy tắc đếm">
-            <div class="exam-card__head">
-              <span class="badge badge--lesson">Bài học</span>
-              <span class="exam-card__code">K11/B2_1</span>
-            </div>
-            <h3 class="exam-card__title">Tổ hợp — Xác suất: Quy tắc đếm</h3>
-            <p class="exam-card__desc">
-              Quy tắc cộng, quy tắc nhân, hoán vị, chỉnh hợp và tổ hợp.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>15 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>30 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K11/B2_2"
-             class="exam-card"
-             data-search="khối 11 bài 2 tổ hợp nhị thức newton xác suất">
-            <div class="exam-card__head">
-              <span class="badge badge--lesson">Bài học</span>
-              <span class="exam-card__code">K11/B2_2</span>
-            </div>
-            <h3 class="exam-card__title">Tổ hợp — Nhị thức Newton &amp; Xác suất</h3>
-            <p class="exam-card__desc">
-              Khai triển nhị thức Newton và các bài toán xác suất cổ điển.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>15 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>30 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K11/GK1"
-             class="exam-card"
-             data-search="khối 11 giữa kỳ 1 lượng giác">
-            <div class="exam-card__head">
-              <span class="badge badge--midterm">Giữa kỳ</span>
-              <span class="exam-card__code">K11/GK1</span>
-            </div>
-            <h3 class="exam-card__title">Đề giữa học kỳ 1 — Lượng giác</h3>
-            <p class="exam-card__desc">
-              Ôn tập tổng hợp chương lượng giác: công thức, phương trình, hàm số.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>25 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>45 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K11/CK1"
-             class="exam-card"
-             data-search="khối 11 cuối kỳ 1 tổng hợp lượng giác tổ hợp">
-            <div class="exam-card__head">
-              <span class="badge badge--final">Cuối kỳ</span>
-              <span class="exam-card__code">K11/CK1</span>
-            </div>
-            <h3 class="exam-card__title">Đề cuối học kỳ 1 — Tổng hợp</h3>
-            <p class="exam-card__desc">
-              Đề tổng hợp cuối học kỳ 1: lượng giác, tổ hợp và xác suất.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>35 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>60 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-        </div>
-      </div>
-    </section> -->
-
-    <!-- ============================================================
-         KHỐI 10
-         ============================================================ -->
-    <section class="section" id="k10">
-      <div class="container">
-        <div class="section__head">
-          <div class="section__title-wrap">
-            <span class="section__icon section__icon--10" aria-hidden="true">📊</span>
-            <div>
-              <h2 class="section__title">Khối 10</h2>
-              <p class="section__subtitle">Mệnh đề, tập hợp, bất phương trình, hàm số bậc hai…</p>
-            </div>
-          </div>
-          <span class="section__count" data-count-for="k10">6 đề</span>
-        </div>
-     <!--
-        <div class="exam-grid" data-grid="k10">
-
-          <a href="slide.html?examId=K10/B1_1"
-             class="exam-card"
-             data-search="khối 10 bài 1 mệnh đề tập hợp">
-            <div class="exam-card__head">
-              <span class="badge badge--lesson">Bài học</span>
-              <span class="exam-card__code">K10/B1_1</span>
-            </div>
-            <h3 class="exam-card__title">Mệnh đề — Tập hợp</h3>
-            <p class="exam-card__desc">
-              Mệnh đề, phủ định, kéo theo, tương đương và các phép toán trên tập hợp.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>15 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>30 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K10/B1_2"
-             class="exam-card"
-             data-search="khối 10 bài 1 bất phương trình bậc nhất hai ẩn">
-            <div class="exam-card__head">
-              <span class="badge badge--lesson">Bài học</span>
-              <span class="exam-card__code">K10/B1_2</span>
-            </div>
-            <h3 class="exam-card__title">Bất phương trình bậc nhất hai ẩn</h3>
-            <p class="exam-card__desc">
-              Biểu diễn miền nghiệm và bài toán tối ưu đơn giản.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>15 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>30 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K10/B2_1"
-             class="exam-card"
-             data-search="khối 10 bài 2 hàm số đồ thị">
-            <div class="exam-card__head">
-              <span class="badge badge--lesson">Bài học</span>
-              <span class="exam-card__code">K10/B2_1</span>
-            </div>
-            <h3 class="exam-card__title">Hàm số &amp; Đồ thị</h3>
-            <p class="exam-card__desc">
-              Khái niệm hàm số, tập xác định, tính đồng biến — nghịch biến, đồ thị.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>15 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>30 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K10/B2_2"
-             class="exam-card"
-             data-search="khối 10 bài 2 hàm số bậc hai parabol">
-            <div class="exam-card__head">
-              <span class="badge badge--lesson">Bài học</span>
-              <span class="exam-card__code">K10/B2_2</span>
-            </div>
-            <h3 class="exam-card__title">Hàm số bậc hai</h3>
-            <p class="exam-card__desc">
-              Khảo sát và vẽ parabol, tìm đỉnh, trục đối xứng và giá trị lớn nhất — nhỏ nhất.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>15 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>30 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K10/GK1"
-             class="exam-card"
-             data-search="khối 10 giữa kỳ 1 mệnh đề tập hợp">
-            <div class="exam-card__head">
-              <span class="badge badge--midterm">Giữa kỳ</span>
-              <span class="exam-card__code">K10/GK1</span>
-            </div>
-            <h3 class="exam-card__title">Đề giữa học kỳ 1 — Mệnh đề &amp; Tập hợp</h3>
-            <p class="exam-card__desc">
-              Ôn tập tổng hợp mệnh đề, tập hợp và các phép toán liên quan.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>25 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>45 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-          <a href="slide.html?examId=K10/CK1"
-             class="exam-card"
-             data-search="khối 10 cuối kỳ 1 tổng hợp hàm số">
-            <div class="exam-card__head">
-              <span class="badge badge--final">Cuối kỳ</span>
-              <span class="exam-card__code">K10/CK1</span>
-            </div>
-            <h3 class="exam-card__title">Đề cuối học kỳ 1 — Tổng hợp</h3>
-            <p class="exam-card__desc">
-              Đề tổng hợp cuối học kỳ 1: mệnh đề, tập hợp, bất phương trình và hàm số.
-            </p>
-            <div class="exam-card__meta">
-              <span class="meta-item"><span class="meta-item__icon">📝</span>35 câu</span>
-              <span class="meta-item"><span class="meta-item__icon">⏱️</span>60 phút</span>
-            </div>
-            <span class="exam-card__cta" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </a>
-
-        </div>
-    -->
       </div>
     </section>
 
@@ -1927,6 +1477,116 @@
          --------------------------------------------------------- */
       updateSectionCounts();
 
+    })();
+  </script>
+
+
+  <!-- MODAL NHẬP ĐỀ NHANH TỪ LMS / JSON / 5 CỘT -->
+  <div id="qsImportModal" style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(2,6,23,0.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;">
+    <div style="width:100%;max-width:740px;max-height:90vh;overflow-y:auto;background:#0f172a;border:1px solid rgba(99,102,241,0.5);border-radius:18px;padding:22px;color:#f1f5f9;box-shadow:0 25px 60px rgba(0,0,0,0.65);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="font-size:18px;font-weight:800;">📥 Nhập nhanh bộ đề để trình chiếu (Chuẩn LMS / 5 cột / JSON)</h2>
+        <button type="button" onclick="document.getElementById('qsImportModal').style.display='none'" style="padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.1);color:#fff;font-weight:700;">✕</button>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label style="display:block;font-size:13px;color:#cbd5e1;margin-bottom:4px;">Tên bộ đề trình chiếu</label>
+        <input id="qsImpTitle" type="text" value="Đề trình chiếu lớp học" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#1e293b;color:#fff;font-size:14px;" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label style="display:block;font-size:13px;color:#cbd5e1;margin-bottom:4px;">Cách 1: Dán bảng 5 cột từ Excel/Sheets (hoặc dán thẳng JSON QuizSlide / LMS)</label>
+        <div style="font-size:12px;color:#94a3b8;margin-bottom:6px;">Cột 5 dòng chuẩn: <code>Nội dung câu hỏi [Tab] choice/short [Tab] Đáp án đúng [Tab] Phương án A;B;C;D [Tab] Lời giải</code></div>
+        <textarea id="qsImpText" rows="7" placeholder="Tính đạo hàm của $y=x^3$&#9;choice&#9;A&#9;$3x^2$;$x^2$;$3x$;$x^3$&#9;Áp dụng $(x^n)'=nx^{n-1}$&#10;Nghiệm của phương trình $2x-6=0$ là&#9;short&#9;3&#9;&#9;Ta có $2x=6 \Rightarrow x=3$" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#1e293b;color:#f8fafc;font-family:monospace;font-size:12px;"></textarea>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;">
+        <label style="padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);font-size:13px;cursor:pointer;">
+          📂 Hoặc chọn tệp .json từ máy
+          <input type="file" id="qsImpFile" accept=".json,application/json" style="display:none;" />
+        </label>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="qsImpLaunchBtn" style="padding:10px 18px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;font-weight:800;font-size:14px;">▶ Trình chiếu ngay</button>
+        </div>
+      </div>
+      <div id="qsSavedCustomList" style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);font-size:13px;"></div>
+    </div>
+  </div>
+  <script>
+    (function initQuickImport() {
+      const modal = document.getElementById('qsImportModal');
+      const openBtn = document.getElementById('btn-open-quick-import');
+      const fileInp = document.getElementById('qsImpFile');
+      const textInp = document.getElementById('qsImpText');
+      const titleInp = document.getElementById('qsImpTitle');
+      const savedBox = document.getElementById('qsSavedCustomList');
+      if (!modal || !openBtn) return;
+
+      function renderSavedDecks() {
+        const list = JSON.parse(localStorage.getItem('quizslide_custom_index') || '[]');
+        if (!list.length) { savedBox.innerHTML = '<span style="color:#94a3b8;">Chưa có đề tự nhập nào được lưu gần đây.</span>'; return; }
+        savedBox.innerHTML = '<div style="margin-bottom:6px;font-weight:700;color:#cbd5e1;">🕒 Đề tự nhập gần đây (bấm để trình chiếu lại):</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+          list.map(d => '<a href="slide.html?examId=' + encodeURIComponent(d.id) + '" style="padding:6px 12px;border-radius:8px;background:rgba(99,102,241,0.2);border:1px solid rgba(99,102,241,0.45);color:#e0e7ff;font-weight:600;">▶ ' + d.title + ' (' + d.count + ' câu)</a>').join('') +
+          '</div>';
+      }
+
+      openBtn.addEventListener('click', () => { renderSavedDecks(); modal.style.display = 'flex'; });
+      fileInp.addEventListener('change', () => {
+        const f = fileInp.files && fileInp.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => { textInp.value = ev.target.result || ''; if (!titleInp.value || titleInp.value === 'Đề trình chiếu lớp học') titleInp.value = f.name.replace(/\.json$/i, ''); };
+        r.readAsText(f, 'utf-8');
+      });
+
+      function parseInputToExam(raw, title) {
+        const trimmed = (raw || '').trim();
+        if (!trimmed) throw new Error('Vui lòng dán bảng 5 cột hoặc chọn tệp JSON.');
+        if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+          const parsed = JSON.parse(trimmed);
+          if (parsed && Array.isArray(parsed.questions) && parsed.questions.length) {
+            // Convert LMS questions if using {text, kind, key, opt}
+            const qs = parsed.questions.map((q, i) => {
+              if (q.content && q.type) return q;
+              const k = (q.kind || 'choice').toLowerCase();
+              if (k === 'short') return { id: q.id || ('q'+(i+1)), type: 'short_answer', content: q.text || ('Câu '+(i+1)), answer: String(q.key || ''), explanation: q.explanation || '' };
+              const opts = (q.opt || ['A','B','C','D']).map((o, oi) => ({ key: String.fromCharCode(65+oi), content: String(o) }));
+              return { id: q.id || ('q'+(i+1)), type: 'single', content: q.text || ('Câu '+(i+1)), options: opts, answer: String(q.key || 'A').toUpperCase(), explanation: q.explanation || '' };
+            });
+            return { id: 'custom_' + Date.now(), title: parsed.title || title, subject: 'Toán', questions: qs };
+          }
+        }
+        // Parse 5-column TSV / pipe-separated lines
+        const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const questions = lines.map((line, i) => {
+          const cols = line.includes('\t') ? line.split('\t') : line.split('|');
+          const content = (cols[0] || '').trim();
+          const kind = (cols[1] || 'choice').trim().toLowerCase();
+          const ans = (cols[2] || 'A').trim();
+          const optsRaw = (cols[3] || '').trim();
+          const exp = (cols[4] || '').trim();
+          if (kind === 'short' || kind === 'short_answer' || kind === 'tln') {
+            return { id: 'q' + (i + 1), type: 'short_answer', content, answer: ans, explanation: exp };
+          }
+          const optsList = optsRaw ? optsRaw.split(';').map(s => s.trim()).filter(Boolean) : ['Đáp án A', 'Đáp án B', 'Đáp án C', 'Đáp án D'];
+          const options = optsList.map((o, oi) => ({ key: String.fromCharCode(65 + oi), content: o }));
+          return { id: 'q' + (i + 1), type: 'single', content, options, answer: ans.toUpperCase(), explanation: exp };
+        }).filter(q => q.content);
+        if (!questions.length) throw new Error('Không phân tích được câu hỏi nào.');
+        return { id: 'custom_' + Date.now(), title: title || 'Đề trình chiếu nhanh', subject: 'Toán', questions };
+      }
+
+      document.getElementById('qsImpLaunchBtn').addEventListener('click', () => {
+        try {
+          const exam = parseInputToExam(textInp.value, titleInp.value.trim());
+          localStorage.setItem('quizslide_exam_' + exam.id, JSON.stringify(exam));
+          localStorage.setItem('quizslide_custom_exam', JSON.stringify(exam));
+          const list = JSON.parse(localStorage.getItem('quizslide_custom_index') || '[]');
+          list.unshift({ id: exam.id, title: exam.title, count: exam.questions.length });
+          localStorage.setItem('quizslide_custom_index', JSON.stringify(list.slice(0, 8)));
+          window.location.href = 'slide.html?examId=' + encodeURIComponent(exam.id);
+        } catch (err) {
+          alert('Lỗi định dạng đề: ' + err.message);
+        }
+      });
     })();
   </script>
 

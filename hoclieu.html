@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Học Liệu Số — NTB DIGITAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --navy: #0f2544;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 37, 68, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 37, 68, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Top Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 4px 16px rgba(15, 37, 68, 0.18);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+    }
+    .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand small { display: block; font-size: 11.5px; color: #93c5fd; font-weight: 500; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #047857; }
+    .btn-ghost-dark {
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      border-color: rgba(255,255,255,0.16);
+    }
+    .btn-ghost-dark:hover { background: rgba(255,255,255,0.18); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--surface-soft); border-color: #cbd5e1; }
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-danger-soft:hover { background: #fee2e2; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
+    .sync-dot.online { background: #22c55e; }
+
+    /* TOANMATH-style Category Strip */
+    .cat-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .cat-strip-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .cat-tab {
+      padding: 12px 15px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      border: none;
+      background: transparent;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .cat-tab:hover { color: var(--primary); }
+    .cat-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .cat-badge {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .cat-tab.active .cat-badge {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Search & Filter Bar */
+    .filter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      align-items: center;
+    }
+    .filter-select {
+      width: 100%;
+      padding: 8.5px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+    }
+    .filter-select:focus { border-color: var(--primary); background: #fff; }
+    .filter-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .view-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-switch button {
+      border: none;
+      background: #fff;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .view-switch button.active { background: var(--primary); color: #fff; }
+
+    /* Two-column TOANMATH layout */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Resource Cards */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .res-grid.list-mode {
+      grid-template-columns: 1fr;
+    }
+    .res-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      position: relative;
+    }
+    .res-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: #bfdbfe;
+    }
+    .res-card.pinned {
+      border-left: 4px solid var(--warning);
+    }
+    .res-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .b-grade { background: #dbeafe; color: #1e40af; }
+    .b-cat { background: #f1f5f9; color: #334155; }
+    .b-fmt-pdf { background: #fee2e2; color: #b91c1c; }
+    .b-fmt-doc { background: #e0f2fe; color: #0369a1; }
+    .b-fmt-slide { background: #ffedd5; color: #c2410c; }
+    .b-fmt-video { background: #fae8ff; color: #a21caf; }
+    .b-fmt-other { background: #ecfdf5; color: #047857; }
+    .b-pin { background: #fef3c7; color: #b45309; }
+
+    .res-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .res-title:hover { color: var(--primary); }
+    .res-desc {
+      font-size: 13px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .res-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 12.2px;
+      color: #475569;
+      padding-top: 6px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .res-meta span { display: inline-flex; align-items: center; gap: 4px; }
+    .res-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .res-actions-left, .res-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .icon-btn:hover { background: var(--primary-soft); color: var(--primary); border-color: #bfdbfe; }
+    .icon-btn.fav-on { background: #fef3c7; color: #d97706; border-color: #fde68a; }
+
+    /* Sidebar Widgets */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .widget-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .side-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .side-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .side-item:hover { background: var(--primary-soft); color: var(--primary); }
+    .side-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .recent-item {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      cursor: pointer;
+    }
+    .recent-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .recent-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .recent-item:hover .recent-item-title { color: var(--primary); }
+    .recent-item-meta { font-size: 11.5px; color: var(--muted); }
+
+    /* Statistics Panel (On-demand) */
+    .stats-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 22px;
+    }
+    .stats-panel.open { display: block; }
+    .stats-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-head h2 { font-size: 18px; font-weight: 800; color: var(--navy); }
+    .stats-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-val { font-size: 24px; font-weight: 800; color: var(--navy); margin: 4px 0 2px; }
+    .kpi-sub { font-size: 11.5px; color: var(--success); font-weight: 600; }
+
+    .stats-two-col {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 860px) {
+      .stats-two-col { grid-template-columns: 1fr; }
+    }
+    .stats-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+    }
+    .stats-box h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+    }
+    th, td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .bar-bg {
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      min-width: 70px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    }
+    .modal.modal-lg { max-width: 980px; }
+    .modal-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-header h3 { font-size: 16.5px; font-weight: 800; color: var(--navy); }
+    .modal-body { padding: 18px 20px; overflow-y: auto; }
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--surface-soft);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 12.5px; font-weight: 700; color: #334155; }
+    .form-control {
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); }
+
+    .modal-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .modal-tab {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: none;
+      background: var(--surface-soft);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .modal-tab.active { background: var(--primary); color: #fff; }
+
+    .preview-frame {
+      width: 100%;
+      height: 68vh;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Print A4 Statistics Report */
+    @media print {
+      body { background: #fff; }
+      .topbar, .cat-strip, .filter-card, .layout-grid, .modal-backdrop, .toast, .no-print {
+        display: none !important;
+      }
+      .stats-panel {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .container { max-width: 100%; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">📚</div>
+        <div>
+          <h1>Kho Học Liệu Số</h1>
+          <small>NTB DIGITAL · Tra cứu nhanh · Đăng link 1 chạm · Thống kê chuyên môn</small>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a href="index.html" class="btn btn-ghost-dark btn-sm">← Trang chủ</a>
+        <a href="lms.html" class="btn btn-ghost-dark btn-sm">🎓 LMS</a>
+        <a href="nganhangde12.html" class="btn btn-ghost-dark btn-sm">📑 Ngân hàng đề</a>
+        <button class="btn btn-ghost-dark btn-sm" id="btnToggleStats" onclick="toggleStatsPanel()">📊 Thống kê</button>
+        <button class="btn btn-success btn-sm" onclick="openUploadModal()">➕ Đăng học liệu</button>
+        <button class="sync-pill" id="syncStatusBtn" onclick="openSettingsModal()" title="Cấu hình đồng bộ Google Sheet / Quản trị">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Chế độ Demo</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOANMATH-style Category Bar -->
+  <nav class="cat-strip" aria-label="Danh mục khối lớp">
+    <div class="cat-strip-inner" id="gradeTabs"></div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ON-DEMAND STATISTICS PANEL -->
+    <section class="stats-panel" id="statsPanel">
+      <div class="stats-head">
+        <div>
+          <h2>📊 Thống kê tổng quan Kho Học Liệu Số</h2>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:2px" id="statsReportSub">
+            Báo cáo số lượng học liệu, tác giả / tổ chuyên môn đóng góp và thời gian cung cấp
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+          <button class="btn btn-outline btn-sm" onclick="exportStatsCSV()">⬇️ Xuất CSV (Excel)</button>
+          <button class="btn btn-primary btn-sm" onclick="printStatsReport()">🖨️ In báo cáo PDF</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleStatsPanel(false)">✕ Đóng</button>
+        </div>
+      </div>
+
+      <div class="stats-filters no-print">
+        <select class="filter-select" style="width:auto" id="statsRangePreset" onchange="applyStatsPreset()">
+          <option value="all">Toàn bộ thời gian</option>
+          <option value="7">7 ngày gần nhất</option>
+          <option value="30">30 ngày gần nhất</option>
+          <option value="90">90 ngày gần nhất (Học kỳ)</option>
+          <option value="custom">Tùy chọn khoảng ngày</option>
+        </select>
+        <input type="date" class="filter-select" style="width:auto" id="statsDateFrom" onchange="renderStats()" />
+        <span style="font-size:12.5px;color:var(--muted)">đến</span>
+        <input type="date" class="filter-select" style="width:auto" id="statsDateTo" onchange="renderStats()" />
+        <select class="filter-select" style="width:auto" id="statsDeptFilter" onchange="renderStats()">
+          <option value="">Tất cả Tổ chuyên môn</option>
+        </select>
+      </div>
+
+      <div class="kpi-grid" id="statsKpiGrid"></div>
+
+      <div class="stats-two-col">
+        <div class="stats-box">
+          <h3>👨‍🏫 Thống kê theo Tác giả / Tổ chuyên môn</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Tác giả / Tổ CM</th>
+                  <th>Số lượng</th>
+                  <th>Tỷ lệ</th>
+                  <th>Cung cấp gần nhất</th>
+                </tr>
+              </thead>
+              <tbody id="statsAuthorBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="stats-box">
+          <h3>🗂️ Phân bố theo Khối lớp &amp; Loại học liệu</h3>
+          <div id="statsBreakdown"></div>
+        </div>
+      </div>
+
+      <div class="stats-box">
+        <h3>🕒 Nhật ký cung cấp học liệu chi tiết</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Tên học liệu</th>
+                <th>Khối / Loại</th>
+                <th>Tác giả</th>
+                <th>Tổ chuyên môn</th>
+                <th>Thời gian cung cấp</th>
+                <th>Xem / Tải</th>
+              </tr>
+            </thead>
+            <tbody id="statsLogBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH & MULTI-FACET FILTER -->
+    <section class="filter-card">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Tìm theo tên chuyên đề, đề thi, tác giả, tổ chuyên môn, từ khóa..." oninput="renderResources()" />
+        </div>
+        <button class="btn btn-outline" onclick="resetFilters()">↺ Đặt lại bộ lọc</button>
+      </div>
+
+      <div class="filter-row">
+        <select class="filter-select" id="filterCategory" onchange="renderResources()">
+          <option value="">Tất cả loại học liệu</option>
+          <option value="Chuyên đề">Chuyên đề</option>
+          <option value="Đề kiểm tra">Đề kiểm tra</option>
+          <option value="Giáo án">Giáo án / KHBD</option>
+          <option value="Slide bài giảng">Slide bài giảng</option>
+          <option value="Video bài giảng">Video bài giảng</option>
+          <option value="Sách & Tài liệu">Sách &amp; Tài liệu</option>
+        </select>
+
+        <select class="filter-select" id="filterAuthor" onchange="renderResources()">
+          <option value="">Tất cả Tác giả / Tổ CM</option>
+        </select>
+
+        <select class="filter-select" id="filterFormat" onchange="renderResources()">
+          <option value="">Tất cả định dạng</option>
+          <option value="PDF">PDF</option>
+          <option value="DOCX">Word (DOCX)</option>
+          <option value="Slide">Slide / Trình chiếu</option>
+          <option value="LaTeX">LaTeX (.tex)</option>
+          <option value="Video">Video / YouTube</option>
+          <option value="Link">Google Drive / Web</option>
+        </select>
+
+        <select class="filter-select" id="sortBy" onchange="renderResources()">
+          <option value="newest">Sắp xếp: Mới nhất</option>
+          <option value="views">Xem nhiều nhất</option>
+          <option value="downloads">Tải nhiều nhất</option>
+          <option value="title">Tên A → Z</option>
+        </select>
+      </div>
+
+      <div class="filter-meta">
+        <div id="resultSummary">Đang tải danh sách học liệu...</div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:600">
+            <input type="checkbox" id="adminToggle" onchange="toggleAdminMode()" /> Chế độ Quản trị (Sửa/Xóa)
+          </label>
+          <div class="view-switch">
+            <button id="btnViewGrid" class="active" onclick="setViewMode('grid')">⊞ Lưới</button>
+            <button id="btnViewList" onclick="setViewMode('list')">☰ Danh sách</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT + SIDEBAR (TOANMATH LAYOUT) -->
+    <div class="layout-grid">
+      <section>
+        <div class="res-grid" id="resourcesContainer"></div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="widget">
+          <div class="widget-title">
+            <span>📂 Danh mục học liệu</span>
+          </div>
+          <div class="side-list" id="sideCategories"></div>
+        </div>
+
+        <div class="widget">
+          <div class="widget-title">
+            <span>🏆 Tác giả / Tổ đóng góp</span>
+            <button class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:11px" onclick="toggleStatsPanel(true)">Chi tiết</button>
+          </div>
+          <div class="side-list" id="sideAuthors"></div>
+        </div>
+
+        <div class="widget">
+          <div class="widget-title">
+            <span>🕒 Mới cung cấp gần đây</span>
+          </div>
+          <div id="sideRecent"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MODAL: UPLOAD / EDIT RESOURCE BY LINK -->
+  <div class="modal-backdrop" id="uploadModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="uploadModalTitle">➕ Đăng học liệu mới bằng Link</h3>
+        <button class="icon-btn" onclick="closeModal('uploadModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs" id="uploadTabs">
+          <button class="modal-tab active" onclick="switchUploadTab('single')">Đăng 1 học liệu</button>
+          <button class="modal-tab" onclick="switchUploadTab('bulk')">Đăng hàng loạt (Từ Excel)</button>
+        </div>
+
+        <!-- Single Form -->
+        <form id="singleUploadForm" onsubmit="submitResource(event)">
+          <input type="hidden" id="resId" />
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Đường dẫn học liệu (Link Google Drive, PDF, Docs, Slides, YouTube, OneDrive...) *</label>
+              <input type="text" class="form-control" id="resUrl" required placeholder="Dán link tại đây (ví dụ: https://drive.google.com/file/d/.../view)" oninput="autoDetectFromUrl()" />
+              <small id="urlHint" style="font-size:11.5px;color:var(--primary)"></small>
+            </div>
+
+            <div class="form-group full">
+              <label>Tiêu đề học liệu *</label>
+              <input type="text" class="form-control" id="resTitle" required placeholder="Ví dụ: Chuyên đề Ứng dụng đạo hàm khảo sát hàm số Toán 12 (KNTT)" />
+            </div>
+
+            <div class="form-group">
+              <label>Khối lớp / Chuyên mục *</label>
+              <select class="form-control" id="resGrade">
+                <option value="Toán 12">Toán 12</option>
+                <option value="Toán 11">Toán 11</option>
+                <option value="Toán 10">Toán 10</option>
+                <option value="Ôn thi TN THPT">Ôn thi TN THPT</option>
+                <option value="Chuyên đề & SKKN">Chuyên đề &amp; SKKN</option>
+                <option value="Chung">Dùng chung</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Loại học liệu *</label>
+              <select class="form-control" id="resCategory">
+                <option value="Chuyên đề">Chuyên đề</option>
+                <option value="Đề kiểm tra">Đề kiểm tra</option>
+                <option value="Giáo án">Giáo án / KHBD</option>
+                <option value="Slide bài giảng">Slide bài giảng</option>
+                <option value="Video bài giảng">Video bài giảng</option>
+                <option value="Sách & Tài liệu">Sách &amp; Tài liệu</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Tác giả cung cấp *</label>
+              <input type="text" class="form-control" id="resAuthor" required placeholder="Ví dụ: ThS. Nguyễn Thanh Bình" list="authorSuggestions" />
+              <datalist id="authorSuggestions"></datalist>
+            </div>
+
+            <div class="form-group">
+              <label>Tổ chuyên môn</label>
+              <input type="text" class="form-control" id="resDept" placeholder="Ví dụ: Tổ Toán - Tin" list="deptSuggestions" />
+              <datalist id="deptSuggestions">
+                <option value="Tổ Toán - Tin"></option>
+                <option value="Tổ Lý - Hóa - Sinh"></option>
+                <option value="Tổ Ngữ văn"></option>
+                <option value="Tổ Sử - Địa - GDKTPL"></option>
+                <option value="Tổ Ngoại ngữ"></option>
+                <option value="Tổ TD - QP - Nghệ thuật"></option>
+              </datalist>
+            </div>
+
+            <div class="form-group">
+              <label>Định dạng tệp</label>
+              <select class="form-control" id="resFormat">
+                <option value="PDF">PDF</option>
+                <option value="DOCX">Word (DOCX)</option>
+                <option value="Slide">Slide / Trình chiếu</option>
+                <option value="LaTeX">LaTeX (.tex)</option>
+                <option value="Video">Video / YouTube</option>
+                <option value="Link">Google Drive / Web</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Từ khóa (cách nhau dấu phẩy)</label>
+              <input type="text" class="form-control" id="resTags" placeholder="hàm số, đạo hàm, hk1, kntt" />
+            </div>
+
+            <div class="form-group full">
+              <label>Mô tả ngắn nội dung</label>
+              <textarea class="form-control" id="resDesc" rows="2" placeholder="Tóm tắt ngắn gọn nội dung, số trang, có đáp án hay lời giải chi tiết..."></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+                <input type="checkbox" id="resPinned" /> Ghim nổi bật lên đầu danh sách
+              </label>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+            <button type="button" class="btn btn-outline" onclick="closeModal('uploadModal')">Hủy</button>
+            <button type="submit" class="btn btn-primary" id="btnSubmitRes">💾 Lưu &amp; Công bố ngay</button>
+          </div>
+        </form>
+
+        <!-- Bulk Paste Form -->
+        <div id="bulkUploadBox" style="display:none">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:10px">
+            Dán nhiều dòng từ Excel/Google Sheets (mỗi dòng 1 học liệu, cách nhau bởi phím <b>Tab</b> hoặc dấu <b>|</b>):<br/>
+            <code>Tiêu đề | Link | Khối lớp | Loại học liệu | Tác giả | Tổ chuyên môn</code>
+          </p>
+          <textarea class="form-control" id="bulkTextarea" rows="8" style="width:100%;font-family:monospace;font-size:12.5px" placeholder="Đề ôn tập Chương 1 Toán 12 | https://drive.google.com/file/d/xxx/view | Toán 12 | Đề kiểm tra | Nguyễn Thanh Bình | Tổ Toán - Tin"></textarea>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+            <button type="button" class="btn btn-outline" onclick="closeModal('uploadModal')">Hủy</button>
+            <button type="button" class="btn btn-success" onclick="submitBulkResources()">⚡ Nhập hàng loạt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: QUICK PREVIEW -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="previewTitle">Xem trước học liệu</h3>
+          <small id="previewMeta" style="color:var(--muted)"></small>
+        </div>
+        <div style="display:flex;gap:8px">
+          <a id="previewOpenBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">↗️ Mở tab mới / Tải về</a>
+          <button class="icon-btn" onclick="closeModal('previewModal')">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding:12px">
+        <iframe id="previewFrame" class="preview-frame" src="about:blank" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SYNC & ADMIN SETTINGS -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>⚙️ Kết nối Đồng bộ Google Sheet &amp; Quản trị</h3>
+        <button class="icon-btn" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:14px">
+          <label>Google Apps Script Web App URL (dùng chung với LMS Lớp học Số)</label>
+          <input type="url" class="form-control" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+          <small style="font-size:12px;color:var(--muted)">
+            Khi nhập URL triển khai của <code>Code.gs</code>, mọi học liệu sẽ tự động lưu vào trang tính <b>Resources</b> trong <b>MATHHUB_LMS_Data</b>. Để trống để chạy chế độ Demo trên máy.
+          </small>
+        </div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label>Mã PIN Quản trị (để bật chế độ Sửa/Xóa học liệu, mặc định: <code>2026</code>)</label>
+          <input type="password" class="form-control" id="adminPinInput" placeholder="2026" />
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border)">
+          <button class="btn btn-outline btn-sm" onclick="exportBackupJSON()">💾 Sao lưu JSON</button>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-outline" onclick="closeModal('settingsModal')">Đóng</button>
+            <button class="btn btn-primary" onclick="saveSettings()">Lưu cấu hình &amp; Đồng bộ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const LS_RES_KEY = 'ntb_hoclieu_items_v1';
+    const LS_FAV_KEY = 'ntb_hoclieu_favs_v1';
+    const LS_PIN_KEY = 'ntb_hoclieu_admin_pin_v1';
+    const SHARED_GAS_KEYS = ['ntb_lms_gas_url', 'lms_gas_url', 'gas_webapp_url', 'ntb_gas_url'];
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwZJwnRbZqbE7gEzUKHrKZiovf6zy658bfVlpA5mqWdmzuPFNzhcmWVGZgF64_i4hEn/exec';
+
+    // Default real-link starter catalog (ZERO broken links)
+    const SEED_RESOURCES = [
+      {
+        id: 'HL_SEED_1',
+        title: 'Bài giảng PDF: Phương trình Mặt cầu trong không gian Oxyz (Toán 12)',
+        url: 'DAYCD/Data/K12/MCL.pdf',
+        grade: 'Toán 12',
+        category: 'Chuyên đề',
+        format: 'PDF',
+        author: 'ThS. Nguyễn Thanh Bình',
+        department: 'Tổ Toán - Tin',
+        tags: 'mặt cầu, oxyz, hình học 12, pdf',
+        description: 'Tài liệu trình chiếu và hệ thống bài tập chuyên đề Phương trình mặt cầu dùng trực tiếp trên lớp và tự học.',
+        created_at: '2026-12-01T08:30:00.000Z',
+        updated_at: '2026-12-01T08:30:00.000Z',
+        views: 42,
+        downloads: 18,
+        pinned: true
+      },
+      {
+        id: 'HL_SEED_2',
+        title: 'Chuyên đề Xác suất có điều kiện & Công thức Bayes (Toán 12 KNTT)',
+        url: 'DAYCD/Data/K12/XSDK.pdf',
+        grade: 'Toán 12',
+        category: 'Chuyên đề',
+        format: 'PDF',
+        author: 'ThS. Nguyễn Thanh Bình',
+        department: 'Tổ Toán - Tin',
+        tags: 'xác suất, bayes, toán 12, kntt',
+        description: 'Tổng hợp lý thuyết trọng tâm, sơ đồ cây và bài tập vận dụng thực tế phần Xác suất có điều kiện.',
+        created_at: '2026-12-04T09:15:00.000Z',
+        updated_at: '2026-12-04T09:15:00.000Z',
+        views: 36,
+        downloads: 15,
+        pinned: true
+      },
+      {
+        id: 'HL_SEED_3',
+        title: 'Bộ 15 Đề Ôn thi Tốt nghiệp THPT & Giữa kỳ Toán 12 (Trắc nghiệm chuẩn 2025)',
+        url: 'nganhangde12.html',
+        grade: 'Ôn thi TN THPT',
+        category: 'Đề kiểm tra',
+        format: 'Link',
+        author: 'ThS. Nguyễn Thanh Bình',
+        department: 'Tổ Toán - Tin',
+        tags: 'đề thi, tn thpt, ngân hàng đề, toán 12',
+        description: 'Kho 15 đề thi chính thức tích hợp lọc mức độ, xuất PDF in ấn và chuyển sang QuizSlide/LMS 1 chạm.',
+        created_at: '2026-12-08T14:00:00.000Z',
+        updated_at: '2026-12-08T14:00:00.000Z',
+        views: 68,
+        downloads: 29,
+        pinned: false
+      },
+      {
+        id: 'HL_SEED_4',
+        title: 'Bộ Slide Trình chiếu Toán 12 — Bài 1: Ứng dụng đạo hàm (Có hình minh họa)',
+        url: 'quiz-slide/slide.html?examId=K12/B_1',
+        grade: 'Toán 12',
+        category: 'Slide bài giảng',
+        format: 'Slide',
+        author: 'ThS. Nguyễn Thanh Bình',
+        department: 'Tổ Toán - Tin',
+        tags: 'slide, đạo hàm, quizslide, tương tác',
+        description: 'Bài giảng trình chiếu tương tác trực tiếp trên tivi lớp học, hỗ trợ đồng hồ đếm ngược và bảng điểm nhóm.',
+        created_at: '2026-12-10T07:45:00.000Z',
+        updated_at: '2026-12-10T07:45:00.000Z',
+        views: 31,
+        downloads: 12,
+        pinned: false
+      },
+      {
+        id: 'HL_SEED_5',
+        title: 'Công cụ xây dựng Ma trận đề & Bảng đặc tả chuẩn GDPT 2018',
+        url: 'JSONDL/PTLTNTM.html',
+        grade: 'Chuyên đề & SKKN',
+        category: 'Giáo án',
+        format: 'Link',
+        author: 'Tổ Toán - Tin',
+        department: 'Tổ Toán - Tin',
+        tags: 'ma trận đề, đặc tả, gdpt 2018',
+        description: 'Hệ thống lập ma trận đề, tra cứu chuẩn kiến thức kỹ năng và phân tích cấu trúc đề kiểm tra định kỳ.',
+        created_at: '2026-12-12T10:20:00.000Z',
+        updated_at: '2026-12-12T10:20:00.000Z',
+        views: 25,
+        downloads: 10,
+        pinned: false
+      }
+    ];
+
+    const GRADE_TABS = [
+      'Tất cả', 'Toán 12', 'Toán 11', 'Toán 10',
+      'Ôn thi TN THPT', 'Chuyên đề & SKKN', 'Chung', 'Đã lưu ★'
+    ];
+
+    let allItems = [];
+    let favIds = new Set(JSON.parse(localStorage.getItem(LS_FAV_KEY) || '[]'));
+    let activeGrade = 'Tất cả';
+    let viewMode = 'grid';
+    let adminMode = false;
+
+    function getGasUrl() {
+      for (const k of SHARED_GAS_KEYS) {
+        const v = (localStorage.getItem(k) || '').trim();
+        if (v && v.startsWith('http')) return v;
+      }
+      return DEFAULT_GAS_URL;
+    }
+
+    function setGasUrl(url) {
+      const clean = (url || '').trim();
+      SHARED_GAS_KEYS.forEach(k => {
+        if (clean) localStorage.setItem(k, clean);
+        else localStorage.removeItem(k);
+      });
+    }
+
+    function getAdminPin() {
+      return localStorage.getItem(LS_PIN_KEY) || '2026';
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yy = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return `${dd}/${mm}/${yy} ${hh}:${mi}`;
+    }
+
+    function formatDateShort(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function updateSyncBadge(online) {
+      const dot = document.getElementById('syncDot');
+      const txt = document.getElementById('syncText');
+      if (online) {
+        dot.classList.add('online');
+        txt.textContent = 'Đồng bộ Google Sheet';
+      } else {
+        dot.classList.remove('online');
+        txt.textContent = 'Chế độ Demo';
+      }
+    }
+
+    async function callGas(action, payload = {}) {
+      const url = getGasUrl();
+      if (!url) return null;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ action }, payload))
+      });
+      return await res.json();
+    }
+
+    function loadLocalItems() {
+      try {
+        const raw = localStorage.getItem(LS_RES_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.length > 0) return arr;
+        }
+      } catch (e) {}
+      localStorage.setItem(LS_RES_KEY, JSON.stringify(SEED_RESOURCES));
+      return JSON.parse(JSON.stringify(SEED_RESOURCES));
+    }
+
+    function saveLocalItems() {
+      localStorage.setItem(LS_RES_KEY, JSON.stringify(allItems));
+    }
+
+    async function bootstrapData() {
+      const url = getGasUrl();
+      if (url) {
+        try {
+          const data = await callGas('resourcesList');
+          if (data && data.ok && Array.isArray(data.items)) {
+            allItems = data.items;
+            updateSyncBadge(true);
+            refreshUI();
+            return;
+          }
+        } catch (err) {
+          console.warn('GAS sync fallback:', err);
+          showToast('Không kết nối được Apps Script, đang hiển thị dữ liệu cục bộ.');
+        }
+      }
+      updateSyncBadge(false);
+      allItems = loadLocalItems();
+      refreshUI();
+    }
+
+    function refreshUI() {
+      populateFilterOptions();
+      renderGradeTabs();
+      renderResources();
+      renderSidebar();
+      if (document.getElementById('statsPanel').classList.contains('open')) {
+        renderStats();
+      }
+    }
+
+    function populateFilterOptions() {
+      const authorSel = document.getElementById('filterAuthor');
+      const curAuthor = authorSel.value;
+      const authorSet = new Set();
+      const deptSet = new Set();
+
+      allItems.forEach(it => {
+        if (it.author) authorSet.add(it.author);
+        if (it.department) {
+          authorSet.add(it.department);
+          deptSet.add(it.department);
+        }
+      });
+
+      const sortedAuthors = Array.from(authorSet).sort((a, b) => a.localeCompare(b, 'vi'));
+      authorSel.innerHTML = '<option value="">Tất cả Tác giả / Tổ CM</option>' +
+        sortedAuthors.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
+      authorSel.value = curAuthor;
+
+      document.getElementById('authorSuggestions').innerHTML =
+        sortedAuthors.map(a => `<option value="${esc(a)}"></option>`).join('');
+
+      const statsDept = document.getElementById('statsDeptFilter');
+      const curDept = statsDept.value;
+      statsDept.innerHTML = '<option value="">Tất cả Tổ chuyên môn</option>' +
+        Array.from(deptSet).sort((a, b) => a.localeCompare(b, 'vi'))
+          .map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+      statsDept.value = curDept;
+    }
+
+    function renderGradeTabs() {
+      const wrap = document.getElementById('gradeTabs');
+      wrap.innerHTML = GRADE_TABS.map(g => {
+        let count = 0;
+        if (g === 'Tất cả') count = allItems.length;
+        else if (g === 'Đã lưu ★') count = allItems.filter(i => favIds.has(i.id)).length;
+        else count = allItems.filter(i => i.grade === g).length;
+        return `<button class="cat-tab ${activeGrade === g ? 'active' : ''}" onclick="selectGrade('${esc(g)}')">${esc(g)}<span class="cat-badge">${count}</span></button>`;
+      }).join('');
+    }
+
+    function selectGrade(g) {
+      activeGrade = g;
+      renderGradeTabs();
+      renderResources();
+    }
+
+    function getFilteredItems() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const cat = document.getElementById('filterCategory').value;
+      const auth = document.getElementById('filterAuthor').value;
+      const fmt = document.getElementById('filterFormat').value;
+      const sort = document.getElementById('sortBy').value;
+
+      let list = allItems.filter(it => {
+        if (activeGrade === 'Đã lưu ★') {
+          if (!favIds.has(it.id)) return false;
+        } else if (activeGrade !== 'Tất cả' && it.grade !== activeGrade) {
+          return false;
+        }
+        if (cat && it.category !== cat) return false;
+        if (auth && it.author !== auth && it.department !== auth) return false;
+        if (fmt && it.format !== fmt) return false;
+        if (q) {
+          const hay = `${it.title} ${it.description} ${it.author} ${it.department} ${it.tags} ${it.grade} ${it.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (a.pinned && !b.pinned) return -1;
+        if (!a.pinned && b.pinned) return 1;
+        if (sort === 'views') return (b.views || 0) - (a.views || 0);
+        if (sort === 'downloads') return (b.downloads || 0) - (a.downloads || 0);
+        if (sort === 'title') return (a.title || '').localeCompare(b.title || '', 'vi');
+        return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+      });
+      return list;
+    }
+
+    function fmtBadgeClass(fmt) {
+      const f = (fmt || '').toLowerCase();
+      if (f === 'pdf') return 'b-fmt-pdf';
+      if (f === 'docx' || f === 'word') return 'b-fmt-doc';
+      if (f === 'slide') return 'b-fmt-slide';
+      if (f === 'video') return 'b-fmt-video';
+      return 'b-fmt-other';
+    }
+
+    function renderResources() {
+      const list = getFilteredItems();
+      const box = document.getElementById('resourcesContainer');
+      box.className = 'res-grid' + (viewMode === 'list' ? ' list-mode' : '');
+
+      document.getElementById('resultSummary').innerHTML =
+        `Hiển thị <b>${list.length}</b> / ${allItems.length} học liệu` +
+        (activeGrade !== 'Tất cả' ? ` · Danh mục: <b>${esc(activeGrade)}</b>` : '');
+
+      if (!list.length) {
+        box.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1">
+            <div style="font-size:34px;margin-bottom:8px">📭</div>
+            <h3 style="color:var(--navy);margin-bottom:6px">Không tìm thấy học liệu phù hợp</h3>
+            <p style="font-size:13.5px;margin-bottom:14px">Thầy/cô có thể đổi từ khóa lọc hoặc đăng học liệu mới chỉ bằng dán link.</p>
+            <button class="btn btn-primary btn-sm" onclick="openUploadModal()">➕ Đăng học liệu ngay</button>
+          </div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(it => {
+        const isFav = favIds.has(it.id);
+        const orgLabel = [it.author, it.department].filter(Boolean).join(' · ');
+        return `
+          <article class="res-card ${it.pinned ? 'pinned' : ''}">
+            <div class="res-badges">
+              ${it.pinned ? '<span class="badge b-pin">📌 Nổi bật</span>' : ''}
+              <span class="badge b-grade">${esc(it.grade || 'Chung')}</span>
+              <span class="badge b-cat">${esc(it.category || 'Tài liệu')}</span>
+              <span class="badge ${fmtBadgeClass(it.format)}">${esc(it.format || 'Link')}</span>
+            </div>
+
+            <h3 class="res-title" onclick="openPreview('${esc(it.id)}')">${esc(it.title)}</h3>
+            ${it.description ? `<p class="res-desc">${esc(it.description)}</p>` : ''}
+
+            <div class="res-meta">
+              <span title="Tác giả / Tổ chuyên môn">👤 <b>${esc(orgLabel || 'Chưa rõ')}</b></span>
+              <span title="Thời gian cung cấp">🕒 ${formatDateTime(it.created_at)}</span>
+              <span title="Lượt xem / Lượt tải">👁️ ${it.views || 0} · ⬇️ ${it.downloads || 0}</span>
+            </div>
+
+            <div class="res-actions">
+              <div class="res-actions-left">
+                <button class="btn btn-primary btn-sm" onclick="openPreview('${esc(it.id)}')">👁️ Xem nhanh</button>
+                <button class="btn btn-outline btn-sm" onclick="openDownload('${esc(it.id)}')">⬇️ Tải / Mở</button>
+              </div>
+              <div class="res-actions-right">
+                <button class="icon-btn ${isFav ? 'fav-on' : ''}" title="Lưu đọc sau" onclick="toggleFav('${esc(it.id)}')">${isFav ? '★' : '☆'}</button>
+                <button class="icon-btn" title="Sao chép link" onclick="copyResLink('${esc(it.id)}')">🔗</button>
+                ${adminMode ? `
+                  <button class="icon-btn" title="Chỉnh sửa" onclick="editResource('${esc(it.id)}')">✏️</button>
+                  <button class="icon-btn" title="Xóa" style="color:var(--danger)" onclick="deleteResource('${esc(it.id)}')">🗑️</button>
+                ` : ''}
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function renderSidebar() {
+      // 1. Categories
+      const catCounts = {};
+      allItems.forEach(it => {
+        const c = it.category || 'Khác';
+        catCounts[c] = (catCounts[c] || 0) + 1;
+      });
+      document.getElementById('sideCategories').innerHTML = Object.entries(catCounts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([c, n]) => `
+          <div class="side-item" onclick="quickFilterCategory('${esc(c)}')">
+            <span>${esc(c)}</span>
+            <span class="side-count">${n}</span>
+          </div>`).join('') || '<div style="font-size:13px;color:var(--muted)">Chưa có dữ liệu</div>';
+
+      // 2. Top Authors / Departments
+      const authCounts = {};
+      allItems.forEach(it => {
+        const k = it.author || it.department || 'Chưa rõ';
+        authCounts[k] = (authCounts[k] || 0) + 1;
+      });
+      document.getElementById('sideAuthors').innerHTML = Object.entries(authCounts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8)
+        .map(([a, n]) => `
+          <div class="side-item" onclick="quickFilterAuthor('${esc(a)}')">
+            <span>👤 ${esc(a)}</span>
+            <span class="side-count">${n} tài liệu</span>
+          </div>`).join('') || '<div style="font-size:13px;color:var(--muted)">Chưa có đóng góp</div>';
+
+      // 3. Recent
+      const recent = [...allItems]
+        .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0))
+        .slice(0, 5);
+      document.getElementById('sideRecent').innerHTML = recent.map(it => `
+        <div class="recent-item" onclick="openPreview('${esc(it.id)}')">
+          <div class="recent-item-title">${esc(it.title)}</div>
+          <div class="recent-item-meta">${esc(it.author || it.department || '—')} · ${formatDateShort(it.created_at)}</div>
+        </div>`).join('') || '<div style="font-size:13px;color:var(--muted)">Chưa có học liệu</div>';
+    }
+
+    function quickFilterCategory(c) {
+      document.getElementById('filterCategory').value = c;
+      renderResources();
+    }
+
+    function quickFilterAuthor(a) {
+      document.getElementById('filterAuthor').value = a;
+      renderResources();
+    }
+
+    function resetFilters() {
+      activeGrade = 'Tất cả';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('filterCategory').value = '';
+      document.getElementById('filterAuthor').value = '';
+      document.getElementById('filterFormat').value = '';
+      document.getElementById('sortBy').value = 'newest';
+      renderGradeTabs();
+      renderResources();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.getElementById('btnViewGrid').classList.toggle('active', mode === 'grid');
+      document.getElementById('btnViewList').classList.toggle('active', mode === 'list');
+      renderResources();
+    }
+
+    function toggleAdminMode() {
+      const chk = document.getElementById('adminToggle');
+      if (chk.checked) {
+        const pin = prompt('Nhập mã PIN Quản trị (mặc định: 2026):');
+        if (pin !== getAdminPin()) {
+          chk.checked = false;
+          adminMode = false;
+          showToast('Sai mã PIN quản trị.');
+          return;
+        }
+        adminMode = true;
+        showToast('Đã bật chế độ Quản trị (Sửa/Xóa).');
+      } else {
+        adminMode = false;
+      }
+      renderResources();
+    }
+
+    function toggleFav(id) {
+      if (favIds.has(id)) favIds.delete(id);
+      else favIds.add(id);
+      localStorage.setItem(LS_FAV_KEY, JSON.stringify(Array.from(favIds)));
+      renderGradeTabs();
+      renderResources();
+    }
+
+    function toPreviewUrl(rawUrl) {
+      const u = (rawUrl || '').trim();
+      // Google Drive file -> /preview
+      const mDrive = u.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+      if (mDrive) return `https://drive.google.com/file/d/${mDrive[1]}/preview`;
+      const mDriveOpen = u.match(/drive\.google\.com\/open\?id=([^&]+)/i);
+      if (mDriveOpen) return `https://drive.google.com/file/d/${mDriveOpen[1]}/preview`;
+      // Google Docs/Slides/Sheets
+      if (/docs\.google\.com\/(document|presentation|spreadsheets)\/d\//i.test(u)) {
+        return u.replace(/\/(edit|view).*$/i, '/preview');
+      }
+      // YouTube
+      const mYt = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
+      if (mYt) return `https://www.youtube.com/embed/${mYt[1]}`;
+      return u;
+    }
+
+    function toDownloadUrl(rawUrl) {
+      const u = (rawUrl || '').trim();
+      const mDrive = u.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+      if (mDrive) return `https://drive.google.com/uc?export=download&id=${mDrive[1]}`;
+      return u;
+    }
+
+    function trackMetric(id, field) {
+      const it = allItems.find(x => x.id === id);
+      if (!it) return;
+      it[field] = Number(it[field] || 0) + 1;
+      saveLocalItems();
+      renderResources();
+      if (getGasUrl()) {
+        callGas('resourcesTrack', { id, field }).catch(() => {});
+      }
+    }
+
+    function openPreview(id) {
+      const it = allItems.find(x => x.id === id);
+      if (!it) return;
+      trackMetric(id, 'views');
+      document.getElementById('previewTitle').textContent = it.title;
+      document.getElementById('previewMeta').textContent =
+        `${it.grade} · ${it.category} · ${it.author || it.department || '—'} · Cung cấp: ${formatDateTime(it.created_at)}`;
+      document.getElementById('previewOpenBtn').href = it.url;
+      document.getElementById('previewFrame').src = toPreviewUrl(it.url);
+      document.getElementById('previewModal').classList.add('open');
+    }
+
+    function openDownload(id) {
+      const it = allItems.find(x => x.id === id);
+      if (!it) return;
+      trackMetric(id, 'downloads');
+      window.open(toDownloadUrl(it.url), '_blank', 'noopener');
+    }
+
+    function copyResLink(id) {
+      const it = allItems.find(x => x.id === id);
+      if (!it) return;
+      const fullUrl = it.url.startsWith('http') ? it.url : (new URL(it.url, window.location.href).href);
+      navigator.clipboard.writeText(`${it.title}\n${fullUrl}`).then(() => {
+        showToast('Đã sao chép tiêu đề và đường dẫn học liệu!');
+      }).catch(() => showToast('Link: ' + fullUrl));
+    }
+
+    /* UPLOAD / EDIT MODAL */
+    function openUploadModal(item = null) {
+      document.getElementById('uploadModalTitle').textContent = item ? '✏️ Chỉnh sửa học liệu' : '➕ Đăng học liệu mới bằng Link';
+      document.getElementById('uploadTabs').style.display = item ? 'none' : 'flex';
+      switchUploadTab('single');
+      document.getElementById('resId').value = item ? item.id : '';
+      document.getElementById('resUrl').value = item ? item.url : '';
+      document.getElementById('resTitle').value = item ? item.title : '';
+      document.getElementById('resGrade').value = item ? item.grade : 'Toán 12';
+      document.getElementById('resCategory').value = item ? item.category : 'Chuyên đề';
+      document.getElementById('resAuthor').value = item ? item.author : '';
+      document.getElementById('resDept').value = item ? item.department : 'Tổ Toán - Tin';
+      document.getElementById('resFormat').value = item ? item.format : 'PDF';
+      document.getElementById('resTags').value = item ? item.tags : '';
+      document.getElementById('resDesc').value = item ? item.description : '';
+      document.getElementById('resPinned').checked = item ? !!item.pinned : false;
+      document.getElementById('urlHint').textContent = '';
+      document.getElementById('uploadModal').classList.add('open');
+    }
+
+    function switchUploadTab(tab) {
+      const tabs = document.querySelectorAll('#uploadTabs .modal-tab');
+      tabs[0].classList.toggle('active', tab === 'single');
+      tabs[1].classList.toggle('active', tab === 'bulk');
+      document.getElementById('singleUploadForm').style.display = tab === 'single' ? 'block' : 'none';
+      document.getElementById('bulkUploadBox').style.display = tab === 'bulk' ? 'block' : 'none';
+    }
+
+    function autoDetectFromUrl() {
+      const u = (document.getElementById('resUrl').value || '').trim().toLowerCase();
+      const fmt = document.getElementById('resFormat');
+      const hint = document.getElementById('urlHint');
+      if (!u) { hint.textContent = ''; return; }
+      if (u.includes('youtube.com') || u.includes('youtu.be')) {
+        fmt.value = 'Video';
+        hint.textContent = '✓ Nhận diện Video YouTube — hỗ trợ phát trực tiếp trong cửa sổ Xem nhanh.';
+      } else if (u.includes('docs.google.com/presentation') || u.includes('.ppt') || u.includes('canva.com')) {
+        fmt.value = 'Slide';
+        hint.textContent = '✓ Nhận diện Slide bài giảng.';
+      } else if (u.includes('docs.google.com/document') || u.includes('.doc')) {
+        fmt.value = 'DOCX';
+        hint.textContent = '✓ Nhận diện tài liệu Word / Google Docs.';
+      } else if (u.includes('.pdf')) {
+        fmt.value = 'PDF';
+        hint.textContent = '✓ Nhận diện tệp PDF — hỗ trợ xem trước trực tiếp.';
+      } else if (u.includes('.tex')) {
+        fmt.value = 'LaTeX';
+        hint.textContent = '✓ Nhận diện mã nguồn LaTeX.';
+      } else if (u.includes('drive.google.com')) {
+        fmt.value = 'PDF';
+        hint.textContent = '✓ Nhận diện liên kết Google Drive — tự động tạo chế độ xem nhanh và tải trực tiếp.';
+      } else {
+        fmt.value = 'Link';
+        hint.textContent = '✓ Liên kết web trực tuyến.';
+      }
+    }
+
+    async function submitResource(e) {
+      e.preventDefault();
+      const id = document.getElementById('resId').value.trim();
+      const now = new Date().toISOString();
+      const existing = id ? allItems.find(x => x.id === id) : null;
+      const item = {
+        id: id || ('HL_' + Date.now()),
+        title: document.getElementById('resTitle').value.trim(),
+        url: document.getElementById('resUrl').value.trim(),
+        grade: document.getElementById('resGrade').value,
+        category: document.getElementById('resCategory').value,
+        format: document.getElementById('resFormat').value,
+        author: document.getElementById('resAuthor').value.trim(),
+        department: document.getElementById('resDept').value.trim(),
+        tags: document.getElementById('resTags').value.trim(),
+        description: document.getElementById('resDesc').value.trim(),
+        pinned: document.getElementById('resPinned').checked,
+        created_at: existing ? existing.created_at : now,
+        updated_at: now,
+        views: existing ? (existing.views || 0) : 0,
+        downloads: existing ? (existing.downloads || 0) : 0
+      };
+
+      const btn = document.getElementById('btnSubmitRes');
+      btn.disabled = true;
+      btn.textContent = 'Đang lưu...';
+      try {
+        if (getGasUrl()) {
+          const res = await callGas('resourcesSave', item);
+          if (!res || !res.ok) throw new Error(res && res.error ? res.error : 'Lỗi máy chủ');
+          item.id = res.id || item.id;
+        }
+        if (existing) {
+          const idx = allItems.findIndex(x => x.id === existing.id);
+          allItems[idx] = item;
+        } else {
+          allItems.unshift(item);
+        }
+        saveLocalItems();
+        closeModal('uploadModal');
+        refreshUI();
+        showToast(existing ? 'Đã cập nhật học liệu!' : 'Đã đăng học liệu mới thành công!');
+      } catch (err) {
+        alert('Không thể lưu lên Google Sheet: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Lưu & Công bố ngay';
+      }
+    }
+
+    async function submitBulkResources() {
+      const raw = (document.getElementById('bulkTextarea').value || '').trim();
+      if (!raw) return showToast('Vui lòng dán ít nhất 1 dòng dữ liệu.');
+      const lines = raw.split(/\r?\n/).filter(l => l.trim());
+      const now = new Date().toISOString();
+      const parsed = [];
+      lines.forEach((line, idx) => {
+        const cols = line.includes('\t') ? line.split('\t') : line.split('|');
+        const title = (cols[0] || '').trim();
+        const url = (cols[1] || '').trim();
+        if (!title || !url) return;
+        parsed.push({
+          id: 'HL_' + Date.now() + '_' + idx,
+          title,
+          url,
+          grade: (cols[2] || 'Toán 12').trim(),
+          category: (cols[3] || 'Chuyên đề').trim(),
+          author: (cols[4] || 'Giáo viên').trim(),
+          department: (cols[5] || 'Tổ Toán - Tin').trim(),
+          format: url.toLowerCase().includes('.pdf') ? 'PDF' : (url.includes('youtu') ? 'Video' : 'Link'),
+          tags: '',
+          description: '',
+          created_at: now,
+          updated_at: now,
+          views: 0,
+          downloads: 0,
+          pinned: false
+        });
+      });
+      if (!parsed.length) return showToast('Không đọc được dòng hợp lệ nào (cần ít nhất Tiêu đề | Link).');
+
+      try {
+        if (getGasUrl()) {
+          const res = await callGas('resourcesBulkSave', { items: parsed });
+          if (!res || !res.ok) throw new Error('Lỗi đồng bộ hàng loạt');
+          await bootstrapData();
+        } else {
+          allItems = parsed.concat(allItems);
+          saveLocalItems();
+          refreshUI();
+        }
+        document.getElementById('bulkTextarea').value = '';
+        closeModal('uploadModal');
+        showToast(`Đã nhập thành công ${parsed.length} học liệu!`);
+      } catch (err) {
+        alert('Lỗi nhập hàng loạt: ' + err.message);
+      }
+    }
+
+    function editResource(id) {
+      const it = allItems.find(x => x.id === id);
+      if (it) openUploadModal(it);
+    }
+
+    async function deleteResource(id) {
+      const it = allItems.find(x => x.id === id);
+      if (!it || !confirm(`Xóa học liệu "${it.title}"?`)) return;
+      if (getGasUrl()) {
+        try { await callGas('resourcesDelete', { id }); } catch (e) {}
+      }
+      allItems = allItems.filter(x => x.id !== id);
+      saveLocalItems();
+      refreshUI();
+      showToast('Đã xóa học liệu.');
+    }
+
+    /* STATISTICS PANEL */
+    function toggleStatsPanel(forceState) {
+      const panel = document.getElementById('statsPanel');
+      const next = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('open');
+      panel.classList.toggle('open', next);
+      if (next) {
+        renderStats();
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function applyStatsPreset() {
+      const preset = document.getElementById('statsRangePreset').value;
+      const fromEl = document.getElementById('statsDateFrom');
+      const toEl = document.getElementById('statsDateTo');
+      if (preset === 'all') {
+        fromEl.value = '';
+        toEl.value = '';
+      } else if (preset !== 'custom') {
+        const now = new Date();
+        const past = new Date(now.getTime() - Number(preset) * 86400000);
+        fromEl.value = past.toISOString().slice(0, 10);
+        toEl.value = now.toISOString().slice(0, 10);
+      }
+      renderStats();
+    }
+
+    function getStatsItems() {
+      const fromVal = document.getElementById('statsDateFrom').value;
+      const toVal = document.getElementById('statsDateTo').value;
+      const deptVal = document.getElementById('statsDeptFilter').value;
+
+      return allItems.filter(it => {
+        if (deptVal && it.department !== deptVal) return false;
+        const d = new Date(it.created_at || 0);
+        if (fromVal && d < new Date(fromVal + 'T00:00:00')) return false;
+        if (toVal && d > new Date(toVal + 'T23:59:59')) return false;
+        return true;
+      }).sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+    }
+
+    function renderStats() {
+      const items = getStatsItems();
+      const total = items.length;
+      const authorsMap = {};
+      const gradeMap = {};
+      const catMap = {};
+      let totalViews = 0, totalDl = 0;
+
+      items.forEach(it => {
+        totalViews += Number(it.views || 0);
+        totalDl += Number(it.downloads || 0);
+        const key = it.author || it.department || 'Chưa rõ';
+        if (!authorsMap[key]) {
+          authorsMap[key] = { name: key, dept: it.department || '—', count: 0, lastAt: it.created_at || '' };
+        }
+        authorsMap[key].count++;
+        if (new Date(it.created_at || 0) > new Date(authorsMap[key].lastAt || 0)) {
+          authorsMap[key].lastAt = it.created_at;
+        }
+        const g = it.grade || 'Chung';
+        gradeMap[g] = (gradeMap[g] || 0) + 1;
+        const c = it.category || 'Khác';
+        catMap[c] = (catMap[c] || 0) + 1;
+      });
+
+      const authorsArr = Object.values(authorsMap).sort((a, b) => b.count - a.count);
+      const latestItem = items[0];
+
+      document.getElementById('statsReportSub').textContent =
+        `Ngày lập thống kê: ${formatDateTime(new Date().toISOString())} · Phạm vi: ${total} học liệu`;
+
+      document.getElementById('statsKpiGrid').innerHTML = `
+        <div class="kpi-box">
+          <div class="kpi-label">Tổng số học liệu</div>
+          <div class="kpi-val">${total}</div>
+          <div class="kpi-sub">Đang hoạt động</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Tác giả / Tổ đóng góp</div>
+          <div class="kpi-val">${authorsArr.length}</div>
+          <div class="kpi-sub">Nguồn cung cấp học liệu</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Tổng lượt xem / tải</div>
+          <div class="kpi-val">${totalViews} / ${totalDl}</div>
+          <div class="kpi-sub">Mức độ khai thác thực tế</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Cung cấp gần nhất</div>
+          <div class="kpi-val" style="font-size:17px;margin-top:8px">${latestItem ? formatDateShort(latestItem.created_at) : '—'}</div>
+          <div class="kpi-sub">${latestItem ? esc(latestItem.author || latestItem.department || '—') : 'Chưa có dữ liệu'}</div>
+        </div>`;
+
+      document.getElementById('statsAuthorBody').innerHTML = authorsArr.map((a, idx) => {
+        const pct = total ? Math.round((a.count / total) * 100) : 0;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><b>${esc(a.name)}</b><br/><small style="color:var(--muted)">${esc(a.dept)}</small></td>
+            <td><b>${a.count}</b></td>
+            <td>
+              <div style="display:flex;align-items:center;gap:6px">
+                <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+                <span>${pct}%</span>
+              </div>
+            </td>
+            <td>${formatDateTime(a.lastAt)}</td>
+          </tr>`;
+      }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">Không có dữ liệu trong khoảng thời gian đã chọn</td></tr>';
+
+      const renderBars = (title, mapObj) => {
+        const entries = Object.entries(mapObj).sort((a, b) => b[1] - a[1]);
+        return `<div style="margin-bottom:14px"><div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">${title}</div>` +
+          entries.map(([k, v]) => {
+            const pct = total ? Math.round((v / total) * 100) : 0;
+            return `
+              <div style="margin-bottom:7px">
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px">
+                  <span>${esc(k)}</span><b>${v} (${pct}%)</b>
+                </div>
+                <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+              </div>`;
+          }).join('') + '</div>';
+      };
+      document.getElementById('statsBreakdown').innerHTML =
+        renderBars('THEO KHỐI LỚP', gradeMap) + renderBars('THEO LOẠI HỌC LIỆU', catMap);
+
+      document.getElementById('statsLogBody').innerHTML = items.map((it, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><b>${esc(it.title)}</b></td>
+          <td>${esc(it.grade)} · ${esc(it.category)}</td>
+          <td>${esc(it.author || '—')}</td>
+          <td>${esc(it.department || '—')}</td>
+          <td>${formatDateTime(it.created_at)}</td>
+          <td>${it.views || 0} / ${it.downloads || 0}</td>
+        </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--muted)">Chưa có dữ liệu</td></tr>';
+    }
+
+    function exportStatsCSV() {
+      const items = getStatsItems();
+      const headers = ['STT', 'Tiêu đề', 'Khối lớp', 'Loại học liệu', 'Định dạng', 'Tác giả', 'Tổ chuyên môn', 'Thời gian cung cấp', 'Lượt xem', 'Lượt tải', 'Đường dẫn'];
+      const rows = items.map((it, i) => [
+        i + 1, it.title, it.grade, it.category, it.format,
+        it.author, it.department, formatDateTime(it.created_at),
+        it.views || 0, it.downloads || 0, it.url
+      ]);
+      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Thong_ke_Hoc_lieu_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      showToast('Đã xuất tệp thống kê CSV!');
+    }
+
+    function printStatsReport() {
+      renderStats();
+      window.print();
+    }
+
+    /* SETTINGS */
+    function openSettingsModal() {
+      document.getElementById('gasUrlInput').value = getGasUrl();
+      document.getElementById('adminPinInput').value = getAdminPin();
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function saveSettings() {
+      setGasUrl(document.getElementById('gasUrlInput').value);
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin) localStorage.setItem(LS_PIN_KEY, pin);
+      closeModal('settingsModal');
+      bootstrapData();
+      showToast('Đã lưu cấu hình kết nối!');
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(allItems, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `KhoHocLieu_Backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if (id === 'previewModal') document.getElementById('previewFrame').src = 'about:blank';
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(el => {
+      el.addEventListener('click', e => {
+        if (e.target === el) closeModal(el.id);
+      });
+    });
+
+    bootstrapData();
+  </script>
+</body>
+</html>

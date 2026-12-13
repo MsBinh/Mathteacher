@@ -31,6 +31,11 @@ export async function loadExam(examId) {
    2. FETCH RAW
    ========================================================================= */
 async function fetchRawExam(examId) {
+  if (examId === 'custom' || String(examId).startsWith('custom_')) {
+    const rawStr = localStorage.getItem('quizslide_exam_' + examId) || localStorage.getItem('quizslide_custom_exam');
+    if (!rawStr) throw new Error('Không tìm thấy đề tự nhập trong bộ nhớ trình duyệt. Hãy quay lại trang danh mục QuizSlide để nhập đề.');
+    return JSON.parse(rawStr);
+  }
   if (DATA_SOURCE.MODE === 'local') {
     return await fetchLocal(examId);
   }

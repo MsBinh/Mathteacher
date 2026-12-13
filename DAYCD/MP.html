@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>EduBoard Pro - NguyenThanhBinh</title>
+    <title>EduBoard Pro v2 — Bảng Tương Tác NTB DIGITAL</title>
     
     <link rel="icon" href="data:,">
     
@@ -42,31 +42,34 @@
         }
         
         .toolbar { 
-            height: 50px; 
+            height: 46px; 
             background: var(--toolbar-bg); 
-            padding: 0 10px; 
+            padding: 0 8px; 
             display: flex; 
             align-items: center; 
             border-bottom: 1px solid #555; 
             z-index: 9999; 
             flex-shrink: 0; 
             font-family: 'Segoe UI', sans-serif;
-            overflow: visible !important;
+            overflow: hidden;
         }
         
         .toolbar-content { 
             display: flex; 
-            gap: 8px; 
+            gap: 4px; 
             align-items: center; 
             width: 100%;
-            overflow: visible;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
             justify-content: flex-start;
         }
+        .toolbar-content::-webkit-scrollbar { display: none; }
         
         .btn {
-            width: 40px;
-            height: 36px;
+            width: 32px;
+            height: 32px;
             padding: 0;
             border-radius: 6px;
             border: 1px solid #555;
@@ -74,29 +77,31 @@
             font-weight: bold;
             color: #fff;
             background: #444;
-            font-size: 18px;
-            display: flex;
+            font-size: 15px;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            white-space: nowrap;
             transition: background 0.2s;
         }
 
         .btn:hover { background: #555; }
 
         #drawTool {
-            width: 60px;
-            height: 36px;
-            padding: 0 5px;
-            font-size: 18px;
+            width: 52px;
+            height: 32px;
+            padding: 0 4px;
+            font-size: 15px;
             text-align: center;
             background: #eee;
             border-radius: 6px;
             cursor: pointer;
+            flex-shrink: 0;
         }
 
         .btn.active { background: var(--accent); border-color: var(--accent); }
-        .sep { width: 1px; height: 25px; background: #666; margin: 0 4px; flex-shrink: 0; }
+        .sep { width: 1px; height: 20px; background: #666; margin: 0 2px; flex-shrink: 0; }
 
         .math-toolbar { 
             height: 40px; 
@@ -410,11 +415,12 @@
         }
         
         #colorStatus { 
-            width: 28px; 
-            height: 28px; 
+            width: 24px; 
+            height: 24px; 
             border-radius: 50%; 
             border: 2px solid #fff; 
-            margin-left: 5px; 
+            margin-left: 2px;
+            flex-shrink: 0; 
             cursor: pointer; 
             flex-shrink: 0; 
             box-shadow: 0 2px 5px rgba(0,0,0,0.3);
@@ -544,15 +550,58 @@
         }
 
         .label-box:hover .label-handle { display: block; }
+    
+        #drawCanvas { touch-action: none; }
+        #laserCanvas {
+            position: absolute; top: 0; left: 0;
+            pointer-events: none; z-index: 4500;
+        }
+        .eb-toast {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.94); color: #fff; padding: 10px 18px;
+            border-radius: 999px; font-family: 'Segoe UI', sans-serif; font-size: 13px;
+            font-weight: 600; z-index: 10000; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            border: 1px solid rgba(56,189,248,0.5);
+        }
+        .eb-nav-link {
+            display: inline-flex; align-items: center; justify-content: center;
+            height: 32px; padding: 0 8px; border-radius: 6px; text-decoration: none;
+            font-family: 'Segoe UI', sans-serif; font-size: 12px; font-weight: 700;
+            color: #fff; background: #1e293b; border: 1px solid #334155; cursor: pointer;
+            white-space: nowrap; flex-shrink: 0;
+        }
+        .eb-nav-link:hover { background: #2563eb; border-color: #60a5fa; }
+        #penWidthSelect {
+            background: #2c3e50; color: #fff; border: 1px solid #475569;
+            border-radius: 6px; height: 32px; padding: 0 4px; font-size: 12px; cursor: pointer;
+            flex-shrink: 0;
+        }
+
     </style>
 </head>
 <body class="drawing-mode">
 
-<div id="loading">⏳ Đang tải PDF...</div>
+<div id="loading">⏳ Đang xử lý...</div>
+<div id="ebToast" class="eb-toast"></div>
+<div id="lmsExportModal" class="modal" style="max-width:480px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <h3 style="margin:0;color:#38bdf8;">☁️ Ảnh bảng giảng đã lưu lên Drive</h3>
+    <button class="btn" style="width:32px;height:32px;" onclick="document.getElementById('lmsExportModal').style.display='none'">✕</button>
+  </div>
+  <p style="font-size:13px;color:#cbd5e1;margin:0 0 10px;">Thầy sao chép liên kết bên dưới để dán trực tiếp vào mục <strong>Học liệu Drive</strong> hoặc <strong>Thảo luận</strong> trong LMS Lớp học Số:</p>
+  <input id="lmsExportUrl" type="text" readonly style="width:100%;padding:8px 10px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:13px;box-sizing:border-box;" />
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+    <button class="btn" style="width:auto;padding:0 12px;background:#2563eb;" onclick="copyLmsExportUrl()">📋 Sao chép link</button>
+    <a class="eb-nav-link" href="../lms.html" target="_blank" style="background:#0f766e;">Mở LMS ↗</a>
+  </div>
+</div>
 
 <div class="app-layout">
     <div class="toolbar">
         <div class="toolbar-content">
+            <a class="eb-nav-link" href="../index.html" title="Về Trang chủ NTB DIGITAL">🏠</a>
+            <a class="eb-nav-link" href="../lms.html" style="background:#0f766e;" title="Mở LMS Lớp học Số">🎓 LMS</a>
+            <div class="sep"></div>
             <button class="btn" onclick="toggleFullScreen()" title="Toàn màn hình">🖥️</button>
             <button class="btn" id="btnTheme" onclick="toggleBoardTheme()" title="Đổi màu nền" style="background: #555;">🎨</button>
             <button class="btn" id="btnHand" onclick="setTool('hand')" title="Chế độ Cuộn trang">🖐️</button>
@@ -566,7 +615,8 @@
 
             <select id="drawTool" onchange="setTool(this.value)" title="Chọn công cụ vẽ">
                 <optgroup label="Cơ bản">
-                    <option value="pen" selected>✏️</option>
+                    <option value="pen" selected>✏️ Bút viết</option>
+                    <option value="laser">🔴 Bút chỉ Laser</option>
                     <option value="highlighter">🖍️</option>
                     <option value="eraser">🧽 Cục tẩy</option> <option value="line">📏</option>
                     <option value="dashedLine"> -- </option>
@@ -581,10 +631,18 @@
                     <option value="cylinder">🛢️</option>
                     <option value="sphere">⚽</option>
                     <option value="intersection">◯ cắt</option>
+                    <option value="oxy">➕ Hệ trục Oxy</option>
                 </optgroup>
             </select>
 
+            <select id="penWidthSelect" onchange="setPenWidth(this.value)" title="Độ dày nét bút">
+                <option value="2">Nét mảnh</option>
+                <option value="3.5" selected>Nét vừa</option>
+                <option value="6">Nét đậm</option>
+                <option value="10">Bút bảng lớn</option>
+            </select>
             <div id="colorStatus" onclick="cycleColor()" title="Đổi màu bút (Click)"></div>
+            <button class="btn" onclick="clearCurrentPageCanvas()" title="Xóa sạch nét vẽ trang hiện tại (có thể Undo)">🧹</button>
             <button class="btn" id="btnMath" onclick="createCenteredMathBox()" style="color: var(--yellow);" title="Tạo hộp công thức">Σ</button>
             <div class="sep"></div>
             <button class="btn" onclick="createTitleSlide()" style="color: #fff; background: #e67e22;" title="Tạo Slide Trình chiếu">📽️</button>
@@ -593,14 +651,13 @@
             <button class="btn" style="background:#27ae60" onclick="document.getElementById('imageInput').click()" title="Chèn Ảnh">🖼️</button>
             <button class="btn" style="background:#8e44ad" onclick="addWebsite()" title="Chèn Web">🌐</button>
             
-            <button class="btn" onclick="toggleLibraryModal()" title="Mở Thư viện Bài giảng" style="background:#6c5ce7; width:auto; padding:0 10px;">
-             📚 Thư viện
-            </button>
+            <button class="btn" onclick="toggleLibraryModal()" title="Mở Thư viện Bài giảng" style="background:#6c5ce7; width:auto; padding:0 8px; font-size:12px;">📚 Thư viện</button>
             
             <button class="btn" style="background:#3498db" onclick="document.getElementById('pdfInput').click()" title="Chèn PDF">📄</button>
 
             <div class="sep"></div>
-            <button class="btn" style="background:var(--accent)" onclick="exportFullPDF()" title="Xuất file PDF bài giảng">📥</button>
+            <button class="btn" style="background:var(--accent)" onclick="exportFullPDF()" title="Xuất PDF tất cả các trang">📥</button>
+            <button class="btn" style="background:#0284c7; width:auto; padding:0 8px; font-size:12px;" onclick="saveBoardToLmsDrive()" title="Lưu ảnh bảng lên Google Drive để gắn vào LMS">☁️ Lưu LMS</button>
             <button class="btn" style="color:#c0392b; background:#333;" onclick="toggleLiveModal()" title="Phát trực tuyến">📡</button>
             <button class="btn" id="btnSecret" onclick="handleSecretClick(event)" title="Hướng dẫn sử dụng">❓</button>
 
@@ -808,7 +865,7 @@
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 ctx.drawImage(img, 0, 0);
                 ctx.strokeStyle = currentColor;
-                ctx.lineWidth = 2.5;
+                ctx.lineWidth = currentPenWidth;
                 ctx.lineCap = 'round';
                 ctx.lineJoin = 'round';
             };
@@ -1067,8 +1124,109 @@ function renderCurrentBox() {
         return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
     }
 
+    let currentPenWidth = 3.5;
+    let laserPoints = [];
+    let laserAnimId = null;
+    function setPenWidth(w) { currentPenWidth = parseFloat(w) || 3.5; ebToast("Độ dày nét: " + currentPenWidth + "px"); }
+    function ebToast(msg) {
+        const el = document.getElementById('ebToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+    function ensureLaserCanvas() {
+        let lc = document.getElementById('laserCanvas');
+        if (!lc) {
+            lc = document.createElement('canvas');
+            lc.id = 'laserCanvas';
+            contentContainer.appendChild(lc);
+        }
+        if (lc.width !== canvas.width || lc.height !== canvas.height) {
+            lc.width = canvas.width;
+            lc.height = canvas.height;
+            lc.style.width = canvas.style.width || (canvas.width + 'px');
+            lc.style.height = canvas.style.height || (canvas.height + 'px');
+        }
+        return lc;
+    }
+    function renderLaserLoop() {
+        const lc = ensureLaserCanvas();
+        const lctx = lc.getContext('2d');
+        lctx.clearRect(0, 0, lc.width, lc.height);
+        const now = Date.now();
+        laserPoints = laserPoints.filter(p => now - p.t < 1100);
+        if (laserPoints.length > 1) {
+            for (let i = 1; i < laserPoints.length; i++) {
+                const p0 = laserPoints[i - 1], p1 = laserPoints[i];
+                if (p1.brk) continue;
+                const alpha = Math.max(0, 1 - (now - p1.t) / 1100);
+                lctx.save();
+                lctx.strokeStyle = `rgba(255, 45, 85, ${alpha})`;
+                lctx.shadowColor = '#ff2d55';
+                lctx.shadowBlur = 12;
+                lctx.lineWidth = 6 * alpha + 2;
+                lctx.lineCap = 'round';
+                lctx.beginPath();
+                lctx.moveTo(p0.x, p0.y);
+                lctx.lineTo(p1.x, p1.y);
+                lctx.stroke();
+                lctx.restore();
+            }
+            const last = laserPoints[laserPoints.length - 1];
+            lctx.beginPath();
+            lctx.fillStyle = '#ffffff';
+            lctx.arc(last.x, last.y, 4, 0, Math.PI * 2);
+            lctx.fill();
+            laserAnimId = requestAnimationFrame(renderLaserLoop);
+        } else {
+            laserAnimId = null;
+        }
+    }
+    function drawOxyAxes(x1, y1, x2, y2) {
+        const cx = (x1 + x2) / 2;
+        const cy = (y1 + y2) / 2;
+        const minX = Math.min(x1, x2), maxX = Math.max(x1, x2);
+        const minY = Math.min(y1, y2), maxY = Math.max(y1, y2);
+        ctx.save();
+        ctx.strokeStyle = currentColor;
+        ctx.fillStyle = currentColor;
+        ctx.lineWidth = Math.max(2, currentPenWidth * 0.8);
+        // Ox
+        ctx.moveTo(minX, cy); ctx.lineTo(maxX, cy);
+        ctx.moveTo(maxX - 10, cy - 5); ctx.lineTo(maxX, cy); ctx.lineTo(maxX - 10, cy + 5);
+        // Oy
+        ctx.moveTo(cx, maxY); ctx.lineTo(cx, minY);
+        ctx.moveTo(cx - 5, minY + 10); ctx.lineTo(cx, minY); ctx.lineTo(cx + 5, minY + 10);
+        // Tick marks every 40px
+        for (let x = cx + 40; x < maxX - 16; x += 40) { ctx.moveTo(x, cy - 4); ctx.lineTo(x, cy + 4); }
+        for (let x = cx - 40; x > minX + 10; x -= 40) { ctx.moveTo(x, cy - 4); ctx.lineTo(x, cy + 4); }
+        for (let y = cy + 40; y < maxY - 10; y += 40) { ctx.moveTo(cx - 4, y); ctx.lineTo(cx + 4, y); }
+        for (let y = cy - 40; y > minY + 16; y -= 40) { ctx.moveTo(cx - 4, y); ctx.lineTo(cx + 4, y); }
+        ctx.font = 'bold 16px "Times New Roman", serif';
+        ctx.fillText('x', maxX - 10, cy + 20);
+        ctx.fillText('y', cx + 10, minY + 14);
+        ctx.fillText('O', cx - 18, cy + 18);
+        ctx.restore();
+    }
+    function clearCurrentPageCanvas() {
+        if (!confirm("Xóa sạch toàn bộ nét vẽ trên trang bảng hiện tại?")) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        afterDraw();
+        ebToast("Đã xóa nét vẽ trang hiện tại (bấm Ctrl+Z nếu cần hoàn tác)");
+    }
+
     function startDraw(e) {
-        if (currentTool === 'hand') return; 
+        if (currentTool === 'hand') return;
+        if (currentTool === 'laser') {
+            if (e.cancelable) e.preventDefault();
+            isDrawing = true;
+            const p = getPointerPos(e);
+            laserPoints.push({ x: p.x, y: p.y, t: Date.now(), brk: true });
+            if (!laserAnimId) renderLaserLoop();
+            return;
+        } 
         if(e.target.closest('.math-box') || e.target.closest('#editor-panel') || 
            e.target.closest('.pasted-image') || e.target.closest('.web-header')) return;
         if(e.cancelable) e.preventDefault(); 
@@ -1085,6 +1243,11 @@ function renderCurrentBox() {
         if(e.cancelable) e.preventDefault();
 
         const cur = getPointerPos(e);
+        if (currentTool === 'laser') {
+            laserPoints.push({ x: cur.x, y: cur.y, t: Date.now(), brk: false });
+            if (!laserAnimId) renderLaserLoop();
+            return;
+        }
         ctx.putImageData(snapshot, 0, 0);
 
         if (currentTool === 'pen' || currentTool === 'highlighter' || currentTool === 'eraser') {
@@ -1144,6 +1307,7 @@ function renderCurrentBox() {
                 else if (currentTool === 'sphere') drawSphere3D(points[0].x, points[0].y, cur.x, cur.y);
                 else if (currentTool === 'intersection') drawIntersection(points[0].x, points[0].y, cur.x, cur.y);
                 else if (currentTool === 'parallelogram') drawParallelogram(points[0].x, points[0].y, cur.x, cur.y);
+                else if (currentTool === 'oxy') drawOxyAxes(points[0].x, points[0].y, cur.x, cur.y);
                 ctx.stroke();
             }
         }
@@ -1152,7 +1316,7 @@ function renderCurrentBox() {
     function endDraw() {
         if(isDrawing) {
             isDrawing = false;
-            afterDraw(); 
+            if (currentTool !== 'laser') afterDraw();
         }
     }
 
@@ -1556,58 +1720,54 @@ function renderCurrentBox() {
    async function exportFullPDF() {
     const loading = document.getElementById('loading');
     loading.style.display = 'block';
-    loading.innerText = "Đang xử lý ảnh...";
-    
+    const savedPage = currentPage;
     try {
-        // 1. Lấy màu nền thực tế của bảng (để giữ màu xanh/trắng đúng như khi đang dạy)
         const boardWrapper = document.getElementById('boardWrapper');
-        const computedStyle = window.getComputedStyle(boardWrapper);
-        const bgColor = computedStyle.backgroundColor;
-
-        // 2. Chụp ảnh container với màu nền vừa lấy được
-        const canvasFull = await html2canvas(contentContainer, { 
-            scale: 1.5, 
-            useCORS: true, 
-            backgroundColor: bgColor, // Tự động lấy màu nền hiện tại
-            ignoreElements: (el) => 
-                el.classList.contains('pagination-bar') || 
-                el.classList.contains('img-controls') || 
-                el.classList.contains('t-handle') ||
-                el.classList.contains('web-blocker') 
-        });
-
-        loading.innerText = "Đang tạo file PDF...";
-        
+        const bgColor = window.getComputedStyle(boardWrapper).backgroundColor;
         const { jsPDF } = window.jspdf;
-        // Sử dụng đơn vị 'px' để tính toán chuẩn hơn trước khi đổi sang 'mm'
         const pdf = new jsPDF('p', 'mm', 'a4');
         const pdfWidth = pdf.internal.pageSize.getWidth();
         const pdfHeight = pdf.internal.pageSize.getHeight();
-        
-        const imgWidth = canvasFull.width;
-        const imgHeight = canvasFull.height;
-        
-        // Tính tỷ lệ co giãn để ảnh vừa vặn khổ A4
-        const ratio = pdfWidth / imgWidth;
-        const imgHeightPDF = imgHeight * ratio;
-        
-        let heightLeft = imgHeightPDF;
-        let position = 0;
+        let isFirstPdfPage = true;
 
-        // Thêm trang đầu tiên
-        pdf.addImage(canvasFull.toDataURL("image/jpeg", 0.9), 'JPEG', 0, position, pdfWidth, imgHeightPDF);
-        heightLeft -= pdfHeight;
+        for (let pIdx = 0; pIdx < pages.length; pIdx++) {
+            loading.innerText = `⏳ Đang chụp trang bảng ${pIdx + 1}/${pages.length}...`;
+            if (pIdx !== currentPage) {
+                switchPage(pIdx);
+                await new Promise(r => setTimeout(r, 180));
+            }
+            const canvasFull = await html2canvas(contentContainer, {
+                scale: 1.5,
+                useCORS: true,
+                backgroundColor: bgColor,
+                ignoreElements: (el) =>
+                    el.id === 'laserCanvas' ||
+                    el.classList.contains('pagination-bar') ||
+                    el.classList.contains('img-controls') ||
+                    el.classList.contains('t-handle') ||
+                    el.classList.contains('web-blocker')
+            });
+            const ratio = pdfWidth / canvasFull.width;
+            const imgHeightPDF = canvasFull.height * ratio;
+            const imgData = canvasFull.toDataURL("image/jpeg", 0.9);
+            let heightLeft = imgHeightPDF;
+            let position = 0;
 
-        // Nếu nội dung dài hơn 1 trang, thêm các trang tiếp theo
-        while (heightLeft > 0) {
-            position = heightLeft - imgHeightPDF;
-            pdf.addPage();
-            pdf.addImage(canvasFull.toDataURL("image/jpeg", 0.9), 'JPEG', 0, position, pdfWidth, imgHeightPDF);
+            if (!isFirstPdfPage) pdf.addPage();
+            isFirstPdfPage = false;
+            pdf.addImage(imgData, 'JPEG', 0, position, pdfWidth, imgHeightPDF);
             heightLeft -= pdfHeight;
-        }
 
-        pdf.save("BaiGiang_EduBoard.pdf");
-        
+            while (heightLeft > 5) {
+                position = heightLeft - imgHeightPDF;
+                pdf.addPage();
+                pdf.addImage(imgData, 'JPEG', 0, position, pdfWidth, imgHeightPDF);
+                heightLeft -= pdfHeight;
+            }
+        }
+        if (currentPage !== savedPage) switchPage(savedPage);
+        pdf.save(`BaiGiang_EduBoard_${pages.length}trang.pdf`);
+        ebToast(`Đã xuất PDF đủ ${pages.length} trang!`);
     } catch (error) {
         console.error(error);
         alert("Lỗi xuất PDF: " + error.message);
@@ -1615,6 +1775,61 @@ function renderCurrentBox() {
         loading.style.display = 'none';
         loading.innerText = "⏳ Đang xử lý...";
     }
+}
+
+async function saveBoardToLmsDrive() {
+    const loading = document.getElementById('loading');
+    loading.style.display = 'block';
+    loading.innerText = "⏳ Đang chụp bảng giảng hiện tại...";
+    try {
+        const boardWrapper = document.getElementById('boardWrapper');
+        const bgColor = window.getComputedStyle(boardWrapper).backgroundColor;
+        const shot = await html2canvas(boardWrapper, {
+            scale: 1.5,
+            useCORS: true,
+            backgroundColor: bgColor,
+            ignoreElements: (el) =>
+                el.id === 'laserCanvas' ||
+                el.classList.contains('pagination-bar') ||
+                el.classList.contains('img-controls') ||
+                el.classList.contains('t-handle') ||
+                el.classList.contains('web-blocker')
+        });
+        const dataUrl = shot.toDataURL('image/jpeg', 0.86);
+        const fileName = `EduBoard_Trang${currentPage + 1}_${Date.now()}.jpg`;
+        const gasUrl = (localStorage.getItem("mathhub_lms_gas_url") || "https://script.google.com/macros/s/AKfycbwZJwnRbZqbE7gEzUKHrKZiovf6zy658bfVlpA5mqWdmzuPFNzhcmWVGZgF64_i4hEn/exec").trim();
+
+        if (!gasUrl) {
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = fileName;
+            a.click();
+            ebToast("Chưa kết nối Backend LMS — đã tải ảnh bảng về máy!");
+            return;
+        }
+        loading.innerText = "☁️ Đang tải ảnh bảng lên Google Drive (LMS)...";
+        const res = await fetch(gasUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "uploadBoardAsset", data_url: dataUrl, file_name: fileName })
+        });
+        const json = await res.json();
+        if (!json.ok || !json.url) throw new Error(json.error || "Không lưu được ảnh lên Drive");
+        document.getElementById('lmsExportUrl').value = json.url;
+        document.getElementById('lmsExportModal').style.display = 'block';
+        ebToast("Đã lưu ảnh bảng lên Google Drive!");
+    } catch (err) {
+        alert("Lỗi lưu ảnh bảng lên Drive: " + err.message);
+    } finally {
+        loading.style.display = 'none';
+        loading.innerText = "⏳ Đang xử lý...";
+    }
+}
+function copyLmsExportUrl() {
+    const inp = document.getElementById('lmsExportUrl');
+    if (!inp) return;
+    inp.select();
+    navigator.clipboard.writeText(inp.value).then(() => ebToast("Đã sao chép link ảnh bảng!"));
 }
     function toggleLiveModal() { const m = document.getElementById('liveModal'); m.style.display = m.style.display === 'block' ? 'none' : 'block'; }
     function startJitsi() {
@@ -1726,22 +1941,36 @@ function renderCurrentBox() {
     }
 
     function toggleFullScreen() { if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+    let boardThemeIdx = 0;
     function toggleBoardTheme() {
         const board = document.getElementById('boardWrapper');
         const btn = document.getElementById('btnTheme');
-        const isWhite = board.style.backgroundColor === 'rgb(255, 255, 255)' || board.style.backgroundColor === 'white';
-        if (!isWhite) {
-            board.style.backgroundColor = "#ffffff";
-            board.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.08) 1px, transparent 1px)`;
-            btn.style.background = "#ffffff"; btn.style.color = "#000000";
-            document.querySelectorAll('.math-box').forEach(box => { box.style.backgroundColor = "rgba(240, 240, 240, 0.95)"; box.style.borderLeft = "4px solid #2ecc71"; box.style.color = "#000000"; });
-        } else {
-            board.style.backgroundColor = "#0b6b3a";
-            board.style.backgroundImage = `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`;
-            btn.style.background = "#555"; btn.style.color = "#ffffff";
-            document.querySelectorAll('.math-box').forEach(box => { box.style.backgroundColor = "rgba(21, 76, 39, 0.95)"; box.style.borderLeft = "4px solid var(--yellow)"; box.style.color = currentColor; });
-        }
-        MathJax.typesetPromise();
+        const themes = [
+            { name: "Bảng xanh chống lóa", bg: "#0b6b3a", grid: "linear-gradient(rgba(255,255,255,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.09) 1px, transparent 1px)", size: "40px 40px", btnBg: "#0b6b3a", btnFg: "#fff", dark: true },
+            { name: "Bảng trắng sạch", bg: "#ffffff", grid: "none", size: "40px 40px", btnBg: "#ffffff", btnFg: "#111", dark: false },
+            { name: "Bảng ô ly Toán học", bg: "#f8fafc", grid: "linear-gradient(rgba(37,99,235,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.14) 1px, transparent 1px)", size: "28px 28px", btnBg: "#dbeafe", btnFg: "#1d4ed8", dark: false },
+            { name: "Bảng đen hiện đại", bg: "#0f172a", grid: "linear-gradient(rgba(148,163,184,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.12) 1px, transparent 1px)", size: "40px 40px", btnBg: "#0f172a", btnFg: "#38bdf8", dark: true }
+        ];
+        boardThemeIdx = (boardThemeIdx + 1) % themes.length;
+        const t = themes[boardThemeIdx];
+        board.style.backgroundColor = t.bg;
+        board.style.backgroundImage = t.grid;
+        board.style.backgroundSize = t.size;
+        btn.style.background = t.btnBg;
+        btn.style.color = t.btnFg;
+        document.querySelectorAll('.math-box').forEach(box => {
+            if (t.dark) {
+                box.style.backgroundColor = "rgba(15, 23, 42, 0.9)";
+                box.style.borderLeft = "4px solid var(--yellow)";
+                box.style.color = currentColor;
+            } else {
+                box.style.backgroundColor = "rgba(255, 255, 255, 0.96)";
+                box.style.borderLeft = "4px solid #2563eb";
+                box.style.color = "#0f172a";
+            }
+        });
+        ebToast("Nền bảng: " + t.name);
+        if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
     }
 
     let clickCount = 0, clickTimer;
@@ -1887,6 +2116,36 @@ function renderCurrentBox() {
         };
         input.click();
     }
+
+    // Phím tắt lớp học: Ctrl+Z (Undo), Ctrl+Y (Redo), Ctrl+V (Dán ảnh trực tiếp lên bảng)
+    window.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoDraw(); }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redoDraw(); }
+    });
+    window.addEventListener('paste', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const item of Array.from(items)) {
+            if (item.type && item.type.startsWith('image/')) {
+                const file = item.getAsFile();
+                if (file) {
+                    e.preventDefault();
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        if (typeof addMedia === 'function') {
+                            addMedia(ev.target.result, 'image');
+                            ebToast("Đã dán ảnh lên bảng!");
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+                return;
+            }
+        }
+    });
+
 </script>
 </body>
 </html>
