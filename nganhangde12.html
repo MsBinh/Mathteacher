@@ -183,7 +183,11 @@
 <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
 <div id="toast" class="toast"></div>
 
+<script src="exam-publisher/config.js"></script>
+<script src="exam-publisher/client.js"></script>
 <script>
+let publisherStatus = "";
+let bankRequest = 0;
 let fullExamList = [];
 let examGroups = [];
 let currentExam = null;
@@ -252,9 +256,40 @@ async function initBank() {
     examGroups = [{ name: "Toán 12 · Ôn thi THPT", icon: "📘" }];
   }
   renderCatalogView();
+  const api=window.WebMrBinhPublished;
+  if (!api?.publicUrl) return;
+  publisherStatus="Đang đồng bộ đề công bố…";
+  updatePublisherStatus();
+  try {
+    const rows=await api.list();
+    const known=new Set(fullExamList.map(e=>norm(e.id)));
+    const added=[];
+    for (const row of rows) {
+      if (known.has(norm(row.id))) continue;
+      known.add(norm(row.id));
+      added.push({id:row.id,name:row.title,group:row.group,question_count:row.count,published:true});
+    }
+    fullExamList=[...added,...fullExamList];
+    for (const e of added) if(!examGroups.some(g=>g.name===e.group)) examGroups.push({name:e.group,icon:""});
+    publisherStatus=added.length?added.length+" đề đã công bố.":"Chưa có đề mới công bố.";
+    if(!currentExam) {
+      const v=document.getElementById("filterGroup")?.value||"";
+      const t=document.getElementById("searchBank")?.value||"";
+      renderCatalogView();
+      if(v) document.getElementById("filterGroup").value=v;
+      document.getElementById("searchBank").value=t;
+      renderExamGrid();
+    }
+  } catch (e) { publisherStatus="Chưa tải được đề mới. Đề có sẵn vẫn dùng được."; }
+  updatePublisherStatus();
+}
+function updatePublisherStatus(){
+  const node=document.getElementById("publisherStatus");
+  if(node)node.textContent=publisherStatus;
 }
 
 function renderCatalogView() {
+  bankRequest++;
   currentExam = null;
   document.body.classList.remove("show-solutions");
   document.getElementById("btnBackCatalog").style.display = "none";
@@ -274,6 +309,8 @@ function renderCatalogView() {
           <input type="file" accept=".json,application/json" style="display:none;" onchange="loadLocalJsonFile(this.files[0]); this.value='';" />
         </label>
       </div>
+      ${window.WebMrBinhPublished?.adminUrl ? '<a class="btn btn-sm" target="_blank" rel="noopener" href="'+esc(window.WebMrBinhPublished.adminUrl)+'">Quản lý đề ôn</a>' : ''}
+      <p id="publisherStatus" role="status" style="margin:6px 0;color:var(--muted);">${esc(publisherStatus)}</p>
       <div class="grid-2">
         <div class="field">
           <label>Lọc theo Nhóm / Chuyên đề</label>
@@ -337,6 +374,7 @@ function lookupID() {
 async function openExamById(id) {
   const exam = fullExamList.find(e => e.id === id);
   if (!exam) return;
+  const ticket=++bankRequest;
   currentExam = exam;
   activeLevelFilter = "ALL";
   activeKeyword = "";
@@ -347,13 +385,21 @@ async function openExamById(id) {
   }
   toast("⏳ Đang nạp đề...");
   try {
+    if(exam.published){
+      const data=await window.WebMrBinhPublished.exam(exam.id);
+      if(ticket!==bankRequest)return;
+      currentQuestions=data.questions;
+      renderExamView();
+      return;
+    }
     const res = await fetch(exam.file.startsWith("http") || exam.file.startsWith("JSONDL/") ? exam.file : "JSONDL/" + exam.file);
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
+    if(ticket!==bankRequest)return;
     currentQuestions = Array.isArray(data) ? data : (data.questions || []);
     renderExamView();
   } catch (err) {
-    toast("Lỗi nạp tệp đề JSON: " + err.message);
+    if(ticket===bankRequest)toast("Lỗi nạp tệp đề JSON: " + err.message);
   }
 }
 
@@ -399,7 +445,7 @@ function renderExamView() {
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
         <button class="btn btn-ok btn-sm" onclick="gradePractice()">✅ Chấm thử</button>
         <button class="btn btn-sm" onclick="toggleSolutions()">💡 Hiện/Ẩn lời giải</button>
-        <button class="btn btn-primary btn-sm" onclick="copyToLms5Col()">📋 Chép 5 cột sang LMS</button>
+        ${currentExam.published ? '' : '<button class="btn btn-primary btn-sm" onclick="copyToLms5Col()">📋 Chép 5 cột sang LMS</button>'}
         <button class="btn btn-warn btn-sm" onclick="sendToQuizSlide()">🎞️ Chiếu bằng QuizSlide</button>
         <button class="btn btn-sm" onclick="window.print()">🖨️ In / Lưu PDF</button>
       </div>
@@ -433,6 +479,7 @@ function toggleSolutions() {
   toast(document.body.classList.contains("show-solutions") ? "Đã hiện lời giải chi tiết" : "Đã ẩn lời giải");
 }
 
+function bankRich(text){ return currentExam?.published ? String(text || "") : processContent(text); }
 function renderQuestionCard(q, idx) {
   const qid = q.id || ("q_" + idx);
   const lv = (q.level || "nb").toLowerCase();
@@ -449,13 +496,14 @@ function renderQuestionCard(q, idx) {
         </div>
         <span style="font-size:11px; color:var(--muted);">${esc(qid)}</span>
       </div>
-      <div class="q-body">${processContent(qText)}</div>
+      <div class="q-body">${bankRich(qText)}</div>
       <div>${renderOptions(q, qid)}</div>
       <div class="solution-wrap">
         <div class="solution-box">
           <strong>💡 Đáp án &amp; Lời giải:</strong>
-          ${q.correct !== undefined ? `<span style="color:var(--ok);font-weight:800;margin-left:6px;">(${esc(q.correct)})</span>` : ""}
-          <div style="margin-top:4px;">${processContent(q.solution || q.explanation || "Đang cập nhật lời giải...")}</div>
+          ${q.correct !== undefined || (currentExam?.published && q.answer !== undefined) ? `<span style="color:var(--ok);font-weight:800;margin-left:6px;">(${esc(q.correct ?? q.answer)})</span>` : ""}
+          ${currentExam?.published && q.type==="true_false" ? '<span> '+q.statements.map(st=>esc(st.key)+') '+(st.answer?'Đ':'S')).join(' · ')+'</span>' : ''}
+          <div style="margin-top:4px;">${bankRich(q.solution || q.explanation || "Đang cập nhật lời giải...")}</div>
         </div>
       </div>
     </div>`;
@@ -465,7 +513,7 @@ function renderOptions(q, qid) {
   if (q.type === "true_false" && Array.isArray(q.statements)) {
     return q.statements.map((st, si) => `
       <div class="tf-row">
-        <div><strong>${esc(st.key || String.fromCharCode(97 + si))})</strong> ${processContent(st.content)}</div>
+        <div><strong>${esc(st.key || String.fromCharCode(97 + si))})</strong> ${bankRich(st.content)}</div>
         <div style="white-space:nowrap; display:flex; gap:10px;">
           <label><input type="radio" name="tf-${esc(qid)}-${si}" value="true" /> Đúng</label>
           <label><input type="radio" name="tf-${esc(qid)}-${si}" value="false" /> Sai</label>
@@ -481,18 +529,31 @@ function renderOptions(q, qid) {
   return opts.map(([k, v]) => `
     <label class="option-row">
       <input type="radio" name="r-${esc(qid)}" value="${esc(k)}" />
-      <span><strong>${esc(k)}.</strong> ${processContent(v)}</span>
+      <span><strong>${esc(k)}.</strong> ${bankRich(v)}</span>
     </label>`).join("");
 }
 
 function gradePractice() {
   let correctCount = 0;
+  let earned=0, max=0;
+  const published=currentExam?.published;
   currentQuestions.forEach((q, idx) => {
     const qid = q.id || ("q_" + idx);
     const card = document.getElementById("qcard_" + qid);
     if (!card) return;
     let ok = false;
-    if (q.type === "true_false" && Array.isArray(q.statements)) {
+    if (published) {
+      let input;
+      if(q.type==="true_false"){
+        input={};
+        q.statements.forEach((st,i)=>{
+          const picked=document.querySelector(`input[name="tf-${qid}-${i}"]:checked`);
+          if(picked)input[st.key]=picked.value==="true";
+        });
+      }else if(q.type==="short_answer"){input=document.getElementById("ans-"+qid)?.value;}
+      else {input=document.querySelector(`input[name="r-${qid}"]:checked`)?.value;}
+      const mark=window.WebMrBinhPublished.score(q,input);ok=mark.ok;earned+=mark.earned;max+=q.points;
+    } else if (q.type === "true_false" && Array.isArray(q.statements)) {
       ok = q.statements.every((st, si) => {
         const sel = document.querySelector(`input[name="tf-${qid}-${si}"]:checked`);
         return sel && String(sel.value) === String(st.answer);
@@ -510,6 +571,7 @@ function gradePractice() {
     card.classList.add(ok ? "correct" : "wrong");
   });
   document.body.classList.add("show-solutions");
+  if(published){toast("Kết quả tự luyện: "+Number(earned.toFixed(2))+" / "+Number(max.toFixed(2))+" điểm");return;}
   const score = currentQuestions.length ? ((correctCount / currentQuestions.length) * 10).toFixed(2) : "0.00";
   toast(`Kết quả tự luyện: ${correctCount}/${currentQuestions.length} câu đúng (${score}/10 điểm)`);
 }
@@ -538,6 +600,10 @@ function copyToLms5Col() {
 
 function sendToQuizSlide() {
   if (!currentQuestions.length) return;
+  if (currentExam?.published) {
+    window.location.href="quiz-slide/slide.html?examId="+encodeURIComponent(currentExam.id);
+    return;
+  }
   const qs = currentQuestions.map((q, i) => {
     const content = q.text || q.content || ("Câu " + (i + 1));
     const explanation = q.solution || q.explanation || "";

@@ -162,6 +162,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="../exam-publisher/config.js"></script>
+  <script src="../exam-publisher/client.js"></script>
   <script type="module">
     /* ---------------------------------------------------------
        IMPORT — KHỚP CHÍNH XÁC VỚI CÁC NAMED EXPORT TRONG config.js
@@ -240,13 +242,10 @@
       dom.app.hidden = false;
     } catch (err) {
       console.error('[Bootstrap] Không tải được đề thi:', err);
-      dom.loading.innerHTML =
-        '<p class="loading-screen__text loading-screen__text--error">' +
-          '❌ Không tải được đề thi "<b>' + examId + '</b>".<br>' +
-          '<small>' + err.message + '</small><br><br>' +
-          '<small>Gợi ý: hãy chạy ứng dụng qua HTTP server (không mở trực tiếp file://).</small>' +
-        '</p>';
-      throw err;
+      const errorMessage = document.createElement('p');
+      errorMessage.className = 'loading-screen__text loading-screen__text--error';
+      errorMessage.textContent = 'Không tải được đề thi "' + examId + '". ' + err.message;
+      dom.loading.replaceChildren(errorMessage);
     }
 
     /* ---------- 6. Nộp bài ---------- */

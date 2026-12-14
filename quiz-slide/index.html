@@ -1067,6 +1067,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../exam-publisher/quiz-index.css">
 </head>
 <body>
 
@@ -1137,6 +1138,12 @@
   </header>
 
   <main>
+    <section class="pub-panel" id="publishedExams" hidden>
+      <h2>Đề ôn đã công bố</h2>
+      <p><a id="publishedAdmin" hidden target="_blank" rel="noopener">Quản lý đề ôn</a></p>
+      <input id="publishedSearch" type="search" placeholder="Tìm tên, mã hoặc nhóm đề" aria-label="Tìm đề đã công bố" hidden>
+      <p id="publishedStatus" role="status"></p><ul id="publishedList"></ul>
+    </section>
 
     <!-- ============================================================
          HERO
@@ -1590,5 +1597,8 @@
     })();
   </script>
 
+  <script src="../exam-publisher/config.js"></script>
+  <script src="../exam-publisher/client.js"></script>
+  <script src="../exam-publisher/quiz-index.js"></script>
 </body>
 </html>
