@@ -1,0 +1,104 @@
+{
+  "stage": "Stage 1 & Stage 2 Batch 1",
+  "target_schema": "Pattern A (JSONDL array of 22 question objects)",
+  "existing_jsondl_audit": [
+    {
+      "file": "TNSO1.json",
+      "question": "Câu 1",
+      "status": "ERROR",
+      "detail": "Trường 'correct' rỗng; dính text '\\textbf{. 4 phương án lựa chọn...}'. Đáp án đúng: D."
+    },
+    {
+      "file": "TNSO1.json",
+      "question": "Câu 16d",
+      "status": "WARNING",
+      "detail": "Tính SymPy ra dây cung = 8,165 km (~8,16 km), đáp án JSON đang ghi F. Cần đối chiếu đề gốc."
+    },
+    {
+      "file": "TNSO1.json",
+      "question": "Câu 1-22",
+      "status": "WARNING",
+      "detail": "Thiếu toàn bộ trường 'solution'; options dính tiền tố 'A. ', 'B. '..."
+    },
+    {
+      "file": "TNSO2.json",
+      "question": "Câu 1",
+      "status": "ERROR",
+      "detail": "Trường 'correct' rỗng (\"\")."
+    },
+    {
+      "file": "TNSO2.json",
+      "question": "Câu 15",
+      "status": "ERROR",
+      "detail": "Key 'F,F,T,F' mâu thuẫn hình học (tam giác OAB đều cạnh 4cm là Đúng; chiều cao chóp không khớp sqrt(16-8x))."
+    },
+    {
+      "file": "PTMP4.json",
+      "question": "Câu 6",
+      "status": "ERROR",
+      "detail": "SymPy giải a=-4, b=-6 => T = 2a - b = -2, nhưng 'correct' lưu '2'."
+    },
+    {
+      "file": "PTMP4.json",
+      "question": "Câu 10",
+      "status": "ERROR",
+      "detail": "Trường 'correct' rỗng, '{2}' dính vào 'text'. Đáp án đúng: '2'."
+    },
+    {
+      "file": "PTMP4.json",
+      "question": "Câu 20",
+      "status": "ERROR",
+      "detail": "Đề ghi A(6;-8;-1) cùng phía O so với (PQR), lời giải tự đổi thành A(6;-8;1) để ra 5,02."
+    }
+  ],
+  "latex_30_de_hk1_12_verification": [
+    {
+      "exam": "Đề 01 (0104_hk2_12.tex)",
+      "question": "Câu 12 (P1)",
+      "status": "WARNING",
+      "detail": "Phương sai tính đúng s^2 = 4,24 (độ lệch chuẩn s ≈ 2,06), phương án gần nhất trong đề là A (4,75)."
+    },
+    {
+      "exam": "Đề 01 (0104_hk2_12.tex)",
+      "question": "Câu 19 (P3.C3)",
+      "status": "WARNING",
+      "detail": "Phương sai tính đúng s^2 = 0,1961 -> làm tròn 0,20; nguồn ghi 0,21 do làm tròn trung bình sớm."
+    },
+    {
+      "exam": "Đề 01 (0104_hk2_12.tex)",
+      "question": "Câu 22 (P3.C6)",
+      "status": "ERROR",
+      "detail": "Tọa độ C(1010; 575; 10) => S = 1595. Nguồn LaTeX ghi sai \\shortans{1600}. Đã hiệu đính trong JSON."
+    },
+    {
+      "exam": "Đề 02 (0104_hk2_12.tex)",
+      "question": "Câu 11 (P1)",
+      "status": "ERROR",
+      "detail": "Khoảng tứ phân vị đúng = 16,50 (Q1=36; Q3=52,5), không khớp đáp án 18,57."
+    },
+    {
+      "exam": "Đề 02 (0104_hk2_12.tex)",
+      "question": "Câu 13d (P2.C1d)",
+      "status": "ERROR",
+      "detail": "Diện tích tam giác OAB với A(-1;-3), B(1;1) bằng 1, không phải 2."
+    },
+    {
+      "exam": "Đề 02 (0104_hk2_12.tex)",
+      "question": "Câu 19 (P3.C3)",
+      "status": "ERROR",
+      "detail": "Phương sai đúng = 4,93, nguồn ghi 5,17."
+    },
+    {
+      "exam": "Đề 03 (0104_hk2_12.tex)",
+      "question": "Câu 11, 12, 19, 20",
+      "status": "ERROR",
+      "detail": "C11: IQR=38,78 (nguồn 39,8); C12: s^2=27,0 (nguồn 27,5); C19: IQR=0,59 (nguồn 0,63); C20: cos(BAC)=0,82 (nguồn 0,58)."
+    },
+    {
+      "exam": "Đề 04 (0104_hk2_12.tex)",
+      "question": "Câu 14d (P2.C2d), 19",
+      "status": "ERROR",
+      "detail": "C14d: cos(AB', BC) = -1/sqrt(6) => góc ≈ 114,1° (nguồn ghi 60° Đúng); C19: s ≈ 5,34 (nguồn 5,66)."
+    }
+  ]
+}

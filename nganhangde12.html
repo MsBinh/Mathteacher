@@ -137,7 +137,7 @@
   .toast {
     position: fixed; bottom: 24px; right: 24px; z-index: 3000;
     background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 10px;
-    font-size: 13px; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.28); display: none;
+    font-size: 13px; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.28); display: none; max-width:calc(100vw - 48px); overflow-wrap:anywhere;
   }
   .toast.show { display: block; }
 
@@ -187,6 +187,10 @@
 <script src="exam-publisher/client.js"></script>
 <script>
 let publisherStatus = "";
+let catalogStatus = "";
+let currentExamURL = "";
+const BANK_BASE = new URL("JSONDL/", document.baseURI);
+const CATALOG_URL = new URL("matrix_exams.json", BANK_BASE).href;
 let bankRequest = 0;
 let fullExamList = [];
 let examGroups = [];
@@ -234,7 +238,7 @@ function norm(s) { return (s || "").toString().trim().toLowerCase(); }
 function esc(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 function toast(msg) {
   const el = document.getElementById("toast");
@@ -244,14 +248,176 @@ function toast(msg) {
   el._t = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
+// Duong dan tuong doi trong matrix_exams.json tinh tu JSONDL/.
+function resolveBankFile(value) {
+  if (typeof value !== "string" || !value.trim()) throw new Error("Thiếu trường file trong danh mục.");
+  let path = value.trim().replace(/\\/g, "/").replace(/^(\.\/)+/, "");
+  const url = /^[a-z][a-z0-9+.-]*:/i.test(path) || path.startsWith("//") || path.startsWith("/")
+    ? new URL(path, document.baseURI)
+    : /^JSONDL\//i.test(path) ? new URL(path, document.baseURI) : new URL(path, BANK_BASE);
+  if (!["http:", "https:"].includes(url.protocol)) throw new Error("Đường dẫn tệp không hợp lệ: " + value);
+  return url.href;
+}
+
+async function fetchBankJson(url) {
+  let res;
+  try {
+    res = await fetch(url, { cache: "no-store" });
+  } catch (e) {
+    throw new Error("Không kết nối được hoặc trình duyệt chặn truy cập tệp (kiểm tra mạng/CORS).");
+  }
+  if (!res.ok) throw new Error("HTTP " + res.status + (res.status === 404 ? " — Không tìm thấy tệp." : ""));
+  try {
+    const raw = await res.text();
+    return JSON.parse(raw.replace(/^\uFEFF/, ""));
+  } catch (e) {
+    throw new Error("Tệp trả về không phải JSON hợp lệ: " + e.message);
+  }
+}
+
+function validateCatalog(data) {
+  if (!data || !Array.isArray(data.exams) || !data.exams.length)
+    throw new Error("Danh mục không có mảng exams hoặc chưa có đề.");
+  const seen = new Set();
+  const warnings = [];
+  const exams = data.exams.filter((e, i) => {
+    if (!e || typeof e.id !== "string" || !e.id.trim() || typeof e.name !== "string" || !e.name.trim()) {
+      warnings.push("Mục " + (i + 1) + ": thiếu id/name."); return false;
+    }
+    if (seen.has(norm(e.id))) { warnings.push("Trùng mã " + e.id); return false; }
+    seen.add(norm(e.id));
+    return true; // file được kiểm tra riêng khi mở đề, không làm mất mục khác
+  });
+  if (!exams.length) throw new Error("Không có đề hợp lệ trong danh mục.");
+  const groups = Array.isArray(data.groups)
+    ? data.groups.filter(g => g && typeof g.name === "string" && g.name.trim()) : [];
+  for (const e of exams) {
+    if (e.group && !groups.some(g => g.name === e.group)) groups.push({ name: e.group, icon: "📁" });
+  }
+  return { exams, groups, warnings };
+}
+
+function answerBool(value) {
+  if (typeof value === "boolean") return value;
+  const token = String(value ?? "").trim().toLowerCase().normalize("NFC");
+  if (["t", "true", "1", "đ", "d", "đúng", "dung"].includes(token)) return true;
+  if (["f", "false", "0", "s", "sai"].includes(token)) return false;
+  throw new Error("Đáp án Đúng/Sai không hợp lệ: " + String(value ?? "(trống)"));
+}
+
+function legacyAnswers(value, keys) {
+  if (Array.isArray(value)) return value;
+  if (value && typeof value === "object") return keys.map(k => value[k] ?? value[k.toLowerCase()] ?? value[k.toUpperCase()]);
+  const raw = String(value ?? "").trim();
+  if (/[,;|\s]/.test(raw)) return raw.split(/[,;|\s]+/).filter(Boolean);
+  if (/^[TFĐDS01]+$/i.test(raw)) return Array.from(raw);
+  return [raw];
+}
+
+function optionPairs(options) {
+  if (Array.isArray(options)) return options.map((o, i) => [
+    String(o?.key ?? String.fromCharCode(65 + i)).toUpperCase(),
+    typeof o === "object" && o !== null ? (o.content ?? o.text) : o
+  ]);
+  if (options && typeof options === "object") return Object.entries(options).map(([k, v]) => [
+    k.toUpperCase(), typeof v === "object" && v !== null ? (v.content ?? v.text) : v
+  ]).sort(([a], [b]) => a.localeCompare(b));
+  return [];
+}
+
+function normalizeQuestions(data, published = false) {
+  const items = Array.isArray(data) ? data : data?.questions ?? data?.items;
+  if (!Array.isArray(items) || !items.length) throw new Error("Tệp JSON không có mảng câu hỏi hợp lệ (questions/items).");
+  const seen = new Set();
+  return items.map((raw, i) => {
+    try {
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("Dữ liệu câu hỏi không hợp lệ.");
+      const q = { ...raw };
+      q.id = String(q.id ?? ("q_" + (i + 1))).trim() || ("q_" + (i + 1));
+      if (seen.has(q.id)) throw new Error("Trùng ID câu hỏi: " + q.id);
+      seen.add(q.id);
+      if (typeof q.level !== "string" || !q.level.trim()) q.level = "nb";
+      if (!(typeof (q.text || q.content) === "string" && (q.text || q.content).trim()))
+        throw new Error("Thiếu nội dung text/content.");
+      // Dữ liệu công bố đã được client.js chuẩn hóa; không đổi type, điểm, đáp án hoặc các khóa của nó.
+      if (published) {
+        if (q.type === "true_false" && (!Array.isArray(q.statements) || !q.statements.length))
+          throw new Error("Thiếu statements của đề công bố.");
+        return q;
+      }
+      const type = norm(q.type).replace(/-/g, "_");
+      if (["true_false", "tf"].includes(type)) {
+        q.type = "true_false";
+        if (Array.isArray(q.statements) && q.statements.length) {
+          q.statements = q.statements.map((st, j) => {
+            const content = st?.content ?? st?.text;
+            if (typeof content !== "string" || !content.trim()) throw new Error("Mệnh đề " + (j + 1) + " thiếu nội dung.");
+            return { ...st, key: String(st.key ?? String.fromCharCode(97 + j)), content, answer: answerBool(st.answer ?? st.correct) };
+          });
+        } else {
+          const pairs = optionPairs(q.options);
+          const answers = legacyAnswers(q.correct ?? q.answer ?? q.answers, pairs.map(([key]) => key));
+          if (!pairs.length || pairs.length !== answers.length) throw new Error("Số đáp án Đúng/Sai không khớp số mệnh đề.");
+          q.statements = pairs.map(([key, content], j) => {
+            if (typeof content !== "string" || !content.trim()) throw new Error("Mệnh đề " + key + " thiếu nội dung.");
+            return { key: key.toLowerCase(), content, answer: answerBool(answers[j]) };
+          });
+        }
+        if (new Set(q.statements.map(st => st.key)).size !== q.statements.length)
+          throw new Error("Trùng khóa mệnh đề Đúng/Sai.");
+        q.correct = q.statements.map(st => st.answer ? "Đ" : "S").join(",");
+      } else if (["short_answer", "short", "numeric"].includes(type)) {
+        q.type = "short_answer";
+        const key = q.correct ?? q.answer;
+        if (key === undefined || key === null || String(key).trim() === "") throw new Error("Thiếu đáp án trả lời ngắn.");
+        q.correct = String(key);
+      } else if (["multiple_choice", "single_choice", "single", "choice", "mc", "mcq"].includes(type) || (!type && q.options)) {
+        q.type = "multiple_choice";
+        const pairs = optionPairs(q.options).map(([k,v]) => [k, typeof v === "number" ? String(v) : v]);
+        if (pairs.length < 2 || pairs.some(([, v]) => typeof v !== "string" || !v.trim()) || new Set(pairs.map(([k]) => k)).size !== pairs.length)
+          throw new Error("Phương án trắc nghiệm không hợp lệ.");
+        const key = String(q.correct ?? q.answer ?? "").trim().toUpperCase();
+        if (!pairs.some(([k]) => k === key)) throw new Error("Đáp án trắc nghiệm không khớp phương án.");
+        q.options = Object.fromEntries(pairs);
+        q.correct = key;
+      } else {
+        throw new Error("Loại câu hỏi chưa được hỗ trợ: " + (q.type ?? "(trống)"));
+      }
+      return q;
+    } catch (e) { throw new Error("Câu " + (i + 1) + ": " + e.message); }
+  });
+}
+
+function showLoadError(title, message, url = "", examId = "") {
+  document.getElementById("btnBackCatalog").style.display = "inline-flex";
+  document.getElementById("btnDrawer").style.display = "none";
+  document.getElementById("slideList").innerHTML = "";
+  document.getElementById("slideMenu").classList.remove("active");
+  document.getElementById("menuOverlay").classList.remove("active");
+  document.getElementById("appRoot").innerHTML = `
+    <div class="card" role="alert" style="border-left:5px solid var(--danger);">
+      <h2 style="margin:0 0 10px;color:var(--danger);font-size:18px;">${esc(title)}</h2>
+      ${examId ? '<p><strong>Mã đề:</strong> '+esc(examId)+'</p>' : ''}
+      <p style="overflow-wrap:anywhere;">${esc(message)}</p>
+      ${url ? '<p style="margin:10px 0;"><strong>URL tệp đang được yêu cầu:</strong><br><code style="overflow-wrap:anywhere;word-break:break-word;">'+esc(url)+'</code></p><a class="btn btn-sm" target="_blank" rel="noopener" href="'+esc(url)+'">Mở URL để kiểm tra</a> ' : ''}
+      <p style="color:var(--muted);font-size:13px;">Nếu HTTP 404: đối chiếu chính xác tên thư mục, tên tệp (kể cả chữ hoa/thường) và thư mục gốc của Live Server. Có thể mở tệp JSON từ máy để kiểm tra nội dung.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="renderCatalogView()">← Kho đề</button>
+      ${examId ? '<button class="btn" id="retryExam">Thử lại</button>' : ''}
+      <label class="btn" style="cursor:pointer;">Mở JSON từ máy<input type="file" accept=".json,application/json" style="display:none;" onchange="loadLocalJsonFile(this.files[0]); this.value='';"/></label>
+      </div>
+    </div>`;
+  if (examId) document.getElementById("retryExam").onclick = () => openExamById(examId);
+}
+
 async function initBank() {
   try {
-    const res = await fetch("JSONDL/matrix_exams.json?v=" + Date.now());
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    fullExamList = data.exams || [];
-    examGroups = data.groups || [];
+    const data = validateCatalog(await fetchBankJson(CATALOG_URL));
+    fullExamList = data.exams;
+    examGroups = data.groups;
+    catalogStatus = data.warnings.length ? "Danh mục: " + data.warnings.join(" · ") : "";
   } catch (e) {
+    catalogStatus = "Không tải được danh mục: " + e.message + " — " + CATALOG_URL + ". Đang hiển thị đề mẫu.";
     fullExamList = SAMPLE_EXAMS;
     examGroups = [{ name: "Toán 12 · Ôn thi THPT", icon: "📘" }];
   }
@@ -291,6 +457,8 @@ function updatePublisherStatus(){
 function renderCatalogView() {
   bankRequest++;
   currentExam = null;
+  currentExamURL = "";
+  currentQuestions = [];
   document.body.classList.remove("show-solutions");
   document.getElementById("btnBackCatalog").style.display = "none";
   document.getElementById("btnDrawer").style.display = "none";
@@ -310,6 +478,7 @@ function renderCatalogView() {
         </label>
       </div>
       ${window.WebMrBinhPublished?.adminUrl ? '<a class="btn btn-sm" target="_blank" rel="noopener" href="'+esc(window.WebMrBinhPublished.adminUrl)+'">Quản lý đề ôn</a>' : ''}
+      ${catalogStatus ? '<p role="alert" style="color:var(--danger);overflow-wrap:anywhere;">'+esc(catalogStatus)+'</p>' : ''}
       <p id="publisherStatus" role="status" style="margin:6px 0;color:var(--muted);">${esc(publisherStatus)}</p>
       <div class="grid-2">
         <div class="field">
@@ -357,10 +526,13 @@ function renderExamGrid() {
         <div style="font-size:13px; color:var(--muted);">Số câu hỏi: <strong>${e.question_count || (e.inlineQuestions ? e.inlineQuestions.length : "—")}</strong></div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-primary btn-sm" onclick="openExamById('${esc(e.id)}')">👁️ Mở đề &amp; Luyện tập</button>
+        <button class="btn btn-primary btn-sm" data-exam-id="${esc(e.id)}">👁️ Mở đề &amp; Luyện tập</button>
       </div>
     </div>
   `).join("");
+  grid.querySelectorAll("[data-exam-id]").forEach(btn => {
+    btn.onclick = () => openExamById(btn.dataset.examId);
+  });
 }
 
 function lookupID() {
@@ -374,52 +546,62 @@ function lookupID() {
 async function openExamById(id) {
   const exam = fullExamList.find(e => e.id === id);
   if (!exam) return;
-  const ticket=++bankRequest;
+  const ticket = ++bankRequest;
   currentExam = exam;
+  currentQuestions = [];
+  currentExamURL = "";
   activeLevelFilter = "ALL";
   activeKeyword = "";
-  if (exam.inlineQuestions) {
-    currentQuestions = exam.inlineQuestions;
-    renderExamView();
-    return;
-  }
+  document.body.classList.remove("show-solutions");
   toast("⏳ Đang nạp đề...");
+  let url = "";
   try {
-    if(exam.published){
-      const data=await window.WebMrBinhPublished.exam(exam.id);
-      if(ticket!==bankRequest)return;
-      currentQuestions=data.questions;
-      renderExamView();
-      return;
+    let data;
+    if (exam.inlineQuestions) data = exam.inlineQuestions;
+    else if (exam.published) data = await window.WebMrBinhPublished.exam(exam.id);
+    else {
+      url = resolveBankFile(exam.file);
+      data = await fetchBankJson(url);
     }
-    const res = await fetch(exam.file.startsWith("http") || exam.file.startsWith("JSONDL/") ? exam.file : "JSONDL/" + exam.file);
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    if(ticket!==bankRequest)return;
-    currentQuestions = Array.isArray(data) ? data : (data.questions || []);
+    if (ticket !== bankRequest) return;
+    currentExamURL = url;
+    currentQuestions = normalizeQuestions(data, Boolean(exam.published));
     renderExamView();
+    if (Number(exam.question_count) > 0 && Number(exam.question_count) !== currentQuestions.length)
+      toast("Lưu ý: danh mục ghi " + exam.question_count + " câu, tệp có " + currentQuestions.length + " câu.");
+    else toast("Đã nạp " + currentQuestions.length + " câu hỏi.");
   } catch (err) {
-    if(ticket===bankRequest)toast("Lỗi nạp tệp đề JSON: " + err.message);
+    if (ticket !== bankRequest) return;
+    currentQuestions = [];
+    showLoadError(exam.published ? "Không nạp được đề đã công bố" : "Lỗi nạp tệp đề JSON", err.message, url, exam.id);
+    toast("Không nạp được đề " + exam.id);
   }
 }
 
 function loadLocalJsonFile(file) {
   if (!file) return;
+  const ticket = ++bankRequest;
   const r = new FileReader();
   r.onload = (ev) => {
+    if (ticket !== bankRequest) return;
     try {
-      const data = JSON.parse(ev.target.result);
-      const qs = Array.isArray(data) ? data : (data.questions || []);
-      if (!qs.length) throw new Error("Tệp JSON không có câu hỏi.");
+      const data = JSON.parse(String(ev.target.result).replace(/^\uFEFF/, ""));
+      const qs = normalizeQuestions(data);
       currentExam = { id: "LOCAL_" + Date.now(), name: data.title || file.name.replace(/\.json$/i, ""), group: "Tệp từ máy" };
+      currentExamURL = "";
       currentQuestions = qs;
       activeLevelFilter = "ALL";
       activeKeyword = "";
+      document.body.classList.remove("show-solutions");
       renderExamView();
       toast("Đã nạp " + qs.length + " câu hỏi từ tệp JSON!");
     } catch (err) {
-      toast("Lỗi đọc tệp JSON: " + err.message);
+      currentQuestions = [];
+      showLoadError("Lỗi đọc tệp JSON từ máy", file.name + " — " + err.message);
     }
+  };
+  r.onerror = () => {
+    if (ticket === bankRequest) showLoadError("Không đọc được tệp JSON từ máy", file.name);
   };
   r.readAsText(file, "utf-8");
 }
@@ -496,13 +678,13 @@ function renderQuestionCard(q, idx) {
         </div>
         <span style="font-size:11px; color:var(--muted);">${esc(qid)}</span>
       </div>
-      <div class="q-body">${bankRich(qText)}</div>
+      <div class="q-body">${bankRich(qText)}${questionImageMarkup(q, qText)}</div>
       <div>${renderOptions(q, qid)}</div>
       <div class="solution-wrap">
         <div class="solution-box">
           <strong>💡 Đáp án &amp; Lời giải:</strong>
-          ${q.correct !== undefined || (currentExam?.published && q.answer !== undefined) ? `<span style="color:var(--ok);font-weight:800;margin-left:6px;">(${esc(q.correct ?? q.answer)})</span>` : ""}
-          ${currentExam?.published && q.type==="true_false" ? '<span> '+q.statements.map(st=>esc(st.key)+') '+(st.answer?'Đ':'S')).join(' · ')+'</span>' : ''}
+          ${q.type !== "true_false" && (q.correct !== undefined || (currentExam?.published && q.answer !== undefined)) ? `<span style="color:var(--ok);font-weight:800;margin-left:6px;">(${esc(q.correct ?? q.answer)})</span>` : ""}
+          ${q.type==="true_false" && Array.isArray(q.statements) ? '<span> '+q.statements.map(st=>esc(st.key)+') '+(st.answer?'Đ':'S')).join(' · ')+'</span>' : ''}
           <div style="margin-top:4px;">${bankRich(q.solution || q.explanation || "Đang cập nhật lời giải...")}</div>
         </div>
       </div>
@@ -547,24 +729,24 @@ function gradePractice() {
       if(q.type==="true_false"){
         input={};
         q.statements.forEach((st,i)=>{
-          const picked=document.querySelector(`input[name="tf-${qid}-${i}"]:checked`);
+          const picked=document.querySelector(`input[name="${CSS.escape("tf-"+qid+"-"+i)}"]:checked`);
           if(picked)input[st.key]=picked.value==="true";
         });
       }else if(q.type==="short_answer"){input=document.getElementById("ans-"+qid)?.value;}
-      else {input=document.querySelector(`input[name="r-${qid}"]:checked`)?.value;}
+      else {input=document.querySelector(`input[name="${CSS.escape("r-"+qid)}"]:checked`)?.value;}
       const mark=window.WebMrBinhPublished.score(q,input);ok=mark.ok;earned+=mark.earned;max+=q.points;
     } else if (q.type === "true_false" && Array.isArray(q.statements)) {
       ok = q.statements.every((st, si) => {
-        const sel = document.querySelector(`input[name="tf-${qid}-${si}"]:checked`);
+        const sel = document.querySelector(`input[name="${CSS.escape("tf-"+qid+"-"+si)}"]:checked`);
         return sel && String(sel.value) === String(st.answer);
       });
     } else if (q.type === "short_answer") {
       const v = (document.getElementById("ans-" + qid)?.value || "").trim().replace(",", ".");
-      const k = String(q.correct || q.answer || "").trim().replace(",", ".");
+      const k = String(q.correct ?? q.answer ?? "").trim().replace(",", ".");
       ok = v !== "" && v.toLowerCase() === k.toLowerCase();
     } else {
-      const sel = document.querySelector(`input[name="r-${qid}"]:checked`);
-      ok = !!(sel && sel.value.toUpperCase() === String(q.correct || q.answer || "").toUpperCase());
+      const sel = document.querySelector(`input[name="${CSS.escape("r-"+qid)}"]:checked`);
+      ok = !!(sel && sel.value.toUpperCase() === String(q.correct ?? q.answer ?? "").toUpperCase());
     }
     if (ok) correctCount++;
     card.classList.remove("correct", "wrong");
@@ -579,9 +761,10 @@ function gradePractice() {
 function copyToLms5Col() {
   if (!currentQuestions.length) return;
   const lines = currentQuestions.map((q, idx) => {
-    const text = (q.text || q.content || ("Câu " + (idx + 1))).replace(/[\t\r\n]+/g, " ");
+    const rawText = q.text || q.content || ("Câu " + (idx + 1));
+    const text = (rawText + questionImageMarkup(q, rawText, true)).replace(/[\t\r\n]+/g, " ");
     const kind = q.type === "short_answer" ? "short" : (q.type === "true_false" ? "tf" : "choice");
-    let ans = String(q.correct || q.answer || "A");
+    let ans = String(q.correct ?? q.answer ?? "A");
     let opts = "";
     if (kind === "choice") {
       const arr = Array.isArray(q.options) ? q.options.map(o => o.content || o) : Object.values(q.options || {});
@@ -605,18 +788,19 @@ function sendToQuizSlide() {
     return;
   }
   const qs = currentQuestions.map((q, i) => {
-    const content = q.text || q.content || ("Câu " + (i + 1));
+    const rawText = q.text || q.content || ("Câu " + (i + 1));
+    const content = rawText + questionImageMarkup(q, rawText, true);
     const explanation = q.solution || q.explanation || "";
     if (q.type === "true_false" && Array.isArray(q.statements)) {
       return { id: q.id || ("q" + (i + 1)), type: "true_false", content, statements: q.statements, explanation };
     }
     if (q.type === "short_answer") {
-      return { id: q.id || ("q" + (i + 1)), type: "short_answer", content, answer: String(q.correct || q.answer || ""), explanation };
+      return { id: q.id || ("q" + (i + 1)), type: "short_answer", content, answer: String(q.correct ?? q.answer ?? ""), explanation };
     }
     const opts = Array.isArray(q.options)
       ? q.options.map((o, oi) => ({ key: o.key || String.fromCharCode(65 + oi), content: o.content || String(o) }))
       : Object.entries(q.options || {}).map(([k, v]) => ({ key: k, content: String(v) }));
-    return { id: q.id || ("q" + (i + 1)), type: "single", content, options: opts, answer: String(q.correct || q.answer || "A").toUpperCase(), explanation };
+    return { id: q.id || ("q" + (i + 1)), type: "single", content, options: opts, answer: String(q.correct ?? q.answer ?? "A").toUpperCase(), explanation };
   });
   const examObj = { id: "custom_" + Date.now(), title: currentExam.name, subject: "Toán", questions: qs };
   localStorage.setItem("quizslide_exam_" + examObj.id, JSON.stringify(examObj));
@@ -624,14 +808,72 @@ function sendToQuizSlide() {
   window.location.href = "quiz-slide/slide.html?examId=" + encodeURIComponent(examObj.id);
 }
 
+// Anh ro rang trong image va ten tep anh chen trong text (du lieu cu).
+function imageURLs(value) {
+  if (typeof value !== "string" || !value.trim()) return [];
+  const path = value.trim().replace(/\\/g, "/").replace(/^(\.\/)+/, "");
+  const urls = [];
+  function add(p, base) {
+    try {
+      const u = new URL(p, base);
+      if (["http:", "https:"].includes(u.protocol) && !urls.includes(u.href)) urls.push(u.href);
+    } catch (_) {}
+  }
+  if (/^[a-z][a-z0-9+.-]*:/i.test(path) || path.startsWith("//") || path.startsWith("/")) {
+    add(path, document.baseURI);
+  } else if (/^JSONDL\//i.test(path)) {
+    add(path, document.baseURI);
+  } else if (!path.includes("/")) {
+    add("data/im/" + path, BANK_BASE);
+    add("exams/im/" + path, BANK_BASE);
+    if (currentExamURL) add(path, currentExamURL);
+  } else {
+    add(path, BANK_BASE);
+    if (currentExamURL) add(path, currentExamURL);
+  }
+  if (/^(?:JSONDL\/)?data\/im\//i.test(path)) {
+    add("exams/im/" + path.split("/").pop(), BANK_BASE);
+  }
+  return urls;
+}
+
+function imageMarkup(value, forExport = false) {
+  const urls = imageURLs(value);
+  if (!urls.length) return "";
+  const attr = forExport ? "" : ' data-image-urls="'+esc(JSON.stringify(urls))+'" data-image-index="0" onerror="handleImageError(this)"';
+  return '<img src="'+esc(urls[0])+'" alt="Hình minh họa" style="max-width:100%;height:auto;display:block;margin:8px auto;"'+attr+'>';
+}
+
+function questionImageMarkup(q, text, forExport = false) {
+  const values = Array.isArray(q.image) ? q.image : [q.image];
+  return values.filter(v => typeof v === "string" && v.trim()
+    && !String(text || "").includes(v.trim().split("/").pop()))
+    .map(v => imageMarkup(v, forExport)).join("");
+}
+
 function processContent(text) {
   if (!text) return "";
-  return String(text).replace(/([A-Za-z0-9_-]+\.(png|jpg|jpeg|gif))/gi,
-    '<img src="JSONDL/data/im/$1" onerror="handleImageError(this)" style="max-width:100%;display:block;margin:8px auto;border-radius:8px;">');
+  // Khong thay the ten anh ben trong the HTML/thuoc tinh (vi du src cua img).
+  return String(text).split(/(<[^<>]*>)/g).map(part => {
+    if (part.startsWith("<") && part.endsWith(">")) return part;
+    return part.replace(/(?:https?:\/\/[^\s<>"'$]+\/)?(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_-]+\.(?:png|jpg|jpeg|gif|webp|svg)(?![A-Za-z0-9_.-])/gi,
+      match => imageMarkup(match) || match);
+  }).join("");
 }
+
 function handleImageError(img) {
-  if (!img.tried) { img.tried = true; img.src = img.src.replace("JSONDL/data/im/", "JSONDL/exams/im/"); }
-  else { img.style.display = "none"; }
+  let urls = [];
+  try { urls = JSON.parse(img.dataset.imageUrls || "[]"); } catch (_) {}
+  const next = Number(img.dataset.imageIndex || 0) + 1;
+  if (next < urls.length) {
+    img.dataset.imageIndex = String(next); img.src = urls[next]; return;
+  }
+  img.onerror = null;
+  img.alt = "Không tải được hình minh họa";
+  const note = document.createElement("small");
+  note.style.cssText = "display:block;color:var(--danger);overflow-wrap:anywhere;";
+  note.textContent = "Không tìm thấy ảnh: " + (urls[0] || img.src);
+  img.replaceWith(note);
 }
 function toggleMenu() {
   document.getElementById("slideMenu").classList.toggle("active");
@@ -639,10 +881,13 @@ function toggleMenu() {
 }
 function updateMenu(list) {
   document.getElementById("slideList").innerHTML = list.map((q, i) => `
-    <div class="slide-item" onclick="scrollToQ('${esc(q.id || ("q_" + i))}')">
+    <div class="slide-item" data-question-id="${esc(q.id || ("q_" + i))}">
       <span><strong>Câu ${i + 1}</strong></span>
       <span class="badge ${(q.level || "nb").toLowerCase()}">${(q.level || "NB").toUpperCase()}</span>
     </div>`).join("");
+  document.getElementById("slideList").querySelectorAll("[data-question-id]").forEach(item => {
+    item.onclick = () => scrollToQ(item.dataset.questionId);
+  });
 }
 function scrollToQ(qid) {
   const el = document.getElementById("qcard_" + qid);
