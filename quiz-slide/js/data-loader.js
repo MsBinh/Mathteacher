@@ -15,7 +15,7 @@ import { DATA_SOURCE, SCORING, log } from './config.js';
 /* =========================================================================
    1. API CHÍNH
    ========================================================================= */
-export async function loadExam(examId, version = '1') {
+export async function loadExam(examId, version) {
   if (!examId) {
     throw new Error('Thiếu examId.');
   }
