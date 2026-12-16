@@ -185,7 +185,7 @@
 
 <script src="exam-publisher/config.js"></script>
 <script src="exam-publisher/client.js"></script>
-<script src="js/core/exam-12a1.js?release=20261216-de12"></script>
+<script src="js/core/exam-12a1.js?release=20261216-de20v1"></script>
 <script>
 let catalogStatus = "";
 let currentExamURL = "";
@@ -199,10 +199,9 @@ let currentQuestions = [];
 let activeLevelFilter = "ALL";
 let activeKeyword = "";
 
-// Tạm chỉ mở công khai tám đề 12A1 đã chốt. Không chỉnh sửa danh mục/dữ liệu nguồn.
+// Chỉ mở các đề có trong danh sách đã kiểm định.
 function isVerified12A1(exam) {
-  const m = /^DE((?:0[1-9]|1[0-2]))_12A1_HK1_12$/.exec(exam?.id ?? "");
-  return Boolean(m && exam.file === "JSON_20DE_12A1_2026/DE" + m[1] + "_12A1_HK1_12_verified.json");
+  return window.NtbExam12A1.approved(exam);
 }
 
 function norm(s) { return (s || "").toString().trim().toLowerCase(); }
@@ -386,7 +385,7 @@ async function initBank() {
     const data = validateCatalog(await fetchBankJson(CATALOG_URL));
     fullExamList = data.exams.filter(isVerified12A1).sort((a, b) => a.id.localeCompare(b.id));
     examGroups = data.groups.filter(g => fullExamList.some(e => e.group === g.name));
-    catalogStatus = fullExamList.length === window.NtbExam12A1.releases.length ? "" : "Chỉ tìm thấy " + fullExamList.length + "/12 đề 12A1 trong danh mục.";
+    catalogStatus = fullExamList.length === window.NtbExam12A1.releases.length ? "" : "Chỉ tìm thấy " + fullExamList.length + "/20 đề 12A1 trong danh mục.";
   } catch (e) {
     catalogStatus = "Không tải được danh mục 12A1: " + e.message;
     fullExamList = [];
@@ -715,7 +714,7 @@ function makeLmsQuestionRows(questions) {
     const id = "q" + (i + 1);
     const stem = q.text || q.content;
     const images = (Array.isArray(q.image) ? q.image : [q.image])
-      .filter(p => typeof p === "string" && /^data\/im\/DE(?:0[1-9]|1[0-2])_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png$/.test(p))
+      .filter(p => typeof p === "string" && /^data\/im\/DE(?:0[1-9]|1[0-9]|20)_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png$/.test(p))
       .map(p => "[Hình: " + p + "]");
     const text = [stem, ...images].join("\n");
     const skill = typeof q.skill === "string" ? q.skill : "";

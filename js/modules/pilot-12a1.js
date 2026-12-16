@@ -11,7 +11,7 @@ const button=(text,action)=>{const b=el("button",text);b.type="button";
 function applyMath(root){ window.renderMathInElement?.(root,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false,trust:false}); }
 function rich(root,value) {
  const raw=String(value??"");
- const rx=/(<table border='1' style='border-collapse:collapse;text-align:center;width:100%'>[\s\S]*?<\/table>)|<br\s*\/?>|\[Hình:\s*(data\/im\/DE(?:0[1-9]|1[0-2])_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png)\]/gi;
+ const rx=/(<table border='1' style='border-collapse:collapse;text-align:center;width:100%'>[\s\S]*?<\/table>)|<br\s*\/?>|\[Hình:\s*(data\/im\/DE(?:0[1-9]|1[0-9]|20)_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png)\]/gi;
  let pos=0;
  for(const part of raw.matchAll(rx)){
    root.append(document.createTextNode(raw.slice(pos,part.index)));
@@ -31,7 +31,7 @@ function rich(root,value) {
  root.append(document.createTextNode(raw.slice(pos)));
 }
 async function loadExam(entry){
- if(!entry||!window.NtbExam12A1.approved(entry))throw Error("Hãy chọn một trong 12 đề ôn.");
+ if(!entry||!window.NtbExam12A1.approved(entry))throw Error("Hãy chọn một trong 20 đề ôn.");
  return window.NtbExam12A1.loadRelease(entry,bank);
 }
 function answerForm(area,questions,submit){
@@ -114,7 +114,7 @@ by("offline").addEventListener("click",async()=>{
      ch.port1.onmessage=e=>{clearTimeout(tm);e.data?.ok?resolve():reject(Error("Chưa lưu đủ đề và hình: " + (e.data?.failed ?? []).slice(0,3).join(", ") + ". Bấm lưu lại để tải tệp còn thiếu."));};
    });
    sw.postMessage({op:"save-public"},[ch.port2]);await saved;
-   setStatus("Đã lưu 12 đề công khai và hình. Khi ngoại tuyến dùng nút Chạy thử giao và nộp bài. QuizSlide, đăng nhập và đồng bộ cần mạng; công thức hiện LaTeX nếu thư viện chưa tải.");
+   setStatus("Đã lưu 20 đề công khai và hình. Khi ngoại tuyến dùng nút Chạy thử giao và nộp bài. QuizSlide, đăng nhập và đồng bộ cần mạng; công thức hiện LaTeX nếu thư viện chưa tải.");
  }catch(e){setStatus(e.message);}
 });
 let db=null,profile=null;
