@@ -31,7 +31,7 @@ function rich(root,value) {
  root.append(document.createTextNode(raw.slice(pos)));
 }
 async function loadExam(entry){
- if(!entry||!window.NtbExam12A1.approved(entry))throw Error("Hãy chọn một trong 20 đề ôn.");
+ if(!entry||!window.NtbExam12A1.approved(entry))throw Error("Hãy chọn một đề ôn đã công bố.");
  return window.NtbExam12A1.loadRelease(entry,bank);
 }
 function answerForm(area,questions,submit){
@@ -114,7 +114,7 @@ by("offline").addEventListener("click",async()=>{
      ch.port1.onmessage=e=>{clearTimeout(tm);e.data?.ok?resolve():reject(Error("Chưa lưu đủ đề và hình: " + (e.data?.failed ?? []).slice(0,3).join(", ") + ". Bấm lưu lại để tải tệp còn thiếu."));};
    });
    sw.postMessage({op:"save-public"},[ch.port2]);await saved;
-   setStatus("Đã lưu 20 đề công khai và hình. Khi ngoại tuyến dùng nút Chạy thử giao và nộp bài. QuizSlide, đăng nhập và đồng bộ cần mạng; công thức hiện LaTeX nếu thư viện chưa tải.");
+   setStatus("Đã lưu 23 đề công khai và hình. Khi ngoại tuyến dùng nút Chạy thử giao và nộp bài. QuizSlide, đăng nhập và đồng bộ cần mạng; công thức hiện LaTeX nếu thư viện chưa tải.");
  }catch(e){setStatus(e.message);}
 });
 let db=null,profile=null;

@@ -1179,7 +1179,7 @@
 /* --- KẾT THÚC CỤM CSS --- */
 
  </style>
-<script src="../js/core/exam-12a1.js?release=20261216-de12"></script>
+<script src="../js/core/exam-12a1.js?release=20261216-hki-pv03"></script>
 </head>
 <body>
     <!-- Topbar -->
@@ -1595,7 +1595,7 @@
             let filtered = group === "__ALL__" ? [...fullExamList] :
                           fullExamList.filter(e => e.group === group);
             
-            filtered.sort((a, b) => a.name.localeCompare(b.name));
+            filtered.sort(window.NtbExam12A1.catalogOrder);
             
             filtered.forEach(exam => {
                 const option = document.createElement('option');

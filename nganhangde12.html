@@ -185,7 +185,7 @@
 
 <script src="exam-publisher/config.js"></script>
 <script src="exam-publisher/client.js"></script>
-<script src="js/core/exam-12a1.js?release=20261216-de20v1"></script>
+<script src="js/core/exam-12a1.js?release=20261216-hki-pv03"></script>
 <script>
 let catalogStatus = "";
 let currentExamURL = "";
@@ -383,9 +383,9 @@ function showLoadError(title, message, url = "", examId = "") {
 async function initBank() {
   try {
     const data = validateCatalog(await fetchBankJson(CATALOG_URL));
-    fullExamList = data.exams.filter(isVerified12A1).sort((a, b) => a.id.localeCompare(b.id));
+    fullExamList = data.exams.filter(isVerified12A1).sort(window.NtbExam12A1.catalogOrder);
     examGroups = data.groups.filter(g => fullExamList.some(e => e.group === g.name));
-    catalogStatus = fullExamList.length === window.NtbExam12A1.releases.length ? "" : "Chỉ tìm thấy " + fullExamList.length + "/20 đề 12A1 trong danh mục.";
+    catalogStatus = fullExamList.length === window.NtbExam12A1.releases.length ? "" : "Chỉ tìm thấy " + fullExamList.length + "/" + window.NtbExam12A1.releases.length + " đề trong danh mục.";
   } catch (e) {
     catalogStatus = "Không tải được danh mục 12A1: " + e.message;
     fullExamList = [];
@@ -420,7 +420,7 @@ function renderCatalogView() {
       </div>
       ${window.WebMrBinhPublished?.adminUrl ? '<a class="btn btn-sm" target="_blank" rel="noopener" href="'+esc(window.WebMrBinhPublished.adminUrl)+'">Quản lý đề ôn</a>' : ''}
       ${catalogStatus ? '<p role="alert" style="color:var(--danger);overflow-wrap:anywhere;">'+esc(catalogStatus)+'</p>' : ''}
-      <p role="status" style="margin:6px 0;color:var(--muted);">Danh mục hiện chỉ mở các đề 01–12 của bộ ôn 12A1. Các đề khác tạm ẩn.</p>
+      <p role="status" style="margin:6px 0;color:var(--muted);">Ba đề chuẩn ở đầu danh mục. Chỉ gồm Chương 1 và bài Tọa độ của vectơ trong không gian. Bộ 20 đề ôn 12A1 vẫn giữ nguyên.</p>
       <div class="grid-2">
         <div class="field">
           <label>Lọc theo Nhóm / Chuyên đề</label>
