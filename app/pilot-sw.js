@@ -1,5 +1,5 @@
 /* Chỉ cache tệp công khai. Không cache API, phiên, bài làm hoặc điểm. */
-const CACHE="ntb-pilot-public-v1";
+const CACHE="ntb-pilot-public-v2";
 const shell=["thu-nghiem.html","../js/core/layout.js","../js/core/exam-12a1.js","../js/modules/pilot-12a1.js"];
 const exams=["../JSONDL/JSON_20DE_12A1_2026/DE01_12A1_HK1_12_verified.json","../JSONDL/data/im/DE01_A1_HK1_12_C5.png","../JSONDL/data/im/DE01_A1_HK1_12_C6.png","../JSONDL/data/im/DE01_A1_HK1_12_C14.png","../JSONDL/data/im/DE01_A1_HK1_12_C18.png","../JSONDL/JSON_20DE_12A1_2026/DE02_12A1_HK1_12_verified.json","../JSONDL/data/im/DE02_A1_HK1_12_C5.png","../JSONDL/data/im/DE02_A1_HK1_12_C6.png","../JSONDL/data/im/DE02_A1_HK1_12_C7.png","../JSONDL/data/im/DE02_A1_HK1_12_C14.png","../JSONDL/data/im/DE02_A1_HK1_12_C21.png","../JSONDL/data/im/DE02_A1_HK1_12_C22.png","../JSONDL/JSON_20DE_12A1_2026/DE03_12A1_HK1_12_verified.json","../JSONDL/data/im/DE03_A1_HK1_12_C5.png","../JSONDL/data/im/DE03_A1_HK1_12_C6.png","../JSONDL/data/im/DE03_A1_HK1_12_C14.png","../JSONDL/data/im/DE03_A1_HK1_12_C21.png","../JSONDL/data/im/DE03_A1_HK1_12_C22.png","../JSONDL/JSON_20DE_12A1_2026/DE04_12A1_HK1_12_verified.json","../JSONDL/data/im/DE04_A1_HK1_12_C1.png","../JSONDL/data/im/DE04_A1_HK1_12_C5.png","../JSONDL/data/im/DE04_A1_HK1_12_C6.png","../JSONDL/data/im/DE04_A1_HK1_12_C14.png","../JSONDL/data/im/DE04_A1_HK1_12_C21.png","../JSONDL/data/im/DE04_A1_HK1_12_C22.png","../JSONDL/JSON_20DE_12A1_2026/DE05_12A1_HK1_12_verified.json","../JSONDL/data/im/DE05_A1_HK1_12_C5.png","../JSONDL/data/im/DE05_A1_HK1_12_C6.png","../JSONDL/data/im/DE05_A1_HK1_12_C14.png","../JSONDL/data/im/DE05_A1_HK1_12_C21.png","../JSONDL/data/im/DE05_A1_HK1_12_C22.png","../JSONDL/JSON_20DE_12A1_2026/DE06_12A1_HK1_12_verified.json","../JSONDL/data/im/DE06_A1_HK1_12_C5.png","../JSONDL/data/im/DE06_A1_HK1_12_C6.png","../JSONDL/data/im/DE06_A1_HK1_12_C13.png","../JSONDL/data/im/DE06_A1_HK1_12_C14.png","../JSONDL/data/im/DE06_A1_HK1_12_C21.png","../JSONDL/data/im/DE06_A1_HK1_12_C22.png","../JSONDL/JSON_20DE_12A1_2026/DE07_12A1_HK1_12_verified.json","../JSONDL/data/im/DE07_A1_HK1_12_C5.png","../JSONDL/data/im/DE07_A1_HK1_12_C6.png","../JSONDL/data/im/DE07_A1_HK1_12_C14.png","../JSONDL/data/im/DE07_A1_HK1_12_C18.png","../JSONDL/data/im/DE07_A1_HK1_12_C21.png","../JSONDL/data/im/DE07_A1_HK1_12_C22.png","../JSONDL/JSON_20DE_12A1_2026/DE08_12A1_HK1_12_verified.json","../JSONDL/data/im/DE08_A1_HK1_12_C1.png","../JSONDL/data/im/DE08_A1_HK1_12_C5.png","../JSONDL/data/im/DE08_A1_HK1_12_C6.png","../JSONDL/data/im/DE08_A1_HK1_12_C13.png","../JSONDL/data/im/DE08_A1_HK1_12_C14.png","../JSONDL/data/im/DE08_A1_HK1_12_C18.png","../JSONDL/data/im/DE08_A1_HK1_12_C21.png","../JSONDL/data/im/DE08_A1_HK1_12_C22.png"];
 const absolute=xs=>xs.map(x=>new URL(x,self.location.href).href);
@@ -8,8 +8,28 @@ self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("ntb-pilot-public-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("message",event=>{
   if(event.data?.op!=="save-public"||!event.ports[0]||!event.source?.url||new URL(event.source.url).pathname!==new URL("./thu-nghiem.html",self.location.href).pathname)return;
-  event.waitUntil(caches.open(CACHE).then(c=>c.addAll(absolute(exams))).then(()=>event.ports[0].postMessage({ok:true}),()=>event.ports[0].postMessage({ok:false})));
+  event.waitUntil(savePublic(event.ports[0]));
 });
+async function savePublic(port){
+  const failed=[];
+  try {
+    const c=await caches.open(CACHE);
+    const urls=absolute(exams);
+    for(let i=0;i<urls.length;i+=5){
+      await Promise.all(urls.slice(i,i+5).map(async url=>{
+        try{
+          if(await c.match(url))return;
+          let res=await fetch(url,{cache:"reload"});
+          if(!res.ok&&res.status>=500)res=await fetch(url,{cache:"reload"});
+          const kind=res.headers.get("content-type")??"";
+          if(!res.ok||(!kind.includes("json")&&!kind.startsWith("image/")))throw Error("HTTP "+res.status);
+          await c.put(url,res);
+        }catch(e){failed.push(new URL(url).pathname.split("/").pop()+" ("+e.message+")");}
+      }));
+    }
+    port.postMessage({ok:failed.length===0,failed});
+  }catch(e){port.postMessage({ok:false,failed:[e.message]});}
+}
 self.addEventListener("fetch",event=>{
   if(event.request.method!=="GET"||!allowed.has(event.request.url)||event.request.headers.has("Authorization"))return;
   event.respondWith(fetch(event.request).catch(async error=>{
