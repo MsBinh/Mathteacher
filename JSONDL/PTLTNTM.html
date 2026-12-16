@@ -1179,6 +1179,7 @@
 /* --- KẾT THÚC CỤM CSS --- */
 
  </style>
+<script src="../js/core/exam-12a1.js"></script>
 </head>
 <body>
     <!-- Topbar -->
@@ -1555,8 +1556,8 @@
                 if (!response.ok) throw new Error('Không tải được danh sách đề');
                 
                 const data = await response.json();
-                fullExamList = data.exams || [];
-                examGroups = data.groups || [];
+                fullExamList = (data.exams || []).filter(window.NtbExam12A1.approved);
+                examGroups = (data.groups || []).filter(g => fullExamList.some(e => e.group === g.name));
                 
                 populateGroupFilter();
                 
@@ -1623,31 +1624,13 @@ async function handleExamSelection() {
     showNotification(`⏳ Đang tải đề: ${currentExam.name}`, 'info');
 
     try {
-        // Tải câu hỏi
-        const resp = await fetch(currentExam.file + '?v=' + Date.now());
-        const questions = await resp.json();
-
-        // Tải đáp án
-        const keyResp = await fetch('master_keys.json?v=' + Date.now());
-        const allKeys = await keyResp.json();
-
-        // Gán đáp án và lời giải
-        currentQuestions = questions.map(q => {
-            const keyData = allKeys.find(k =>
-                String(k.examId) === examId && String(k.id) === String(q.id)
-            );
-
-            // Xử lý đặc biệt cho câu Đúng/Sai (4 ý)
-            if (q.type === 'true_false' && keyData && keyData.correct) {
-                q.correct = keyData.correct;
-            }
-
-            return {
-                ...q,
-                correct: keyData ? keyData.correct : (q.correct || ""),
-                solution: keyData?.solution || q.solution || ""
-            };
-        });
+        // Một tệp đã kiểm chứng là nguồn duy nhất cho đề, hình và đáp án.
+        const selected = currentExam;
+        const resp = await fetch(selected.file, {cache:"no-store"});
+        if (!resp.ok) throw Error("Không tải được tệp đề (HTTP " + resp.status + ").");
+        const questions = window.NtbExam12A1.normalize(await resp.json());
+        if (currentExam !== selected) return;
+        currentQuestions = questions;
 
         // Reset trạng thái
         isExamStarted = false;
@@ -1666,6 +1649,12 @@ async function handleExamSelection() {
     }
 }
         // ==================== EXAM DASHBOARD (PRE-START) ====================
+        function openApprovedQuizSlide() {
+            try {
+                window.NtbExam12A1.openQuiz(currentQuestions, currentExam, new URL("./", location.href), "../quiz-slide/slide.html");
+            } catch (err) { showNotification(err.message, "error"); }
+        }
+
         function renderExamDashboard() {
             // Lọc bỏ câu ID 0
             const validQuestions = currentQuestions.filter(q => String(q.id) !== "0");
@@ -1738,6 +1727,8 @@ async function handleExamSelection() {
                     <button class="start-btn" onclick="startExam()" id="startExamBtn">
                         🚀 BẮT ĐẦU LÀM BÀI
                     </button>
+                    <button type="button" class="start-btn" onclick="openApprovedQuizSlide()">Mở bằng QuizSlide</button>
+                    <p><a href="../app/thu-nghiem.html">Thử luồng giao đề và xem điểm</a></p>
                 </div>
             `;
             
