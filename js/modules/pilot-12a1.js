@@ -2,7 +2,7 @@
 "use strict";
 const by=id=>document.getElementById(id);
 const bank=new URL("../JSONDL/",location.href);
-const catalog=[{"id":"DE01_12A1_HK1_12","name":"Đề 01 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE01_12A1_HK1_12_verified.json"},{"id":"DE02_12A1_HK1_12","name":"Đề 02 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE02_12A1_HK1_12_verified.json"},{"id":"DE03_12A1_HK1_12","name":"Đề 03 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE03_12A1_HK1_12_verified.json"},{"id":"DE04_12A1_HK1_12","name":"Đề 04 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE04_12A1_HK1_12_verified.json"},{"id":"DE05_12A1_HK1_12","name":"Đề 05 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE05_12A1_HK1_12_verified.json"},{"id":"DE06_12A1_HK1_12","name":"Đề 06 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE06_12A1_HK1_12_verified.json"},{"id":"DE07_12A1_HK1_12","name":"Đề 07 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE07_12A1_HK1_12_verified.json"},{"id":"DE08_12A1_HK1_12","name":"Đề 08 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE08_12A1_HK1_12_verified.json"}];
+const catalog=window.NtbExam12A1.releases;
 const selected=()=>catalog.find(e=>e.id===by("catalog").value);
 const setStatus=s=>{by("status").textContent=String(s);};
 const el=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;};
@@ -32,9 +32,7 @@ function rich(root,value) {
 }
 async function loadExam(entry){
  if(!entry||!window.NtbExam12A1.approved(entry))throw Error("Hãy chọn một trong 8 đề 12A1.");
- const res=await fetch(new URL(entry.file,bank));
- if(!res.ok)throw Error("Không đọc được đề đã chọn.");
- return res.json();
+ return window.NtbExam12A1.loadRelease(entry,bank);
 }
 function answerForm(area,questions,submit){
  const form=el("form");
@@ -73,7 +71,14 @@ const compare=(a,b,kind)=>{
  return a===b;
 };
 for(const e of catalog){const o=el("option",e.name);o.value=e.id;by("catalog").append(o);}
-by("quiz").addEventListener("click",async()=>{try{const entry=selected();window.NtbExam12A1.openQuiz(await loadExam(entry),entry,bank,"../quiz-slide/slide.html");}catch(e){setStatus(e.message);}});
+try{
+ const entry=window.NtbExam12A1.query(new URLSearchParams(location.search));
+ if(entry)by("catalog").value=entry.id;
+}catch(err){setStatus(err.message);for(const id of ["quiz","copy","demo"])by(id).disabled=true;}
+by("lmsLink").addEventListener("click",()=>{
+ const entry=selected();if(entry)location.href=window.NtbExam12A1.link("../lms.html",entry,location.href);
+});
+by("quiz").addEventListener("click",async()=>{try{const entry=selected();window.NtbExam12A1.openQuiz(null,entry,bank,"../quiz-slide/slide.html");}catch(e){setStatus(e.message);}});
 by("copy").addEventListener("click",async()=>{
  const area=by("demoArea");
  try{
@@ -114,18 +119,16 @@ by("offline").addEventListener("click",async()=>{
 });
 let db=null,profile=null;
 const visibility=signed=>{by("connect").hidden=signed;by("logout").hidden=!signed;};
-async function checked(promise){const {data,error}=await promise;if(error)throw Error(error.message);return data;}
+const checked=window.NtbPilotAuth.data;
 by("connect").addEventListener("submit",async ev=>{
  ev.preventDefault();
  const submit=ev.submitter;submit.disabled=true;
  try{
-   const url=new URL(by("url").value.trim()); const key=by("key").value.trim();
-   if(url.protocol!=="https:"||!/^[a-z0-9]+\.supabase\.co$/.test(url.hostname)||url.port||url.username||url.password||url.pathname!=="/"||url.search||url.hash||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))throw Error("Chỉ chấp nhận URL supabase.co và khóa sb_publishable_ của dự án thử.");
-   const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm");
-   db=createClient(url.origin,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
-   const auth=await checked(db.auth.signInWithPassword({email:by("email").value,password:by("password").value}));
-   profile=await checked(db.from("ntb_profiles").select("id,full_name,role").eq("id",auth.user.id).single());
-   if(!["admin","teacher","student"].includes(profile.role))throw Error("Tài khoản chưa được phân quyền.");
+   const session=await window.NtbPilotAuth.signIn({
+     projectUrl:by("url").value, publishableKey:by("key").value,
+     email:by("email").value.trim(), password:by("password").value
+   });
+   db=session.client; profile=session.profile;
    await remoteView();
    visibility(true); setStatus("Đã đăng nhập khu thử nghiệm.");
  }catch(e){
@@ -138,7 +141,7 @@ by("logout").addEventListener("click",async()=>{
  finally{by("remote").replaceChildren();db=null;profile=null;visibility(false);setStatus("Đã đăng xuất.");}
 });
 async function remoteView(){
- const area=by("remote"); const staff=["admin","teacher"].includes(profile.role);
+ const area=by("remote"); const staff=window.NtbPilotAuth.canTeach(profile);
  const classes=await checked(db.from("ntb_classes").select("id,name").order("name"));
  const assignments=await checked(db.from("ntb_assignments").select("id,title,class_id,opens_at,closes_at").order("opens_at",{ascending:false}));
  area.replaceChildren(el("h3",profile.full_name+" · "+(staff?"Giáo viên/quản trị":"Học sinh")));

@@ -1626,9 +1626,8 @@ async function handleExamSelection() {
     try {
         // Một tệp đã kiểm chứng là nguồn duy nhất cho đề, hình và đáp án.
         const selected = currentExam;
-        const resp = await fetch(selected.file, {cache:"no-store"});
-        if (!resp.ok) throw Error("Không tải được tệp đề (HTTP " + resp.status + ").");
-        const questions = window.NtbExam12A1.normalize(await resp.json());
+        const release = window.NtbExam12A1.release(selected.id, selected.version ?? 1);
+        const questions = await window.NtbExam12A1.loadRelease(release, new URL("./", location.href));
         if (currentExam !== selected) return;
         currentQuestions = questions;
 
@@ -1727,7 +1726,8 @@ async function handleExamSelection() {
                     <button class="start-btn" onclick="startExam()" id="startExamBtn">
                         🚀 BẮT ĐẦU LÀM BÀI
                     </button>
-                    <button type="button" class="start-btn" onclick="openApprovedQuizSlide()">Mở bằng QuizSlide</button>
+                    <button type="button" class="start-btn" onclick="openApprovedQuizSlide()">Mở bằng QuizSlide · v1</button>
+                    <a href="../lms.html?examId=${encodeURIComponent(currentExam.id)}&amp;version=1">Mở trong LMS · v1</a>
                     <p><a href="../app/thu-nghiem.html">Thử luồng giao đề và xem điểm</a></p>
                 </div>
             `;

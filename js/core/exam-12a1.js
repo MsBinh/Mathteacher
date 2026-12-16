@@ -5,6 +5,35 @@
     const m = /^DE(0[1-8])_12A1_HK1_12$/.exec(e?.id ?? "");
     return Boolean(m && e.file === "JSON_20DE_12A1_2026/DE" + m[1] + "_12A1_HK1_12_verified.json");
   }
+  const releases = Object.freeze([{"id":"DE01_12A1_HK1_12","name":"Đề 01 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE01_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE01_12A1_HK1_12.json"},{"id":"DE02_12A1_HK1_12","name":"Đề 02 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE02_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE02_12A1_HK1_12.json"},{"id":"DE03_12A1_HK1_12","name":"Đề 03 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE03_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE03_12A1_HK1_12.json"},{"id":"DE04_12A1_HK1_12","name":"Đề 04 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE04_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE04_12A1_HK1_12.json"},{"id":"DE05_12A1_HK1_12","name":"Đề 05 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE05_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE05_12A1_HK1_12.json"},{"id":"DE06_12A1_HK1_12","name":"Đề 06 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE06_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE06_12A1_HK1_12.json"},{"id":"DE07_12A1_HK1_12","name":"Đề 07 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE07_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE07_12A1_HK1_12.json"},{"id":"DE08_12A1_HK1_12","name":"Đề 08 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE08_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE08_12A1_HK1_12.json"}].map(Object.freeze));
+  const looksLike12A1 = id => /_12A1_HK1_12$/i.test(String(id ?? ""));
+  function release(id, version = "1") {
+    const found = releases.find(e => e.id === id && String(e.version) === String(version));
+    if (!found) throw Error("Không có bản được công bố cho mã đề và phiên bản này.");
+    return found;
+  }
+  function query(params) {
+    const ids = [...params.getAll("examId"), ...params.getAll("exam_id")];
+    const versions = params.getAll("version");
+    if (!ids.length) {
+      if (versions.length) throw Error("Thiếu mã đề cho phiên bản được chọn.");
+      return null;
+    }
+    if (ids.length !== 1 || versions.length > 1) throw Error("Mã đề hoặc phiên bản bị khai báo lặp.");
+    return release(ids[0], versions.length ? versions[0] : "1");
+  }
+  function link(url, entry, base) {
+    const u = new URL(url, base);
+    u.searchParams.set("examId", entry.id);
+    u.searchParams.set("version", String(entry.version));
+    return u.href;
+  }
+  async function loadRelease(entry, bankBase) {
+    const e = release(entry.id, entry.version);
+    const res = await fetch(new URL(e.releaseFile, bankBase));
+    if (!res.ok) throw Error("Không tải được đề " + e.id + " bản v" + e.version + " (HTTP " + res.status + ").");
+    return normalize(await res.json());
+  }
   const image = /^data\/im\/DE0[1-8]_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png$/;
   const esc = s => String(s).replace(/[&<>"']/g,c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
   const optionPairs = value => Object.entries(value ?? {}).sort(([a],[b])=>a.localeCompare(b));
@@ -35,15 +64,10 @@
       if(q.type==="short_answer")return {...base,type:"short_answer",answer:String(q.correct)};
       return {...base,type:"single",options:optionPairs(q.options).map(([key,content])=>({key,content})),answer:q.correct};
     });
-    return {id:"custom_12a1_"+entry.id,title:entry.name,subject:"Toán",questions};
+    return {id:entry.id+"_v"+(entry.version??1),title:entry.name+" · v"+(entry.version??1),subject:"Toán",questions};
   }
   function openQuiz(raw,entry,bankBase,slideUrl) {
-    if(!approved(entry))throw Error("Đề này không thuộc 8 đề 12A1 đang thí điểm.");
-    const exam=quizExam(raw,entry,bankBase);
-    localStorage.setItem("quizslide_exam_"+exam.id,JSON.stringify(exam));
-    const url=new URL(slideUrl,location.href);
-    url.searchParams.set("examId",exam.id);
-    location.href=url.href;
+    location.href=link(slideUrl,release(entry.id,entry.version??1),location.href);
   }
   // Dữ liệu gốc đã được phê duyệt; chấm cộng mỗi ý Đúng/Sai 0,25 điểm.
   function makeLmsQuestionRows(questions) {
@@ -76,5 +100,5 @@
     return [{ id, text, kind:"short", skill, points:0.5, key:String(q.correct) }];
   });
 }
-  window.NtbExam12A1=Object.freeze({approved,normalize,toLms:raw=>makeLmsQuestionRows(normalize(raw)),quizExam,openQuiz});
+  window.NtbExam12A1=Object.freeze({approved,releases,release,looksLike12A1,query,link,loadRelease,normalize,toLms:raw=>makeLmsQuestionRows(normalize(raw)),quizExam,openQuiz});
 })();

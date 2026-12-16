@@ -261,6 +261,7 @@
     .att-pending-thumb img { width: 38px; height: 38px; object-fit: cover; border-radius: 6px; }
 
   </style>
+<script src="js/core/exam-12a1.js"></script>
 </head>
 <body>
 
@@ -2065,10 +2066,39 @@ function openExamCreatorModal(lessonId, sectionId) {
       <button type="button" class="btn btn-sm" style="margin-top:6px;" onclick="parseModalTsv()">⚡ Chuyển bảng 5 cột sang câu hỏi</button>
     </div>
     <div class="field"><label>Cấu trúc câu hỏi (JSON)</label><p class="muted" style="margin:0 0 5px;font-size:12px;">Từ Ngân hàng đề: bấm Chép JSON sang LMS rồi dán đè vào ô này. Đề 12A1 có 22 câu, 34 ô trả lời; mỗi ý Đúng/Sai tính 0,25 điểm trong LMS.</p><textarea id="meJson" rows="6" style="font-family:monospace; font-size:12px;">${esc(defaultJson)}</textarea></div>
+    <p id="meReleaseStatus" role="status" class="muted"></p>
     <div style="text-align:right;">
-      <button class="btn btn-primary" onclick="saveNewExam('${esc(lessonId)}', '${esc(sectionId)}')">🚀 Phát hành đề</button>
+      <button id="meReleaseSave" class="btn btn-primary" onclick="saveNewExam('${esc(lessonId)}', '${esc(sectionId)}')">🚀 Phát hành đề</button>
     </div>
   `);
+  if (!sectionId) preloadNtbRelease();
+}
+
+async function preloadNtbRelease() {
+  const query = new URLSearchParams(location.search);
+  if (!query.has("examId") && !query.has("exam_id") && !query.has("version")) return;
+  const status = document.getElementById("meReleaseStatus");
+  const save = document.getElementById("meReleaseSave");
+  const box = document.getElementById("meJson");
+  const title = document.getElementById("meTitle");
+  if (state.user?.role !== "teacher" || !state.currentClassId || !save || !box || !title) return;
+  const classId = state.currentClassId, teacherId = state.user.user_id;
+  save.disabled = true; box.value = ""; box.readOnly = true;
+  status.textContent = "Đang tải bản đề được chọn…";
+  try {
+    const bank = window.NtbExam12A1;
+    if (!bank) throw Error("Chưa tải được bộ đọc bản đề.");
+    const entry = bank.query(query);
+    const raw = await bank.loadRelease(entry, new URL("JSONDL/", location.href));
+    if (!box.isConnected || state.currentClassId !== classId || state.user?.user_id !== teacherId || !document.getElementById("dynModal")?.classList.contains("open")) return;
+    const rows = validateLmsQuestionRows(bank.toLms(raw));
+    title.value = entry.name + " · v" + entry.version;
+    box.value = JSON.stringify(rows, null, 2);
+    status.textContent = "Đã nạp bản v" + entry.version + ": 22 câu, 34 ô. Kiểm tra lớp và thời gian trước khi phát hành.";
+    save.disabled = false;
+  } catch (err) {
+    status.textContent = "Không nạp được bản đề: " + err.message;
+  } finally { box.readOnly = false; }
 }
 
 function validateLmsQuestionRows(rows) {
@@ -2144,6 +2174,7 @@ function parseModalTsv() {
 }
 
 async function saveNewExam(lessonId, sectionId) {
+  if (state.user?.role !== "teacher" || document.getElementById("meReleaseSave")?.disabled) return;
   const title = document.getElementById("meTitle").value.trim();
   if (!title) return showToast("Vui lòng nhập tên đề kiểm tra");
   let qs;

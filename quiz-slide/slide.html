@@ -164,6 +164,7 @@
 
   <script src="../exam-publisher/config.js"></script>
   <script src="../exam-publisher/client.js"></script>
+  <script src="../js/core/exam-12a1.js"></script>
   <script type="module">
     /* ---------------------------------------------------------
        IMPORT — KHỚP CHÍNH XÁC VỚI CÁC NAMED EXPORT TRONG config.js
@@ -178,7 +179,10 @@
     import { submitResult, flushPendingResults } from './js/firebase-sync.js';
 
     /* ---------- 1. Đọc tham số URL ---------- */
-    const examId      = getParam('examId',    DEFAULTS.EXAM_ID);
+    const queryParams = new URLSearchParams(location.search);
+    const examId = queryParams.has("examId") ? queryParams.get("examId") : (queryParams.has("exam_id") ? queryParams.get("exam_id") : DEFAULTS.EXAM_ID);
+    const publicVersioned12A1 = Boolean(window.NtbExam12A1?.looksLike12A1(examId));
+    const releaseVersion = queryParams.has("version") ? queryParams.get("version") : "1";
     const studentId   = getParam('studentId', DEFAULTS.STUDENT_ID);
     const studentName = getParam('studentName', '');
 
@@ -236,8 +240,9 @@
 
     /* ---------- 5. Tải dữ liệu đề thi ---------- */
     try {
-      const exam = await loadExam(examId);
+      const exam = await loadExam(examId, (queryParams.getAll("examId").length + queryParams.getAll("exam_id").length > 1 || queryParams.getAll("version").length > 1) ? "" : releaseVersion);
       engine.setExam(exam);
+      if (publicVersioned12A1) dom.btnSubmit.textContent = "Chấm thử";
       dom.loading.hidden = true;
       dom.app.hidden = false;
     } catch (err) {
@@ -251,6 +256,7 @@
     /* ---------- 6. Nộp bài ---------- */
     async function handleSubmit() {
       const result  = engine.getResult();
+      if (publicVersioned12A1) { openSummary(result, {ok:true, offline:false, practice:true}); return; }
       const missing = result.totalQuestions - result.answeredCount;
 
       const question = missing > 0
@@ -298,7 +304,8 @@
       }).join('');
 
       let noteHtml;
-      if (response && response.ok && !response.offline) {
+      if (response?.practice) { noteHtml = 'Chỉ chấm thử trên trình duyệt, không gửi kết quả lên Firebase.'; }
+      else if (response && response.ok && !response.offline) {
         noteHtml = 'Đã đồng bộ lên Firestore (mã: <code>' + response.id + '</code>).';
       } else {
         noteHtml = 'Bài làm đang được lưu tạm cục bộ và sẽ tự đồng bộ khi có mạng.';
@@ -354,7 +361,7 @@
     });
 
     /* ---------- 9. Gửi lại bài làm tồn đọng ---------- */
-    flushPendingResults().then(function (n) {
+    if (!publicVersioned12A1) flushPendingResults().then(function (n) {
       if (n > 0) showToast('📤 Đã đồng bộ ' + n + ' bài làm tồn đọng.', 'success');
     });
 
