@@ -1,11 +1,11 @@
-/* NTB DIGITAL: adapters for the 8 approved static 12A1 files only. */
+/* NTB DIGITAL: adapters for the 12 approved static 12A1 files only. */
 (() => {
   "use strict";
   function approved(e) {
-    const m = /^DE(0[1-8])_12A1_HK1_12$/.exec(e?.id ?? "");
+    const m = /^DE((?:0[1-9]|1[0-2]))_12A1_HK1_12$/.exec(e?.id ?? "");
     return Boolean(m && e.file === "JSON_20DE_12A1_2026/DE" + m[1] + "_12A1_HK1_12_verified.json");
   }
-  const releases = Object.freeze([{"id":"DE01_12A1_HK1_12","name":"Đề 01 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE01_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE01_12A1_HK1_12.json"},{"id":"DE02_12A1_HK1_12","name":"Đề 02 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE02_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE02_12A1_HK1_12.json"},{"id":"DE03_12A1_HK1_12","name":"Đề 03 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE03_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE03_12A1_HK1_12.json"},{"id":"DE04_12A1_HK1_12","name":"Đề 04 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE04_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE04_12A1_HK1_12.json"},{"id":"DE05_12A1_HK1_12","name":"Đề 05 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE05_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE05_12A1_HK1_12.json"},{"id":"DE06_12A1_HK1_12","name":"Đề 06 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE06_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE06_12A1_HK1_12.json"},{"id":"DE07_12A1_HK1_12","name":"Đề 07 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE07_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE07_12A1_HK1_12.json"},{"id":"DE08_12A1_HK1_12","name":"Đề 08 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE08_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE08_12A1_HK1_12.json"}].map(Object.freeze));
+  const releases = Object.freeze([{"id":"DE01_12A1_HK1_12","name":"Đề 01 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE01_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE01_12A1_HK1_12.json"},{"id":"DE02_12A1_HK1_12","name":"Đề 02 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE02_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE02_12A1_HK1_12.json"},{"id":"DE03_12A1_HK1_12","name":"Đề 03 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE03_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE03_12A1_HK1_12.json"},{"id":"DE04_12A1_HK1_12","name":"Đề 04 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE04_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE04_12A1_HK1_12.json"},{"id":"DE05_12A1_HK1_12","name":"Đề 05 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE05_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE05_12A1_HK1_12.json"},{"id":"DE06_12A1_HK1_12","name":"Đề 06 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE06_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE06_12A1_HK1_12.json"},{"id":"DE07_12A1_HK1_12","name":"Đề 07 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE07_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE07_12A1_HK1_12.json"},{"id":"DE08_12A1_HK1_12","name":"Đề 08 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE08_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE08_12A1_HK1_12.json"},{"id":"DE09_12A1_HK1_12","name":"Đề 09 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE09_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE09_12A1_HK1_12.json"},{"id":"DE10_12A1_HK1_12","name":"Đề 10 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE10_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE10_12A1_HK1_12.json"},{"id":"DE11_12A1_HK1_12","name":"Đề 11 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE11_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE11_12A1_HK1_12.json"},{"id":"DE12_12A1_HK1_12","name":"Đề 12 - Ôn tập cuối HK1 Toán 12 (12A1)","file":"JSON_20DE_12A1_2026/DE12_12A1_HK1_12_verified.json","version":1,"releaseFile":"releases/12a1/v1/DE12_12A1_HK1_12.json"}].map(Object.freeze));
   const looksLike12A1 = id => /_12A1_HK1_12$/i.test(String(id ?? ""));
   function release(id, version = "1") {
     const found = releases.find(e => e.id === id && String(e.version) === String(version));
@@ -34,7 +34,7 @@
     if (!res.ok) throw Error("Không tải được đề " + e.id + " bản v" + e.version + " (HTTP " + res.status + ").");
     return normalize(await res.json());
   }
-  const image = /^data\/im\/DE0[1-8]_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png$/;
+  const image = /^data\/im\/DE(?:0[1-9]|1[0-2])_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png$/;
   const esc = s => String(s).replace(/[&<>"']/g,c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
   const optionPairs = value => Object.entries(value ?? {}).sort(([a],[b])=>a.localeCompare(b));
   function normalize(raw) {
@@ -80,7 +80,7 @@
     const id = "q" + (i + 1);
     const stem = q.text || q.content;
     const images = (Array.isArray(q.image) ? q.image : [q.image])
-      .filter(p => typeof p === "string" && /^data\/im\/DE0[1-8]_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png$/.test(p))
+      .filter(p => typeof p === "string" && /^data\/im\/DE(?:0[1-9]|1[0-2])_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png$/.test(p))
       .map(p => "[Hình: " + p + "]");
     const text = [stem, ...images].join("\n");
     const skill = typeof q.skill === "string" ? q.skill : "";
@@ -93,7 +93,7 @@
     if (q.type === "true_false") {
       return q.statements.map((st, j) => {
         const letter = "abcd"[j];
-        return { id:id + letter, text:(j === 0 ? text : stem) + "\n" + (i+1) + letter + ") " + st.content,
+        return { id:id + letter, text:text + "\n" + (i+1) + letter + ") " + st.content,
           kind:"tf", skill, points:0.25, opt:["Đúng","Sai"], key:String(st.answer) };
       });
     }
