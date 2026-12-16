@@ -22,7 +22,8 @@ export async function loadExam(examId, version = '1') {
 
   const adapter = globalThis.NtbExam12A1;
   let raw;
-  if (adapter?.looksLike12A1(examId)) {
+  if (/_12A1_HK1_12$/i.test(examId)) {
+    if (typeof adapter?.loadRelease !== "function") throw new Error("Bộ đọc phiên bản chưa cập nhật. Hãy tải lại trang.");
     const entry = adapter.release(examId, version);
     const bank = new URL('../../JSONDL/', import.meta.url);
     raw = adapter.quizExam(await adapter.loadRelease(entry, bank), entry, bank);
