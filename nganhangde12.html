@@ -186,7 +186,6 @@
 <script src="exam-publisher/config.js"></script>
 <script src="exam-publisher/client.js"></script>
 <script>
-let publisherStatus = "";
 let catalogStatus = "";
 let currentExamURL = "";
 const BANK_BASE = new URL("JSONDL/", document.baseURI);
@@ -199,40 +198,11 @@ let currentQuestions = [];
 let activeLevelFilter = "ALL";
 let activeKeyword = "";
 
-const SAMPLE_EXAMS = [
-  {
-    id: "MAU_TOAN12_01",
-    name: "Đề mẫu ôn tập THPT 2026 — Hàm số & Nguyên hàm (Demo sẵn)",
-    group: "Toán 12 · Ôn thi THPT",
-    question_count: 3,
-    inlineQuestions: [
-      {
-        id: "M12_Q1", level: "nb", type: "multiple_choice",
-        text: "Cho hàm số $y = x^3 - 3x^2 + 2$. Điểm cực tiểu của hàm số là:",
-        options: { A: "$x = 0$", B: "$x = 2$", C: "$x = 1$", D: "$x = -1$" },
-        correct: "B",
-        solution: "Ta có $y' = 3x^2 - 6x = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$. Đổi dấu từ âm sang dương qua $x=2$ nên $x=2$ là điểm cực tiểu."
-      },
-      {
-        id: "M12_Q2", level: "th", type: "true_false",
-        text: "Xét hàm số $f(x) = 2x + \\cos x$ trên $\\mathbb{R}$. Các mệnh đề sau Đúng hay Sai?",
-        statements: [
-          { key: "a", content: "$f(0) = 1$", answer: true },
-          { key: "b", content: "$f'(x) = 2 + \\sin x$", answer: false },
-          { key: "c", content: "Hàm số đồng biến trên $\\mathbb{R}$", answer: true },
-          { key: "d", content: "$\\int f(x)\\,dx = x^2 - \\sin x + C$", answer: false }
-        ],
-        solution: "$f'(x) = 2 - \\sin x > 0 \\,\\forall x \\in \\mathbb{R}$ nên hàm số đồng biến trên $\\mathbb{R}$; $\\int (2x+\\cos x)\\,dx = x^2 + \\sin x + C$."
-      },
-      {
-        id: "M12_Q3", level: "vd", type: "short_answer",
-        text: "Tính tích phân $I = \\int_{0}^{2} (3x^2 + 1)\\,dx$.",
-        correct: "10",
-        solution: "$I = \\left.(x^3 + x)\\right|_0^2 = (8 + 2) - 0 = 10$."
-      }
-    ]
-  }
-];
+// Tạm chỉ mở công khai tám đề 12A1 đã chốt. Không chỉnh sửa danh mục/dữ liệu nguồn.
+function isVerified12A1(exam) {
+  const m = /^DE(0[1-8])_12A1_HK1_12$/.exec(exam?.id ?? "");
+  return Boolean(m && exam.file === "JSON_20DE_12A1_2026/DE" + m[1] + "_12A1_HK1_12_verified.json");
+}
 
 function norm(s) { return (s || "").toString().trim().toLowerCase(); }
 function esc(s) {
@@ -413,45 +383,15 @@ function showLoadError(title, message, url = "", examId = "") {
 async function initBank() {
   try {
     const data = validateCatalog(await fetchBankJson(CATALOG_URL));
-    fullExamList = data.exams;
-    examGroups = data.groups;
-    catalogStatus = data.warnings.length ? "Danh mục: " + data.warnings.join(" · ") : "";
+    fullExamList = data.exams.filter(isVerified12A1).sort((a, b) => a.id.localeCompare(b.id));
+    examGroups = data.groups.filter(g => fullExamList.some(e => e.group === g.name));
+    catalogStatus = fullExamList.length === 8 ? "" : "Chỉ tìm thấy " + fullExamList.length + "/8 đề 12A1 trong danh mục.";
   } catch (e) {
-    catalogStatus = "Không tải được danh mục: " + e.message + " — " + CATALOG_URL + ". Đang hiển thị đề mẫu.";
-    fullExamList = SAMPLE_EXAMS;
-    examGroups = [{ name: "Toán 12 · Ôn thi THPT", icon: "📘" }];
+    catalogStatus = "Không tải được danh mục 12A1: " + e.message;
+    fullExamList = [];
+    examGroups = [];
   }
   renderCatalogView();
-  const api=window.WebMrBinhPublished;
-  if (!api?.publicUrl) return;
-  publisherStatus="Đang đồng bộ đề công bố…";
-  updatePublisherStatus();
-  try {
-    const rows=await api.list();
-    const known=new Set(fullExamList.map(e=>norm(e.id)));
-    const added=[];
-    for (const row of rows) {
-      if (known.has(norm(row.id))) continue;
-      known.add(norm(row.id));
-      added.push({id:row.id,name:row.title,group:row.group,question_count:row.count,published:true});
-    }
-    fullExamList=[...added,...fullExamList];
-    for (const e of added) if(!examGroups.some(g=>g.name===e.group)) examGroups.push({name:e.group,icon:""});
-    publisherStatus=added.length?added.length+" đề đã công bố.":"Chưa có đề mới công bố.";
-    if(!currentExam) {
-      const v=document.getElementById("filterGroup")?.value||"";
-      const t=document.getElementById("searchBank")?.value||"";
-      renderCatalogView();
-      if(v) document.getElementById("filterGroup").value=v;
-      document.getElementById("searchBank").value=t;
-      renderExamGrid();
-    }
-  } catch (e) { publisherStatus="Chưa tải được đề mới. Đề có sẵn vẫn dùng được."; }
-  updatePublisherStatus();
-}
-function updatePublisherStatus(){
-  const node=document.getElementById("publisherStatus");
-  if(node)node.textContent=publisherStatus;
 }
 
 function renderCatalogView() {
@@ -479,7 +419,7 @@ function renderCatalogView() {
       </div>
       ${window.WebMrBinhPublished?.adminUrl ? '<a class="btn btn-sm" target="_blank" rel="noopener" href="'+esc(window.WebMrBinhPublished.adminUrl)+'">Quản lý đề ôn</a>' : ''}
       ${catalogStatus ? '<p role="alert" style="color:var(--danger);overflow-wrap:anywhere;">'+esc(catalogStatus)+'</p>' : ''}
-      <p id="publisherStatus" role="status" style="margin:6px 0;color:var(--muted);">${esc(publisherStatus)}</p>
+      <p role="status" style="margin:6px 0;color:var(--muted);">Danh mục hiện chỉ mở các đề 01–08 của lớp 12A1. Các đề khác tạm ẩn.</p>
       <div class="grid-2">
         <div class="field">
           <label>Lọc theo Nhóm / Chuyên đề</label>
@@ -627,7 +567,7 @@ function renderExamView() {
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
         <button class="btn btn-ok btn-sm" onclick="gradePractice()">✅ Chấm thử</button>
         <button class="btn btn-sm" onclick="toggleSolutions()">💡 Hiện/Ẩn lời giải</button>
-        ${currentExam.published ? '' : '<button class="btn btn-primary btn-sm" onclick="copyToLms5Col()">📋 Chép 5 cột sang LMS</button>'}
+        ${currentExam.published ? '' : '<button class="btn btn-primary btn-sm" onclick="copyLmsJson()">📋 Chép JSON sang LMS</button>'}
         <button class="btn btn-warn btn-sm" onclick="sendToQuizSlide()">🎞️ Chiếu bằng QuizSlide</button>
         <button class="btn btn-sm" onclick="window.print()">🖨️ In / Lưu PDF</button>
       </div>
@@ -758,27 +698,55 @@ function gradePractice() {
   toast(`Kết quả tự luyện: ${correctCount}/${currentQuestions.length} câu đúng (${score}/10 điểm)`);
 }
 
-function copyToLms5Col() {
-  if (!currentQuestions.length) return;
-  const lines = currentQuestions.map((q, idx) => {
-    const rawText = q.text || q.content || ("Câu " + (idx + 1));
-    const text = (rawText + questionImageMarkup(q, rawText, true)).replace(/[\t\r\n]+/g, " ");
-    const kind = q.type === "short_answer" ? "short" : (q.type === "true_false" ? "tf" : "choice");
-    let ans = String(q.correct ?? q.answer ?? "A");
-    let opts = "";
-    if (kind === "choice") {
-      const arr = Array.isArray(q.options) ? q.options.map(o => o.content || o) : Object.values(q.options || {});
-      opts = arr.map(s => String(s).replace(/[\t\r\n;]+/g, " ")).join(";");
-    } else if (kind === "tf" && Array.isArray(q.statements)) {
-      ans = q.statements.map(s => s.answer ? "Đ" : "S").join("");
-      opts = q.statements.map(s => String(s.content).replace(/[\t\r\n;]+/g, " ")).join(";");
+function makeLmsQuestionRows(questions) {
+  if (questions.length !== 22 ||
+      questions.slice(0,12).some(q => q.type !== "multiple_choice") ||
+      questions.slice(12,16).some(q => q.type !== "true_false" || q.statements?.length !== 4) ||
+      questions.slice(16).some(q => q.type !== "short_answer"))
+    throw new Error("Tệp không theo cấu trúc 12 trắc nghiệm, 4 đúng/sai, 6 trả lời ngắn.");
+  return questions.flatMap((q, i) => {
+    const id = "q" + (i + 1);
+    const stem = q.text || q.content;
+    const images = (Array.isArray(q.image) ? q.image : [q.image])
+      .filter(p => typeof p === "string" && /^data\/im\/DE0[1-8]_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png$/.test(p))
+      .map(p => "[Hình: " + p + "]");
+    const text = [stem, ...images].join("\n");
+    const skill = typeof q.skill === "string" ? q.skill : "";
+    if (q.type === "multiple_choice") {
+      const pairs = optionPairs(q.options);
+      const idx = pairs.findIndex(([key]) => key === q.correct);
+      if (pairs.length !== 4 || idx < 0) throw new Error("Phương án không hợp lệ ở câu " + (i + 1) + ".");
+      return [{ id, text, kind:"choice", skill, points:0.25, opt:pairs.map(([,v]) => v), key:String(idx) }];
     }
-    const pts = (10 / currentQuestions.length).toFixed(2);
-    return [text, kind, ans, opts, pts].join("\t");
+    if (q.type === "true_false") {
+      return q.statements.map((st, j) => {
+        const letter = "abcd"[j];
+        return { id:id + letter, text:(j === 0 ? text : stem) + "\n" + (i+1) + letter + ") " + st.content,
+          kind:"tf", skill, points:0.25, opt:["Đúng","Sai"], key:String(st.answer) };
+      });
+    }
+    return [{ id, text, kind:"short", skill, points:0.5, key:String(q.correct) }];
   });
-  navigator.clipboard.writeText(lines.join("\n"))
-    .then(() => toast("📋 Đã sao chép bảng 5 cột! Thầy mở LMS -> Tạo đề -> dán trực tiếp."))
-    .catch(() => alert("Không sao chép tự động được. Hãy kiểm tra quyền clipboard."));
+}
+
+async function copyLmsJson() {
+  try {
+    const raw = JSON.stringify(makeLmsQuestionRows(currentQuestions), null, 2);
+    try {
+      await navigator.clipboard.writeText(raw);
+      toast("Đã chép JSON. Trong LMS → Tạo đề → dán đè vào ô Cấu trúc câu hỏi (JSON).");
+    } catch (_) {
+      const dialog = document.createElement("dialog");
+      dialog.style.cssText = "width:min(92vw,640px);padding:16px;border-radius:12px;";
+      dialog.innerHTML = '<p>Sao chép JSON dưới đây, rồi dán vào ô Cấu trúc câu hỏi (JSON) trong LMS.</p><textarea aria-label="JSON đề kiểm tra" rows="9" style="width:100%;box-sizing:border-box;" readonly></textarea><form method="dialog"><button>Đóng</button></form>';
+      document.body.append(dialog);
+      dialog.addEventListener("close", () => dialog.remove(), { once:true });
+      const box = dialog.querySelector("textarea");
+      box.value = raw;
+      dialog.showModal();
+      box.select();
+    }
+  } catch (e) { toast(e.message); }
 }
 
 function sendToQuizSlide() {
