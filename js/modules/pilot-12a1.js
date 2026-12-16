@@ -118,7 +118,13 @@ by("offline").addEventListener("click",async()=>{
  }catch(e){setStatus(e.message);}
 });
 let db=null,profile=null;
-const visibility=signed=>{by("connect").hidden=signed;by("logout").hidden=!signed;if(new URLSearchParams(location.search).get("lop")==="12A1")by("sample-panel").hidden=!(signed && window.NtbPilotAuth.canTeach(profile));};
+const params=new URLSearchParams(location.search);
+const online=params.get("mode")==="online"||params.get("lop")==="12A1";
+const visibility=signed=>{
+ by("connect").hidden=signed;
+ by("logout").hidden=!signed;
+ if(online&&!signed)by("sample-panel").hidden=true;
+};
 const checked=window.NtbPilotAuth.data;
 by("connect").addEventListener("submit",async ev=>{
  ev.preventDefault();
@@ -130,10 +136,10 @@ by("connect").addEventListener("submit",async ev=>{
    });
    db=session.client; profile=session.profile;
    await remoteView();
-   visibility(true); setStatus("Đã đăng nhập khu thử nghiệm.");
+   visibility(true); setStatus("Đã đăng nhập Kiểm tra online.");
  }catch(e){
    if(db)await db.auth.signOut({scope:"local"}).catch(()=>{});
-   db=null;profile=null;by("remote").replaceChildren();setStatus("Chưa kết nối được khu thử nghiệm: "+e.message);
+   db=null;profile=null;by("remote").replaceChildren();visibility(false);setStatus("Chưa kết nối được khu thử nghiệm: "+e.message);
  }finally{by("password").value="";submit.disabled=false;}
 });
 by("logout").addEventListener("click",async()=>{
@@ -144,10 +150,11 @@ async function remoteView(){
  const area=by("remote"); const staff=window.NtbPilotAuth.canTeach(profile);
  const classes=await checked(db.from("ntb_classes").select("id,name").order("name"));
  const assignments=await checked(db.from("ntb_assignments").select("id,title,class_id,opens_at,closes_at,exam_family_id,exam_version,source_exam_id").order("opens_at",{ascending:false}));
+ if(online)by("sample-panel").hidden=!(staff&&classes.length);
  area.replaceChildren(el("h3",profile.full_name+" · "+(staff?"Giáo viên/quản trị":"Học sinh")));
  if(!classes.length)area.append(el("p","Tài khoản chưa có lớp thử nghiệm."));
  if(staff&&classes.length){
-   const choose=el("select");choose.setAttribute("aria-label","Lớp thử nghiệm");
+   const choose=el("select");choose.setAttribute("aria-label","Lớp nhận đề");
    classes.forEach(c=>{const o=el("option",c.name);o.value=c.id;choose.append(o);});
    const previous=el("select");previous.setAttribute("aria-label","Phiên bản đề trước");
    function updatePrevious(){
@@ -166,7 +173,9 @@ async function remoteView(){
    choose.addEventListener("change",updatePrevious);
    by("catalog").onchange=updatePrevious;
    updatePrevious();
-   area.append(choose,previous,button("Giao đề thử trong 15 phút",async()=>{
+   const classLabel=el("label","Lớp nhận đề ");classLabel.append(choose);
+   const versionLabel=el("label","Phiên bản ");versionLabel.append(previous);
+   area.append(classLabel,versionLabel,button("Giao đề thử trong 15 phút",async()=>{
      const entry=selected();
      const classId=choose.value, previousId=previous.value||null;
      if(!confirm("Giao "+entry.name+" · nguồn v"+entry.version+" cho lớp thử đã chọn?"))return;
@@ -176,7 +185,7 @@ async function remoteView(){
      await remoteView();setStatus("Đã giao đề cho lớp thử.");
    }));
  }
- if(!assignments.length)area.append(el("p","Chưa có đề được giao."));
+ if(!assignments.length)area.append(el("p",staff&&classes.length?"Chưa giao đề nào. Chọn đề ở mục trên, sau đó chọn lớp nhận đề.":"Chưa có đề được giao."));
  for(const a of assignments){
    const card=el("div");card.className="panel";card.append(el("strong",a.title+(a.exam_version?" · bản lớp v"+a.exam_version:"")),el("p","Đóng lúc: "+new Date(a.closes_at).toLocaleString("vi-VN")));
    const out=el("div");
