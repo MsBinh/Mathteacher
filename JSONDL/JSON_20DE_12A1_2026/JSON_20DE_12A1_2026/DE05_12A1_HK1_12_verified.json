@@ -172,12 +172,12 @@
     "image": "",
     "options": {
       "A": "$476{,}0$",
-      "B": "$21{,}8$",
+      "B": "$21{,}5$",
       "C": "$20{,}5$",
       "D": "$23{,}4$"
     },
     "correct": "B",
-    "solution": "Giá trị đại diện: $110; 130; 150; 170; 190$. Trung bình $\\overline{x} = 146$. Phương sai $s^2 = 464 \\Rightarrow s = \\sqrt{464} \\approx 21{,}5$ (lựa chọn gần nhất theo phương án đề là $21{,}8$). Chọn B."
+    "solution": "Cỡ mẫu $n=10$. Giá trị đại diện: $110; 130; 150; 170; 190$. Số trung bình $\\bar x=\\dfrac{1\\cdot 110+3\\cdot 130+4\\cdot 150+1\\cdot 170+1\\cdot 190}{10}=146$. Phương sai $s^2=\\dfrac{1\\cdot 110^2+3\\cdot 130^2+4\\cdot 150^2+1\\cdot 170^2+1\\cdot 190^2}{10}-\\bar x^2=464$. Độ lệch chuẩn $s=\\sqrt{s^2}\\approx 21{,}5$. Chọn B."
   },
   {
     "id": "13",
@@ -207,7 +207,7 @@
       "D": "Độ dài vectơ $\\vec{u} = \\vec{AA'} + \\vec{BC} + \\vec{CD}$ bằng $a\\sqrt{3}$."
     },
     "correct": "T,T,F,T",
-    "solution": "a) Đúng: theo quy tắc hình hộp.<br>b) Đúng: hai đường chéo hình vuông $ABCD$ vuông góc với nhau nên $\\vec{AC} \\cdot \\vec{BD} = 0$.<br>c) Sai: vì $\\vec{CD'} = \\vec{BA'} = -\\vec{AB'}$ nên hai vectơ $\\vec{AB'}$ và $\\vec{CD'}$ ngược hướng, góc giữa chúng bằng $180^\\circ$.<br>d) Đúng: $\\vec{u} = \\vec{AA'} + \\vec{AD} - \\vec{AB}$, do ba vectơ đôi một vuông góc có độ dài $a$ nên $|\\vec{u}| = a\\sqrt{3}$."
+    "solution": "a) Đúng: theo quy tắc hình hộp.<br>b) Đúng: hai đường chéo hình vuông $ABCD$ vuông góc với nhau nên $\\vec{AC} \\cdot \\vec{BD} = 0$.<br>c) Sai: $\\vec{AB'}=\\vec{AB}+\\vec{AA'}$ và $\\vec{CD'}=-\\vec{AB}+\\vec{AA'}$. Tích vô hướng bằng $-a^2+a^2=0$, nên góc bằng $90^\\circ$, không phải $45^\\circ$.<br>d) Đúng: $\\vec{u} = \\vec{AA'} + \\vec{AD} - \\vec{AB}$, do ba vectơ đôi một vuông góc có độ dài $a$ nên $|\\vec{u}| = a\\sqrt{3}$."
   },
   {
     "id": "15",
@@ -234,10 +234,10 @@
       "A": "Chiều dài trung bình các sản phẩm của cả hai máy đều bằng $50{,}5\\text{ mm}$.",
       "B": "Khoảng biến thiên về chiều dài chi tiết máy của hai máy đều bằng $5\\text{ mm}$.",
       "C": "Phương sai mẫu số liệu của Máy II nhỏ hơn Máy I.",
-      "D": "Máy I gia công chi tiết với độ chính xác và ổn định cao hơn Máy II."
+      "D": "Chiều dài các chi tiết do Máy I gia công đồng đều hơn Máy II."
     },
     "correct": "T,T,F,T",
-    "solution": "a) Đúng: do tính đối xứng quanh nhóm $[50; 51)$ nên trung bình của hai máy đều bằng $50{,}5\\text{ mm}$.<br>b) Đúng: $R_I = R_{II} = 53 - 48 = 5\\text{ mm}$.<br>c) Sai: phương sai của Máy I là $0{,}9$, của Máy II là $1{,}55 \\Rightarrow s_{II}^2 > s_I^2$.<br>d) Đúng: phương sai của Máy I nhỏ hơn nên gia công ổn định và chính xác hơn."
+    "solution": "a) Đúng: do tính đối xứng quanh nhóm $[50; 51)$ nên trung bình của hai máy đều bằng $50{,}5\\text{ mm}$.<br>b) Đúng: $R_I = R_{II} = 53 - 48 = 5\\text{ mm}$.<br>c) Sai: dùng giá trị đại diện $48{,}5; 49{,}5; 50{,}5; 51{,}5; 52{,}5$ và công thức $s^2=\\dfrac{\\sum n_ix_i^2}{n}-\\bar x^2$, tính được $s_1^2\\approx 0{,}9$, $s_2^2\\approx 1{,}55$. Do đó $s_1^2<s_2^2$.<br>d) Đúng: phương sai của Máy I nhỏ hơn nên độ dài các chi tiết đồng đều hơn; không suy ra độ chính xác so với kích thước chuẩn khi chưa biết kích thước chuẩn."
   },
   {
     "id": "17",
@@ -264,7 +264,7 @@
     "text": "Thống kê thời gian tập thể dục mỗi ngày (đơn vị: phút) của $30$ người cao tuổi:<br><table border='1' style='border-collapse:collapse;text-align:center;width:100%'><tr><th>Thời gian (phút)</th><td>$[15; 30)$</td><td>$[30; 45)$</td><td>$[45; 60)$</td><td>$[60; 75)$</td><td>$[75; 90)$</td></tr><tr><th>Số người</th><td>$3$</td><td>$8$</td><td>$11$</td><td>$6$</td><td>$2$</td></tr></table><br>Tính phương sai của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến hàng đơn vị).",
     "image": "",
     "correct": "251",
-    "solution": "Giá trị đại diện: $22{,}5; 37{,}5; 52{,}5; 67{,}5; 82{,}5$. Trung bình $\\overline{x} = 50{,}5$. Phương sai $s^2 = 251$."
+    "solution": "Cỡ mẫu $n=30$. Giá trị đại diện: $22{,}5; 37{,}5; 52{,}5; 67{,}5; 82{,}5$. Số trung bình $\\bar x=\\dfrac{3\\cdot 22{,}5+8\\cdot 37{,}5+11\\cdot 52{,}5+6\\cdot 67{,}5+2\\cdot 82{,}5}{30}=50{,}5$. Phương sai $s^2=\\dfrac{3\\cdot 22{,}5^2+8\\cdot 37{,}5^2+11\\cdot 52{,}5^2+6\\cdot 67{,}5^2+2\\cdot 82{,}5^2}{30}-\\bar x^2=251$. Làm tròn theo yêu cầu được $251$."
   },
   {
     "id": "20",
@@ -280,17 +280,17 @@
     "title": "Câu 21",
     "type": "short_answer",
     "text": "Một tấm nhôm hình chữ nhật có kích thước dài $24\\text{ cm}$ và rộng $15\\text{ cm}$. Người ta cắt bỏ ở bốn góc bốn hình vuông có cạnh bằng $x\\text{ cm}$ rồi gập mép lại thành một chiếc khay hình hộp chữ nhật không có nắp. Tìm $x$ (đơn vị: cm) để thể tích chiếc khay tạo thành lớn nhất.",
-    "image": "",
+    "image": "data/im/DE05_A1_HK1_12_C21.png",
     "correct": "3",
-    "solution": "Điều kiện $0 < x < 7{,}5$. Thể tích khay là $V(x) = x(24 - 2x)(15 - 2x) = 4x^3 - 78x^2 + 360x$. Đạo hàm $V'(x) = 12x^2 - 156x + 360 = 0 \\Leftrightarrow x = 3$ (nhận) hoặc $x = 10$ (loại). Vậy $x = 3\\text{ cm}$."
+    "solution": "Điều kiện $0 < x < 7{,}5$. Thể tích khay là $V(x) = x(24 - 2x)(15 - 2x) = 4x^3 - 78x^2 + 360x$. Đạo hàm $V'(x) = 12x^2 - 156x + 360 = 0 \\Leftrightarrow x = 3$ (nhận) hoặc $x = 10$ (loại). Vậy $x = 3\\text{ cm}$. Trên $(0;3)$ đạo hàm dương, trên $(3;7{,}5)$ đạo hàm âm; thể tích lớn nhất tại $x=3$."
   },
   {
     "id": "22",
     "title": "Câu 22",
     "type": "short_answer",
-    "text": "Một khung biển quảng cáo bằng kim loại có trọng lượng $300\\text{ N}$ được giữ thăng bằng tại vị trí $O(0; 0; 0)$ nhờ ba sợi dây cáp chằng từ $O$ đến ba điểm neo trên vách tường có tọa độ $A(0; 3; 4)$, $B(3; 0; 4)$ và $C(-3; 0; 4)$ (đơn vị: mét). Trọng lực tác dụng vào biển quảng cáo có hướng thẳng đứng xuống dưới $\\vec{P} = (0; 0; -300)$. Tính độ lớn lực căng của sợi dây cáp $OA$ (đơn vị: Newton).",
+    "text": "Một khung biển quảng cáo bằng kim loại có trọng lượng $300\\text{ N}$ được giữ thăng bằng tại vị trí $O(0; 0; 0)$ nhờ ba sợi dây cáp chằng từ $O$ đến ba điểm neo trên giàn treo có tọa độ $A(0; 3; 4)$, $B(3; -3; 4)$ và $C(-3; -3; 4)$ (đơn vị: mét). Trọng lực tác dụng vào biển quảng cáo có hướng thẳng đứng xuống dưới $\\vec{P} = (0; 0; -300)$. Bỏ qua trọng lượng dây và các lực khác. Tính độ lớn lực căng của sợi dây cáp $OA$ (đơn vị: Newton).",
     "image": "data/im/DE05_A1_HK1_12_C22.png",
-    "correct": "0",
-    "solution": "Gọi lực căng trên các dây $OA, OB, OC$ lần lượt là $\\vec{T_A} = a(0; 3; 4)$, $\\vec{T_B} = b(3; 0; 4)$, $\\vec{T_C} = c(-3; 0; 4)$ ($a, b, c \\ge 0$). Điều kiện cân bằng $\\vec{T_A} + \\vec{T_B} + \\vec{T_C} + \\vec{P} = \\vec{0}$ cho hệ: $\\begin{cases}3b - 3c = 0\\\\3a = 0\\\\4a + 4b + 4c = 300\\end{cases} \\Rightarrow a = 0, b = c = 37{,}5$. Vậy độ lớn lực căng dây $OA$ bằng $0\\text{ N}$."
+    "correct": "187,5",
+    "solution": "Vì vật đứng yên nên tổng bốn lực tác dụng lên vật bằng $\\vec0$. Dây cáp chỉ kéo từ $O$ về điểm neo; đặt $\\vec T_A=k(0;3;4),\\ \\vec T_B=m(3;-3;4),\\ \\vec T_C=n(-3;-3;4)$ với $k,m,n\\ge0$.<br>Từ $\\vec T_A+\\vec T_B+\\vec T_C=(0;0;300)$ suy ra $\\begin{cases}m-n=0\\\\k-m-n=0\\\\4(k+m+n)=300.\\end{cases}$ Cộng hai điều kiện $k=m+n$ và $k+m+n=75$ được $k=37{,}5$; $m=n=18{,}75$. Vậy $\\vec T_A=(0;112{,}5;150)$ và $|\\vec T_A|=37{,}5\\sqrt{3^2+4^2}=187{,}5$ N."
   }
 ]

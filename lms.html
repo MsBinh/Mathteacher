@@ -802,6 +802,32 @@ function showToast(msg) {
   window._toastTimer = setTimeout(() => el.classList.remove("show"), 3500);
 }
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+
+function renderLmsQuestionText(value) {
+  const raw = String(value ?? "");
+  const tableOpen = "<table border='1' style='border-collapse:collapse;text-align:center;width:100%'>";
+  const imagePath = /\[Hình:\s*data\/im\/(DE0[1-8]_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png)\]/;
+  if (!raw.includes(tableOpen) && !imagePath.test(raw)) return esc(raw);
+
+  // Recognize only the format of bank statistics tables or a local 12A1 image.
+  // Escape everything else, including table cell text and unrecognized tags.
+  const tokens = /(<table border='1' style='border-collapse:collapse;text-align:center;width:100%'>[\s\S]*?<\/table>)|(<br>)|\[Hình:\s*data\/im\/(DE0[1-8]_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png)\]/g;
+  let html = "", last = 0;
+  for (const m of raw.matchAll(tokens)) {
+    html += esc(raw.slice(last, m.index));
+    if (m[1]) {
+      const inner = m[1].slice(tableOpen.length, -"</table>".length);
+      const cells = esc(inner).replace(/&lt;(\/?(?:tr|th|td))&gt;/g, "<$1>");
+      html += "<div style='overflow-x:auto;margin:8px 0'>" + tableOpen + cells + "</table></div>";
+    } else if (m[2]) {
+      html += "<br>";
+    } else {
+      html += '<img src="JSONDL/data/im/' + esc(m[3]) + '" alt="Hình minh họa" loading="lazy" style="display:block;max-width:100%;max-height:360px;height:auto;margin:8px auto;object-fit:contain">';
+    }
+    last = m.index + m[0].length;
+  }
+  return html + esc(raw.slice(last));
+}
 function fmtTime(iso) {
   if (!iso) return "";
   try { return new Date(iso).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }); }
@@ -1918,7 +1944,7 @@ function renderExamRunnerHtml(exam, prefix) {
           </div>
           ${markBadge}
         </div>
-        <div style="margin-bottom:8px;">${esc(q.text)}</div>
+        <div style="margin-bottom:8px;">${renderLmsQuestionText(q.text)}</div>
         ${inputHtml}
       </div>`;
   }).join("");
@@ -2362,3 +2388,4 @@ updateModeBadge();
 </script>
 </body>
 </html>
+
