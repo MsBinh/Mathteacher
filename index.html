@@ -2138,85 +2138,6 @@ ul{list-style:none;}
             </div>
         </div>
 
-        <!-- Dashboard mockup -->
-        <div class="mock reveal" role="img" aria-label="Bảng theo dõi lớp học với dữ liệu minh họa" style="--d:.36s">
-            <div class="mock-frame">
-                <div class="mock-top">
-                    <div class="mock-dots"><i></i><i></i><i></i></div>
-                    <div class="mock-url">Bảng theo dõi lớp học</div>
-                    <div class="mock-live"><i></i> Dữ liệu mẫu</div>
-                </div>
-
-                <div class="mock-body">
-                    <aside class="mock-side">
-                        <div class="side-label">Không gian làm việc</div>
-                        <div class="side-item active"><span>▦</span> Tổng quan</div>
-                        <div class="side-item"><span>▤</span> QuizSlide</div>
-                        <div class="side-item"><span>◫</span> Ma trận đề</div>
-                        <div class="side-item"><span>◈</span> Math Hub</div>
-                        <div class="side-label">Phân tích</div>
-                        <div class="side-item"><span>◔</span> Phân tích</div>
-                        <div class="side-item"><span>◍</span> Tiến độ học tập</div>
-                        <div class="side-item"><span>◇</span> Báo cáo tổng hợp</div>
-                    </aside>
-
-                    <main class="mock-main">
-                        <div class="kpi-row">
-                            <div class="kpi">
-                                <small>Học sinh</small>
-                                <b>12,480</b><em>▲ 8.4%</em>
-                            </div>
-                            <div class="kpi">
-                                <small>Câu hỏi</small>
-                                <b>36,215</b><em>▲ 12.1%</em>
-                            </div>
-                            <div class="kpi">
-                                <small>Tỷ lệ hoàn thành</small>
-                                <b>87.6%</b><em>▲ 3.2%</em>
-                            </div>
-                        </div>
-
-                        <div class="chart-row">
-                            <div class="chart-card">
-                                <div class="chart-title">Hoạt động kiểm tra <em>7 ngày gần nhất</em></div>
-                                <div class="bars">
-                                    <span style="--h:44%;--d:.05s"></span>
-                                    <span style="--h:62%;--d:.12s"></span>
-                                    <span style="--h:38%;--d:.19s"></span>
-                                    <span style="--h:78%;--d:.26s"></span>
-                                    <span style="--h:96%;--d:.33s"></span>
-                                    <span style="--h:58%;--d:.40s"></span>
-                                    <span style="--h:71%;--d:.47s"></span>
-                                </div>
-                                <div class="bar-axis">
-                                    <i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i>S</i>
-                                </div>
-                            </div>
-
-                            <div class="chart-card">
-                                <div class="chart-title">Phân loại câu hỏi</div>
-                                <div class="donut-wrap">
-                                    <div class="donut">
-                                        <div class="donut-center">
-                                            <div>
-                                                <b>87%</b>
-                                                <small>Phân bố</small>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="legend">
-                                        <div><i style="background:#00e5ff"></i> Dễ <b>42%</b></div>
-                                        <div><i style="background:#7b5cff"></i> Trung bình <b>26%</b></div>
-                                        <div><i style="background:#2f7dff"></i> Khó <b>19%</b></div>
-                                        <div><i style="background:rgba(255,255,255,.16)"></i> Khác <b>13%</b></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </main>
-                </div>
-            </div>
-        </div>
     </div>
 </header>
 
@@ -2372,80 +2293,17 @@ ul{list-style:none;}
             <h2 class="section-title reveal" style="--d:.06s">
                 Dữ liệu giúp <span class="grad">điều chỉnh dạy học</span>
             </h2>
-            <p class="section-sub reveal" style="--d:.12s"> Minh họa cách trình bày tiến độ học tập. Các số dưới đây là dữ liệu mẫu, không phải số liệu sử dụng thực tế. </p>
+            <p class="section-sub reveal" style="--d:.12s">Mở Lớp học số để theo dõi bài làm và kết quả của lớp. Trang chủ không hiển thị dữ liệu học sinh.</p>
         </div>
 
-        <div class="data-panel reveal" style="--d:.16s">
-            <div class="metric-grid">
-                <div class="metric">
-                    <b>12.480+</b><span>Học sinh (mẫu)</span></div><div class="metric"><b>36.215+</b><span>Câu hỏi (mẫu)</span></div><div class="metric"><b>94%</b><span>Tỷ lệ hoàn thành (mẫu)</span></div><div class="metric"><b>45+</b><span>Trường/Tổ chuyên môn (mẫu)</span>
-                </div>
+        <div class="data-grid reveal" style="--d:.16s">
+            <div class="data-card">
+                <h4>Giáo viên</h4>
+                <p>Đăng nhập vào Lớp học số để giao bài, xem bài nộp và phản hồi cho học sinh.</p>
             </div>
-
-            <div class="data-grid">
-                <!-- Line chart -->
-                <div class="data-card">
-                    <h4>Tiến độ học tập Trend <em>12 tuần</em></h4>
-                    <svg class="line-chart" viewBox="0 0 620 200" preserveAspectRatio="none" role="img" aria-label="Biểu đồ tiến độ học tập minh họa">
-                        <defs>
-                            <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
-                                <stop offset="0%" stop-color="#2f7dff"/>
-                                <stop offset="50%" stop-color="#00e5ff"/>
-                                <stop offset="100%" stop-color="#7b5cff"/>
-                            </linearGradient>
-                            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#00e5ff" stop-opacity=".45"/>
-                                <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-
-                        <line class="grid-line" x1="0" y1="40"  x2="620" y2="40"/>
-                        <line class="grid-line" x1="0" y1="90"  x2="620" y2="90"/>
-                        <line class="grid-line" x1="0" y1="140" x2="620" y2="140"/>
-                        <line class="grid-line" x1="0" y1="190" x2="620" y2="190"/>
-
-                        <path class="area" d="M20,150 L75,132 L130,140 L185,104 L240,112 L295,78 L350,88 L405,58 L460,66 L515,40 L570,48 L600,34 L600,190 L20,190 Z"/>
-                        <path class="path" d="M20,150 L75,132 L130,140 L185,104 L240,112 L295,78 L350,88 L405,58 L460,66 L515,40 L570,48 L600,34"/>
-
-                        <circle class="dot"   cx="20"  cy="150" r="4"/>
-                        <circle class="dot"   cx="185" cy="104" r="4"/>
-                        <circle class="dot"   cx="350" cy="88"  r="4"/>
-                        <circle class="dot-v" cx="515" cy="40"  r="4.5"/>
-                        <circle class="dot-v" cx="600" cy="34"  r="4.5"/>
-                    </svg>
-
-                    <div class="bar-legend">
-                        <span><i style="background:linear-gradient(135deg,#2f7dff,#00e5ff)"></i> Điểm trung bình lớp</span>
-                        <span><i style="background:linear-gradient(135deg,#7b5cff,#a78bfa)"></i> Mức yêu cầu</span>
-                    </div>
-                </div>
-
-                <!-- Progress list -->
-                <div class="data-card">
-                    <h4>Chỉ số theo dõi <em>Học kỳ I</em></h4>
-                    <div class="progress-list">
-                        <div class="progress-item">
-                            <small><span>Tiến độ chương trình</span><b>92%</b></small>
-                            <div class="track"><i style="width:92%;--d:.10s"></i></div>
-                        </div>
-                        <div class="progress-item">
-                            <small><span>Tham gia kiểm tra</span><b>87%</b></small>
-                            <div class="track violet"><i style="width:87%;--d:.20s"></i></div>
-                        </div>
-                        <div class="progress-item">
-                            <small><span>Mức độ nắm bài</span><b>74%</b></small>
-                            <div class="track green"><i style="width:74%;--d:.30s"></i></div>
-                        </div>
-                        <div class="progress-item">
-                            <small><span>Cập nhật ngân hàng câu hỏi</span><b>63%</b></small>
-                            <div class="track"><i style="width:63%;--d:.40s"></i></div>
-                        </div>
-                        <div class="progress-item">
-                            <small><span>Sử dụng công cụ số</span><b>81%</b></small>
-                            <div class="track violet"><i style="width:81%;--d:.50s"></i></div>
-                        </div>
-                    </div>
-                </div>
+            <div class="data-card">
+                <h4>Học sinh</h4>
+                <p>Đăng nhập vào lớp để xem bài được giao, làm bài và xem kết quả của mình.</p>
             </div>
         </div>
     </div>
@@ -2489,16 +2347,6 @@ ul{list-style:none;}
                                 <span class="pv-dot g"></span>
                                 <span>Lưu phiên làm việc</span>
                                 <b>Mẫu</b>
-                            </div>
-                            <div class="pv-bars">
-                                <i style="height:38%;--d:.05s"></i>
-                                <i style="height:60%;--d:.12s"></i>
-                                <i style="height:46%;--d:.19s"></i>
-                                <i style="height:82%;--d:.26s"></i>
-                                <i style="height:68%;--d:.33s"></i>
-                                <i style="height:94%;--d:.40s"></i>
-                                <i style="height:54%;--d:.47s"></i>
-                                <i style="height:76%;--d:.54s"></i>
                             </div>
                         </div>
                     </div>
@@ -2545,16 +2393,6 @@ ul{list-style:none;}
                                 <span>Công thức LaTeX</span>
                                 <b>Mẫu</b>
                             </div>
-                            <div class="pv-bars">
-                                <i style="height:72%;--d:.05s"></i>
-                                <i style="height:50%;--d:.12s"></i>
-                                <i style="height:88%;--d:.19s"></i>
-                                <i style="height:64%;--d:.26s"></i>
-                                <i style="height:42%;--d:.33s"></i>
-                                <i style="height:90%;--d:.40s"></i>
-                                <i style="height:58%;--d:.47s"></i>
-                                <i style="height:80%;--d:.54s"></i>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -2563,9 +2401,7 @@ ul{list-style:none;}
                     <span class="tag core">Công cụ trình chiếu</span>
                     <h3>QuizSlide Engine: Trình chiếu câu hỏi</h3>
                     <p>
-                        Nền tảng trình chiếu bài giảng và câu hỏi trắc nghiệm tương tác tối ưu cho Tivi và
-                        Máy chiếu trong lớp học. Hỗ trợ công thức Toán LaTeX sắc nét, chấm điểm tức thì và
-                        chạy hoàn toàn Offline không cần Internet.
+                        Trình chiếu bài giảng và câu hỏi tương tác trên tivi hoặc máy chiếu, hỗ trợ công thức Toán LaTeX.
                     </p>
                     <ul class="feature-list">
                         <li>Tối ưu trình chiếu trên Tivi và Máy chiếu lớp học</li>
