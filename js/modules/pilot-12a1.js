@@ -3,7 +3,8 @@
 const by=id=>document.getElementById(id);
 const bank=new URL("../JSONDL/",location.href);
 const catalog=window.NtbExam12A1.releases;
-const selected=()=>catalog.find(e=>e.id===by("catalog").value);
+const archiveOptions=new Map();
+const selected=()=>archiveOptions.get(by("catalog").value)??catalog.find(e=>e.id===by("catalog").value);
 const setStatus=s=>{by("status").textContent=String(s);};
 const el=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;};
 const button=(text,action)=>{const b=el("button",text);b.type="button";
@@ -73,7 +74,17 @@ const compare=(a,b,kind)=>{
 for(const e of catalog){const o=el("option",e.name);o.value=e.id;by("catalog").append(o);}
 try{
  const entry=window.NtbExam12A1.query(new URLSearchParams(location.search));
- if(entry)by("catalog").value=entry.id;
+ if(entry){
+  const latest=catalog.find(e=>e.id===entry.id);
+  let code=entry.id;
+  if(latest?.version!==entry.version){
+   code=entry.id+":v"+entry.version;
+   archiveOptions.set(code,entry);
+   const opt=el("option",entry.name+" · bản cũ v"+entry.version);
+   opt.value=code;by("catalog").append(opt);
+  }
+  by("catalog").value=code;
+ }
 }catch(err){setStatus(err.message);for(const id of ["quiz","copy","demo"])by(id).disabled=true;}
 by("lmsLink").addEventListener("click",()=>{
  const entry=selected();if(entry)location.href=window.NtbExam12A1.link("../lms.html",entry,location.href);
