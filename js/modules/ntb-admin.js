@@ -38,7 +38,7 @@ function renderRoster(){
  const shown=accounts.filter(a=>(!role||a.role===role)&&(!cls||a.classId===cls)&&(!search||cmp([a.fullName,a.loginCode,a.email].join(" ")).includes(search)));
  $("accountCount").textContent=shown.length+" / "+accounts.length+" tài khoản";const dest=$("rows");dest.replaceChildren();
  if(!shown.length){const tr=el("tr",""),td=el("td","Không có tài khoản phù hợp.");td.colSpan=6;tr.append(td);dest.append(tr);return;}
- for(const a of shown){const tr=el("tr","");for(const v of [a.fullName,[a.loginCode,a.email].filter(Boolean).join(" · ")||"—",roleName(a),accountClass(a),a.locked?"Đã khóa":"Đang hoạt động"])tr.append(el("td",v));const td=el("td",""),actions=el("div","");actions.className="actions inline";const lock=el("button",a.locked?"Mở khóa":"Khóa");lock.type="button";lock.className="secondary";lock.onclick=()=>{if(!confirm((a.locked?"Mở khóa ":"Khóa ")+a.fullName+"?"))return;run(async()=>{await api({action:"lock",userId:a.userId,locked:!a.locked});await refresh();status(a.locked?"Đã mở khóa.":"Đã khóa tài khoản.");});};const reset=el("button","Đặt lại mật khẩu");reset.type="button";reset.className="secondary";reset.onclick=()=>{if(!confirm("Đặt lại mật khẩu của "+a.fullName+"? Mật khẩu cũ sẽ không dùng được."))return;run(async()=>{const password=makePassword();await api({action:"reset",userId:a.userId,password});appendCredential({...a,password});status("Đã đặt lại mật khẩu. Tải phiếu mới bên dưới.");});};actions.append(lock,reset);td.append(actions);tr.append(td);dest.append(tr);}
+ for(const a of shown){const tr=el("tr","");for(const v of [a.fullName,[a.loginCode,a.email].filter(Boolean).join(" · ")||"—",roleName(a),accountClass(a),a.locked?"Đã khóa":"Đang hoạt động"])tr.append(el("td",v));const td=el("td",""),actions=el("div","");actions.className="actions inline";const lock=el("button",a.locked?"Mở khóa":"Khóa");lock.type="button";lock.className="secondary";lock.onclick=()=>{if(!confirm((a.locked?"Mở khóa ":"Khóa ")+a.fullName+"?"))return;run(async()=>{const result=await api({action:"lock",userId:a.userId,locked:!a.locked});await refresh();status((a.locked?"Đã mở khóa.":"Đã khóa tài khoản.")+(result.warning?" "+result.warning:""));});};const reset=el("button","Đặt lại mật khẩu");reset.type="button";reset.className="secondary";reset.onclick=()=>{if(!confirm("Đặt lại mật khẩu của "+a.fullName+"? Mật khẩu cũ sẽ không dùng được."))return;run(async()=>{const password=makePassword();const result=await api({action:"reset",userId:a.userId,password});appendCredential({...a,password});status("Đã đặt lại mật khẩu. Tải phiếu mới bên dưới."+(result.warning?" "+result.warning:""));});};actions.append(lock,reset);td.append(actions);tr.append(td);dest.append(tr);}
 }
 function makePassword(){
  const bucket="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";const numbers=crypto.getRandomValues(new Uint8Array(21));return "Ntb9!"+Array.from(numbers,n=>bucket[n%bucket.length]).join("");
@@ -49,7 +49,7 @@ function validate(record){
  if(!loginCode&&!email)throw Error("Thiếu cả mã đăng nhập và email.");
  if(loginCode&&(!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(loginCode)||loginCode.includes("..")||loginCode.endsWith(".")))throw Error("Mã đăng nhập không đúng: chỉ dùng chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang.");
  if(email&&(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>160||/@accounts\.ntb\.invalid$/i.test(email)))throw Error("Email không đúng định dạng.");
- if(!/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{12,64}$/.test(password)||new TextEncoder().encode(password).length>72)throw Error("Mật khẩu phải có 12–64 ký tự, gồm chữ hoa, chữ thường và số (tối đa 72 byte).");
+ if(!/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{12,64}$/.test(password)||/[\u0000-\u001F\u007F]/.test(password)||new TextEncoder().encode(password).length>72)throw Error("Mật khẩu phải có 12–64 ký tự, gồm chữ hoa, chữ thường và số (tối đa 72 byte).");
  if(role==="student"&&!classId)throw Error("Chọn lớp cho học sinh.");
  if(classId&&className)throw Error("Chỉ chọn lớp có sẵn hoặc nhập tên lớp mới.");
  if(className&&className.length>120)throw Error("Tên lớp tối đa 120 ký tự.");
@@ -71,7 +71,7 @@ $("signinform").onsubmit=e=>{e.preventDefault();run(async()=>{
 $("single").elements.role.onchange=changeRole;
 $("single").onsubmit=e=>{e.preventDefault();const f=e.currentTarget;const vals=Object.fromEntries(new FormData(f));run(async()=>{
  const data=validate({fullName:local(vals.fullName),loginCode:local(vals.loginCode),email:local(vals.email),role:vals.role,classId:local(vals.classId),className:vals.role==="teacher"?local(vals.className):"",password:vals.password||makePassword()});
- await api({action:"create",...data,classId:data.classId||undefined,className:data.className||undefined});appendCredential(data);f.reset();changeRole();status("Đã tạo tài khoản. Tải phiếu cấp tài khoản bên dưới.");await refresh();
+ const created=await api({action:"create",...data,classId:data.classId||undefined,className:data.className||undefined});appendCredential(data);f.reset();changeRole();status("Đã tạo tài khoản. Tải phiếu cấp tài khoản bên dưới."+(created.warning?" "+created.warning:""));await refresh();
 });};
 function invalidate(){pending=[];eImport();$("previewBox").hidden=true;clean("previewBox");status("",false,$("bulkReport"));}
 function displayPreview(list){const table=el("table","");const head=el("thead",""),r=el("tr","");for(const s of ["Dòng","Họ tên","Mã đăng nhập","Email"])r.append(el("th",s));head.append(r);table.append(head);const body=el("tbody","");for(const entry of list){const line=el("tr","");for(const v of [entry.line,entry.fullName,entry.loginCode||"—",entry.email||"—"])line.append(el("td",v));body.append(line);}table.append(body);$("previewBox").replaceChildren(table);$("previewBox").hidden=false;}
@@ -92,13 +92,13 @@ for(const id of ["bulkText","bulkClass","bulkFile"])$(id).addEventListener(id===
 $("import").onclick=()=>run(async()=>{
  if(!pending.length)return;const classId=$("bulkClass").value;if(!classId)throw Error("Chưa chọn lớp.");
  if(!confirm("Tạo "+pending.length+" tài khoản học sinh cho lớp đã chọn?"))return;
- const list=pending.slice();let success=0;const errors=[],failed=[];
+ const list=pending.slice();let success=0;const errors=[],failed=[],warnings=[];
  for(const entry of list){const a={...entry,classId,role:"student",password:makePassword()};try{
-  const {line,...body}=a;await api({action:"create",...body});appendCredential(a);success++;
+  const {line,...body}=a;const result=await api({action:"create",...body});appendCredential(a);success++;if(result.warning)warnings.push("Dòng "+line+": "+result.warning);
  }catch(e){errors.push("Dòng "+a.line+" ("+(a.loginCode||a.email)+"): "+e.message);failed.push(entry);}
  status("Đã xử lý "+(success+errors.length)+"/"+list.length+" dòng…",false,$("bulkReport"));}
- pending=failed; if(failed.length){displayPreview(failed);status("Đã tạo "+success+"; lỗi "+errors.length+". Có thể thử lại riêng dòng lỗi.\n"+errors.slice(0,20).join("\n"),true,$("bulkReport"));}
- else{$("bulkText").value="";$("bulkFile").value="";$("previewBox").hidden=true;clean("previewBox");status("Đã tạo "+success+" tài khoản.",false,$("bulkReport"));}
+ pending=failed; if(failed.length){displayPreview(failed);status("Đã tạo "+success+"; lỗi "+errors.length+". Có thể thử lại riêng dòng lỗi.\n"+[...errors,...warnings].slice(0,20).join("\n"),true,$("bulkReport"));}
+ else{$("bulkText").value="";$("bulkFile").value="";$("previewBox").hidden=true;clean("previewBox");status("Đã tạo "+success+" tài khoản."+(warnings.length?"\n"+warnings.slice(0,20).join("\n"):""),false,$("bulkReport"));}
  await refresh();
 });
 $("reload").onclick=()=>run(async()=>{await refresh();status("Đã làm mới danh sách.");});
