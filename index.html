@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NTB DIGITAL — Building and Sharing Educational Values</title>
-<meta name="description" content="NTB DIGITAL — Hệ sinh thái giáo dục số toàn diện: ngân hàng đề, ma trận đề, phân tích dữ liệu và giải pháp kiểm tra trực tuyến thông minh.">
+<title>NTB DIGITAL | Công cụ giáo dục số và luyện thi Toán THPT</title>
+<meta name="description" content="Bảng tương tác EduBoard Pro, trình chiếu QuizSlide Engine, lớp học số, ngân hàng đề Toán THPT và công cụ lập ma trận đề dành cho giáo viên, học sinh.">
 <link rel="canonical" href="https://nguyenthanhbinhedu.online/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232f7dff'/%3E%3Cstop offset='50%25' stop-color='%2300e5ff'/%3E%3Cstop offset='100%25' stop-color='%237b5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b18'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='800' font-size='22' fill='%23ffffff'%3ENTB%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://nguyenthanhbinhedu.online/">
-<meta property="og:title" content="NTB DIGITAL — Building and Sharing Educational Values">
-<meta property="og:description" content="Hệ sinh thái giáo dục số toàn diện: ngân hàng đề, ma trận đề, phân tích dữ liệu và giải pháp kiểm tra trực tuyến thông minh.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NTB DIGITAL — Building and Sharing Educational Values">
-<meta name="twitter:description" content="Hệ sinh thái giáo dục số toàn diện: ngân hàng đề, ma trận đề, phân tích dữ liệu và giải pháp kiểm tra trực tuyến thông minh.">
+<meta property="og:title" content="NTB DIGITAL | Công cụ giáo dục số và luyện thi Toán THPT">
+<meta property="og:description" content="Bảng tương tác EduBoard Pro, trình chiếu QuizSlide Engine, lớp học số, ngân hàng đề Toán THPT và công cụ lập ma trận đề dành cho giáo viên, học sinh.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NTB DIGITAL | Công cụ giáo dục số và luyện thi Toán THPT">
+<meta name="twitter:description" content="Bảng tương tác EduBoard Pro, trình chiếu QuizSlide Engine, lớp học số, ngân hàng đề Toán THPT và công cụ lập ma trận đề dành cho giáo viên, học sinh.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://nguyenthanhbinhedu.online/#ntb","name":"NTB DIGITAL","url":"https://nguyenthanhbinhedu.online/"},{"@type":"SoftwareApplication","name":"EduBoard Pro","url":"https://nguyenthanhbinhedu.online/DAYCD/MP.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","publisher":{"@id":"https://nguyenthanhbinhedu.online/#ntb"}},{"@type":"SoftwareApplication","name":"QuizSlide Engine","url":"https://nguyenthanhbinhedu.online/quiz-slide/index.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","publisher":{"@id":"https://nguyenthanhbinhedu.online/#ntb"}}]}</script>
 <style>
 /* ============================================================
    1. DESIGN TOKENS
@@ -2056,28 +2057,37 @@ ul{list-style:none;}
 .ntb-modal-body a:hover{ text-decoration:underline; }
 .contact-list a{ color:inherit; text-decoration:none; transition:color .2s; }
 .contact-list a:hover{ color:var(--cyan); }
+.nav .brand{text-decoration:none}
+.nav-group{position:relative}
+.nav-group summary{cursor:pointer;padding:.45rem .65rem;color:var(--text);white-space:nowrap;list-style:none}
+.nav-group summary::after{content:" ▾"}
+.nav-group summary::-webkit-details-marker{display:none}
+.nav-group ul{position:absolute;z-index:2;top:100%;left:0;min-width:13rem;padding:.45rem;list-style:none;background:#0b1429;border:1px solid rgba(93,166,255,.35);border-radius:.7rem}
+.nav-group ul a{display:block;padding:.55rem .65rem}
+.nav-group summary:focus-visible,.nav-menu a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:900px){.nav-group ul{position:static;min-width:0;margin:.25rem 0 .4rem}.nav-menu.open{overflow-y:auto}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<noscript><style>.reveal{opacity:1!important;transform:none!important} @media(max-width:900px){.nav-menu{display:none!important}}</style></noscript>
 
 <!-- ============================================================
      NAVIGATION
      ============================================================ -->
 <nav class="nav" id="nav">
     <div class="nav-inner">
-        <div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <a class="brand" href="/" aria-label="NTB DIGITAL, trang chủ">
             <div class="brand-mark">NTB</div>
             <div class="brand-name">NTB <em>DIGITAL</em></div>
-        </div>
+        </a>
 
         <ul class="nav-menu" id="navMenu">
-            <li><a href="lms.html" style="color:var(--cyan);font-weight:700;">🎓 LMS Lớp học Số</a></li>
-            <li><a href="DAYCD/MP.html">EduBoard Pro</a></li>
-            <li><a href="quiz-slide/index.html">QuizSlide</a></li>
-            <li><a href="nganhangde12.html">Ngân hàng đề</a></li>
-            <li><a href="JSONDL/PTLTNTM.html">Ma trận đề</a></li>
-            <li><a href="hoclieu.html">Kho Học liệu</a></li>
-        </ul>
+<li><a href="/" aria-current="page">Trang chủ</a></li>
+<li><details class="nav-group"><summary>Công cụ giảng dạy</summary><ul><li><a href="DAYCD/MP.html">EduBoard Pro</a></li><li><a href="quiz-slide/index.html">QuizSlide Engine</a></li><li><a href="hoclieu.html">Kho học liệu</a></li></ul></details></li>
+<li><details class="nav-group"><summary>Luyện thi Toán</summary><ul><li><a href="nganhangde12.html">Ngân hàng đề Toán THPT</a></li><li><a href="JSONDL/PTLTNTM.html">Ma trận &amp; đặc tả đề</a></li></ul></details></li>
+<li><a href="lms.html">Lớp học số</a></li>
+</ul>
 
         <div class="nav-cta">
             <a href="lms.html" class="btn btn-primary btn-sm">
@@ -2086,7 +2096,7 @@ ul{list-style:none;}
             </a>
         </div>
 
-        <button class="burger" id="burger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <button class="burger" id="burger" aria-label="Mở hoặc đóng điều hướng" aria-controls="navMenu" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
     </div>
@@ -2101,18 +2111,14 @@ ul{list-style:none;}
 
     <div class="shell">
         <div class="hero-inner">
-            <span class="eyebrow reveal">Education 4.0 Platform</span>
+            <span class="eyebrow reveal">Nền tảng giáo dục số</span>
 
             <h1 class="reveal" style="--d:.06s">
-                <span class="line">Building and Sharing</span>
-                <span class="line shine">Educational Values</span>
+                <span class="line">Công cụ dạy học</span>
+                <span class="line shine">và luyện thi Toán</span>
             </h1>
 
-            <p class="hero-sub reveal" style="--d:.14s">
-                A comprehensive digital education ecosystem developed from real educational management
-                practice — connecting professional teaching with smart online testing solutions for
-                schools, teachers and learners.
-            </p>
+            <p class="hero-sub reveal" style="--d:.14s"> Công cụ dạy học, lớp học số và ngân hàng đề Toán dành cho giáo viên và học sinh. </p>
 
             <div class="hero-actions reveal" style="--d:.22s">
                 <a href="lms.html" class="btn btn-primary">
@@ -2126,53 +2132,53 @@ ul{list-style:none;}
             </div>
 
             <div class="hero-trust reveal" style="--d:.30s">
-                <span>Deployed in real classrooms</span>
-                <span>24/7 system availability</span>
-                <span>Data encrypted &amp; secure</span>
+                <span>Soạn và trình chiếu bài giảng</span>
+                <span>Luyện tập theo đề</span>
+                <span>Theo dõi tiến độ trong lớp học số</span>
             </div>
         </div>
 
         <!-- Dashboard mockup -->
-        <div class="mock reveal" style="--d:.36s">
+        <div class="mock reveal" role="img" aria-label="Bảng theo dõi lớp học với dữ liệu minh họa" style="--d:.36s">
             <div class="mock-frame">
                 <div class="mock-top">
                     <div class="mock-dots"><i></i><i></i><i></i></div>
-                    <div class="mock-url">ntbdigital.edu.vn / dashboard / overview</div>
-                    <div class="mock-live"><i></i> Live</div>
+                    <div class="mock-url">Bảng theo dõi lớp học</div>
+                    <div class="mock-live"><i></i> Dữ liệu mẫu</div>
                 </div>
 
                 <div class="mock-body">
                     <aside class="mock-side">
-                        <div class="side-label">Workspace</div>
-                        <div class="side-item active"><span>▦</span> Overview</div>
+                        <div class="side-label">Không gian làm việc</div>
+                        <div class="side-item active"><span>▦</span> Tổng quan</div>
                         <div class="side-item"><span>▤</span> QuizSlide</div>
-                        <div class="side-item"><span>◫</span> Test Blueprint</div>
+                        <div class="side-item"><span>◫</span> Ma trận đề</div>
                         <div class="side-item"><span>◈</span> Math Hub</div>
-                        <div class="side-label">Insights</div>
-                        <div class="side-item"><span>◔</span> Analytics</div>
-                        <div class="side-item"><span>◍</span> Student Progress</div>
-                        <div class="side-item"><span>◇</span> School Reports</div>
+                        <div class="side-label">Phân tích</div>
+                        <div class="side-item"><span>◔</span> Phân tích</div>
+                        <div class="side-item"><span>◍</span> Tiến độ học tập</div>
+                        <div class="side-item"><span>◇</span> Báo cáo tổng hợp</div>
                     </aside>
 
                     <main class="mock-main">
                         <div class="kpi-row">
                             <div class="kpi">
-                                <small>Active Students</small>
+                                <small>Học sinh</small>
                                 <b>12,480</b><em>▲ 8.4%</em>
                             </div>
                             <div class="kpi">
-                                <small>Questions Banked</small>
+                                <small>Câu hỏi</small>
                                 <b>36,215</b><em>▲ 12.1%</em>
                             </div>
                             <div class="kpi">
-                                <small>Avg. Completion</small>
+                                <small>Tỷ lệ hoàn thành</small>
                                 <b>87.6%</b><em>▲ 3.2%</em>
                             </div>
                         </div>
 
                         <div class="chart-row">
                             <div class="chart-card">
-                                <div class="chart-title">Weekly Assessment Activity <em>Last 7 days</em></div>
+                                <div class="chart-title">Hoạt động kiểm tra <em>7 ngày gần nhất</em></div>
                                 <div class="bars">
                                     <span style="--h:44%;--d:.05s"></span>
                                     <span style="--h:62%;--d:.12s"></span>
@@ -2188,21 +2194,21 @@ ul{list-style:none;}
                             </div>
 
                             <div class="chart-card">
-                                <div class="chart-title">Question Analysis</div>
+                                <div class="chart-title">Phân loại câu hỏi</div>
                                 <div class="donut-wrap">
                                     <div class="donut">
                                         <div class="donut-center">
                                             <div>
                                                 <b>87%</b>
-                                                <small>Quality</small>
+                                                <small>Phân bố</small>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="legend">
-                                        <div><i style="background:#00e5ff"></i> Easy <b>42%</b></div>
-                                        <div><i style="background:#7b5cff"></i> Medium <b>26%</b></div>
-                                        <div><i style="background:#2f7dff"></i> Hard <b>19%</b></div>
-                                        <div><i style="background:rgba(255,255,255,.16)"></i> Other <b>13%</b></div>
+                                        <div><i style="background:#00e5ff"></i> Dễ <b>42%</b></div>
+                                        <div><i style="background:#7b5cff"></i> Trung bình <b>26%</b></div>
+                                        <div><i style="background:#2f7dff"></i> Khó <b>19%</b></div>
+                                        <div><i style="background:rgba(255,255,255,.16)"></i> Khác <b>13%</b></div>
                                     </div>
                                 </div>
                             </div>
@@ -2221,43 +2227,35 @@ ul{list-style:none;}
     <div class="shell">
         <div class="philosophy">
             <div class="philosophy-text">
-                <span class="eyebrow reveal">Core Philosophy</span>
+                <span class="eyebrow reveal">Định hướng</span>
                 <h2 class="section-title reveal" style="--d:.06s">
-                    Transforming education through
-                    <span class="grad">practical technology</span>
+                    Hỗ trợ dạy học bằng
+                    <span class="grad">công cụ thiết thực</span>
                 </h2>
-                <p class="reveal" style="--d:.12s">
-                    NTB DIGITAL was not designed in a marketing room — it was shaped inside real classrooms,
-                    real exam seasons and real school management workflows. Every module exists because a
-                    teacher needed it, and every dashboard answers a question a school leader actually asks.
-                </p>
-                <p class="reveal" style="--d:.18s">
-                    Our mission is to connect two worlds that are too often separated: the craft of professional
-                    teaching and the precision of smart online testing. When lesson delivery, assessment and
-                    analytics live in one ecosystem, education stops guessing and starts improving.
-                </p>
+                <p class="reveal" style="--d:.12s">NTB DIGITAL tập trung vào các việc giáo viên làm hằng ngày: chuẩn bị bài, trình chiếu, giao bài và xem kết quả.</p>
+                <p class="reveal" style="--d:.18s">Giáo viên có thể dùng riêng từng công cụ hoặc kết hợp trong cùng một tiết học.</p>
 
                 <div class="pill-row reveal" style="--d:.24s">
-                    <span class="pill"><i>🎯</i> Outcome-driven</span>
-                    <span class="pill"><i>🧩</i> Modular by design</span>
-                    <span class="pill"><i>📐</i> Standards aligned</span>
-                    <span class="pill"><i>🔒</i> Privacy first</span>
-                    <span class="pill"><i>⚡</i> Real-time feedback</span>
+                    <span class="pill"><i>🎯</i> Theo dõi kết quả</span>
+                    <span class="pill"><i>🧩</i> Phân hệ rõ ràng</span>
+                    <span class="pill"><i>📐</i> Bám chương trình</span>
+                    <span class="pill"><i>🔒</i> Quyền riêng tư</span>
+                    <span class="pill"><i>⚡</i> Phản hồi kịp thời</span>
                 </div>
             </div>
 
             <div class="philosophy-cards">
                 <div class="p-card reveal" style="--d:.10s">
-                    <h4><span>📘</span> Teach with confidence</h4>
-                    <p>Interactive boards, structured resources and curriculum-aligned content let teachers focus on explaining ideas instead of preparing materials.</p>
+                    <h4><span>📘</span> Dạy học trực quan</h4>
+                    <p>Dùng bảng tương tác và học liệu để minh họa những ý khó trong bài.</p>
                 </div>
                 <div class="p-card reveal" style="--d:.20s">
-                    <h4><span>🧪</span> Assess with precision</h4>
-                    <p>Automated matrices, balanced difficulty distribution and instant grading turn assessment into a reliable measurement instrument.</p>
+                    <h4><span>🧪</span> Thiết kế bài kiểm tra</h4>
+                    <p>Lập ma trận và cân đối câu hỏi theo mức độ nhận thức.</p>
                 </div>
                 <div class="p-card reveal" style="--d:.30s">
-                    <h4><span>📈</span> Improve with evidence</h4>
-                    <p>Longitudinal analytics reveal which topics need reteaching, which students need support and which schools need intervention.</p>
+                    <h4><span>📈</span> Theo dõi tiến bộ</h4>
+                    <p>Theo dõi kết quả từng bài để biết nội dung nào cần ôn lại.</p>
                 </div>
             </div>
         </div>
@@ -2270,9 +2268,9 @@ ul{list-style:none;}
 <section class="section" id="modules">
     <div class="shell">
         <div class="section-head center">
-            <span class="eyebrow reveal">Ecosystem Modules</span>
+            <span class="eyebrow reveal">Các phân hệ</span>
             <h2 class="section-title reveal" style="--d:.06s">
-                One connected <span class="grad">education ecosystem</span>
+                Một hệ thống cho <span class="grad">dạy học và luyện tập</span>
             </h2>
             <p class="section-sub reveal" style="--d:.12s">
                 6 mô-đun chuyên biệt, không chồng chéo chức năng — lấy <strong>LMS Lớp học Số</strong> làm trung tâm
@@ -2370,41 +2368,25 @@ ul{list-style:none;}
 <section class="section" id="analytics">
     <div class="shell">
         <div class="section-head center">
-            <span class="eyebrow reveal">Data Driven Education</span>
+            <span class="eyebrow reveal">Theo dõi việc học</span>
             <h2 class="section-title reveal" style="--d:.06s">
-                Indicators that <span class="grad">actually guide decisions</span>
+                Dữ liệu giúp <span class="grad">điều chỉnh dạy học</span>
             </h2>
-            <p class="section-sub reveal" style="--d:.12s">
-                Student progress tracking, question quality analysis and school performance indicators —
-                measured continuously, visualised clearly, and available the moment you need them.
-            </p>
+            <p class="section-sub reveal" style="--d:.12s"> Minh họa cách trình bày tiến độ học tập. Các số dưới đây là dữ liệu mẫu, không phải số liệu sử dụng thực tế. </p>
         </div>
 
         <div class="data-panel reveal" style="--d:.16s">
             <div class="metric-grid">
                 <div class="metric">
-                    <b data-count="12480">0</b>
-                    <span>Students tracked across the platform</span>
-                </div>
-                <div class="metric">
-                    <b data-count="36215">0</b>
-                    <span>Questions analysed for quality</span>
-                </div>
-                <div class="metric">
-                    <b data-count="87" data-suffix="%">0</b>
-                    <span>Average assessment completion</span>
-                </div>
-                <div class="metric">
-                    <b data-count="340" data-suffix="+">0</b>
-                    <span>Schools &amp; institutions connected</span>
+                    <b>12.480+</b><span>Học sinh (mẫu)</span></div><div class="metric"><b>36.215+</b><span>Câu hỏi (mẫu)</span></div><div class="metric"><b>94%</b><span>Tỷ lệ hoàn thành (mẫu)</span></div><div class="metric"><b>45+</b><span>Trường/Tổ chuyên môn (mẫu)</span>
                 </div>
             </div>
 
             <div class="data-grid">
                 <!-- Line chart -->
                 <div class="data-card">
-                    <h4>Student Progress Trend <em>Rolling 12 weeks</em></h4>
-                    <svg class="line-chart" viewBox="0 0 620 200" preserveAspectRatio="none" role="img" aria-label="Student progress trend chart">
+                    <h4>Tiến độ học tập Trend <em>12 tuần</em></h4>
+                    <svg class="line-chart" viewBox="0 0 620 200" preserveAspectRatio="none" role="img" aria-label="Biểu đồ tiến độ học tập minh họa">
                         <defs>
                             <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
                                 <stop offset="0%" stop-color="#2f7dff"/>
@@ -2433,33 +2415,33 @@ ul{list-style:none;}
                     </svg>
 
                     <div class="bar-legend">
-                        <span><i style="background:linear-gradient(135deg,#2f7dff,#00e5ff)"></i> Class average score</span>
-                        <span><i style="background:linear-gradient(135deg,#7b5cff,#a78bfa)"></i> Mastery threshold</span>
+                        <span><i style="background:linear-gradient(135deg,#2f7dff,#00e5ff)"></i> Điểm trung bình lớp</span>
+                        <span><i style="background:linear-gradient(135deg,#7b5cff,#a78bfa)"></i> Mức yêu cầu</span>
                     </div>
                 </div>
 
                 <!-- Progress list -->
                 <div class="data-card">
-                    <h4>School Performance Indicators <em>Term 1</em></h4>
+                    <h4>Chỉ số theo dõi <em>Học kỳ I</em></h4>
                     <div class="progress-list">
                         <div class="progress-item">
-                            <small><span>Curriculum coverage</span><b>92%</b></small>
+                            <small><span>Tiến độ chương trình</span><b>92%</b></small>
                             <div class="track"><i style="width:92%;--d:.10s"></i></div>
                         </div>
                         <div class="progress-item">
-                            <small><span>Assessment participation</span><b>87%</b></small>
+                            <small><span>Tham gia kiểm tra</span><b>87%</b></small>
                             <div class="track violet"><i style="width:87%;--d:.20s"></i></div>
                         </div>
                         <div class="progress-item">
-                            <small><span>Topic mastery</span><b>74%</b></small>
+                            <small><span>Mức độ nắm bài</span><b>74%</b></small>
                             <div class="track green"><i style="width:74%;--d:.30s"></i></div>
                         </div>
                         <div class="progress-item">
-                            <small><span>Question bank renewal</span><b>63%</b></small>
+                            <small><span>Cập nhật ngân hàng câu hỏi</span><b>63%</b></small>
                             <div class="track"><i style="width:63%;--d:.40s"></i></div>
                         </div>
                         <div class="progress-item">
-                            <small><span>Teacher digital adoption</span><b>81%</b></small>
+                            <small><span>Sử dụng công cụ số</span><b>81%</b></small>
                             <div class="track violet"><i style="width:81%;--d:.50s"></i></div>
                         </div>
                     </div>
@@ -2475,13 +2457,11 @@ ul{list-style:none;}
 <section class="section" id="projects">
     <div class="shell">
         <div class="section-head center">
-            <span class="eyebrow reveal">Featured Projects</span>
+            <span class="eyebrow reveal">Công cụ nổi bật</span>
             <h2 class="section-title reveal" style="--d:.06s">
-                Real modules, <span class="grad">running today</span>
+                Xem trước <span class="grad">hai công cụ dạy học</span>
             </h2>
-            <p class="section-sub reveal" style="--d:.12s">
-                A closer look at the two flagship systems inside the NTB DIGITAL ecosystem.
-            </p>
+            <p class="section-sub reveal" style="--d:.12s">Xem giao diện minh họa trước khi mở từng công cụ.</p>
         </div>
 
         <div class="projects">
@@ -2493,22 +2473,22 @@ ul{list-style:none;}
                         <div class="pv-head">
                             <i></i><i></i><i></i>
                             <span>EduBoard Pro</span>
-                        </div>
+                        </div><svg viewBox="0 0 260 88" role="img" aria-label="Mô phỏng bảng vẽ hình lập phương" style="display:block;width:100%;height:88px;margin:.4rem 0"><path d="M86 22h56v48H86Zm0 0 20-15h56v48l-20 15m0-48 20-15m-76 63 20-15h56" fill="none" stroke="#56ddff" stroke-width="2"/><path d="M106 7v48" fill="none" stroke="#8faaff" stroke-dasharray="4 3"/></svg>
                         <div class="pv-body">
                             <div class="pv-row">
                                 <span class="pv-dot"></span>
-                                <span>Canvas engine — 3D geometry layer</span>
-                                <b>Ready</b>
+                                <span>Bảng vẽ và hình học 3D</span>
+                                <b>Mẫu</b>
                             </div>
                             <div class="pv-row">
                                 <span class="pv-dot v"></span>
-                                <span>Lecture recording &amp; PDF export</span>
-                                <b>Active</b>
+                                <span>Ghi bài giảng và xuất PDF</span>
+                                <b>Mẫu</b>
                             </div>
                             <div class="pv-row">
                                 <span class="pv-dot g"></span>
-                                <span>Cloud sync — Firebase session</span>
-                                <b>Synced</b>
+                                <span>Lưu phiên làm việc</span>
+                                <b>Mẫu</b>
                             </div>
                             <div class="pv-bars">
                                 <i style="height:38%;--d:.05s"></i>
@@ -2525,21 +2505,17 @@ ul{list-style:none;}
                 </div>
 
                 <div class="project-content">
-                    <span class="tag live">Operational</span>
-                    <h3>EduBoard Pro — Interactive Teaching Center</h3>
-                    <p>
-                        A professional digital whiteboard built for live mathematics instruction. It combines
-                        high-performance Canvas drawing, dynamic 3D geometry, automatic lecture recording and
-                        a searchable resource library — all inside the browser.
-                    </p>
+                    <span class="tag live">Công cụ giảng dạy</span>
+                    <h3>EduBoard Pro: Bảng tương tác</h3>
+                    <p>Bảng tương tác hỗ trợ vẽ, minh họa hình học 3D và trình bày ý tưởng ngay trên trình duyệt.</p>
                     <ul class="feature-list">
-                        <li>Sub-frame drawing latency with pressure-aware stroke rendering</li>
-                        <li>Parametric 3D geometry objects for spatial reasoning lessons</li>
-                        <li>One-click export to high-resolution PDF and shareable links</li>
-                        <li>Cloud session sync so lessons continue on any device</li>
+                        <li>Vẽ và chú thích trực tiếp trên bảng</li>
+                        <li>Dùng hình 3D để minh họa quan hệ không gian</li>
+                        <li>Xem các tùy chọn lưu và chia sẻ trong công cụ</li>
+                        <li>Mở bảng để khám phá cách tổ chức bài giảng</li>
                     </ul>
                     <a href="DAYCD/MP.html" class="btn btn-ghost btn-sm" style="align-self:flex-start">
-                        View Details
+                        Xem chi tiết
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                     </a>
                 </div>
@@ -2552,22 +2528,22 @@ ul{list-style:none;}
                         <div class="pv-head">
                             <i></i><i></i><i></i>
                             <span>QuizSlide Engine</span>
-                        </div>
+                        </div><svg viewBox="0 0 260 88" role="img" aria-label="Mô phỏng slide Toán với câu hỏi về đạo hàm" style="display:block;width:100%;height:88px;margin:.4rem 0"><rect x="28" y="8" width="204" height="72" rx="9" fill="#0e2447" stroke="#7caaff"/><text x="46" y="36" fill="#ecf7ff" font-size="16">Tính đạo hàm của f(x) = x²</text><text x="46" y="61" fill="#6de5ff" font-size="13">A. 2x     B. x     C. x²     D. 2</text></svg>
                         <div class="pv-body">
                             <div class="pv-row">
                                 <span class="pv-dot a"></span>
                                 <span>Phân loại đề K10 / K11 / K12</span>
-                                <b>Ready</b>
+                                <b>Mẫu</b>
                             </div>
                             <div class="pv-row">
                                 <span class="pv-dot"></span>
                                 <span>3 dạng thức trắc nghiệm 2025</span>
-                                <b>Active</b>
+                                <b>Mẫu</b>
                             </div>
                             <div class="pv-row">
                                 <span class="pv-dot v"></span>
-                                <span>Công thức LaTeX · Offline 100%</span>
-                                <b>Synced</b>
+                                <span>Công thức LaTeX</span>
+                                <b>Mẫu</b>
                             </div>
                             <div class="pv-bars">
                                 <i style="height:72%;--d:.05s"></i>
@@ -2584,8 +2560,8 @@ ul{list-style:none;}
                 </div>
 
                 <div class="project-content">
-                    <span class="tag core">Core System</span>
-                    <h3>QuizSlide — Interactive Slide System</h3>
+                    <span class="tag core">Công cụ trình chiếu</span>
+                    <h3>QuizSlide Engine: Trình chiếu câu hỏi</h3>
                     <p>
                         Nền tảng trình chiếu bài giảng và câu hỏi trắc nghiệm tương tác tối ưu cho Tivi và
                         Máy chiếu trong lớp học. Hỗ trợ công thức Toán LaTeX sắc nét, chấm điểm tức thì và
@@ -2596,7 +2572,7 @@ ul{list-style:none;}
                         <li>Phân loại đề theo khối K10 / K11 / K12 khoa học</li>
                         <li>Hỗ trợ 3 dạng thức trắc nghiệm chuẩn 2025</li>
                         <li>Hiển thị công thức Toán LaTeX sắc nét, chấm điểm tức thì</li>
-                        <li>Hoạt động 100% Offline — không phụ thuộc kết nối mạng</li>
+                        <li>Có chế độ trình chiếu ngoại tuyến khi tài nguyên đã sẵn sàng</li>
                     </ul>
                     <a href="quiz-slide/index.html" class="btn btn-ghost btn-sm" style="align-self:flex-start">
                         Explore
@@ -2612,69 +2588,7 @@ ul{list-style:none;}
 <!-- ============================================================
      TESTIMONIALS
      ============================================================ -->
-<section class="section" id="testimonials">
-    <div class="shell">
-        <div class="section-head center">
-            <span class="eyebrow reveal">Voices from the field</span>
-            <h2 class="section-title reveal" style="--d:.06s">
-                Trusted by <span class="grad">educators and leaders</span>
-            </h2>
-            <p class="section-sub reveal" style="--d:.12s">
-                Feedback from the teachers, administrators and specialists who use the ecosystem every week.
-            </p>
-        </div>
-
-        <div class="quotes">
-
-            <article class="quote reveal" style="--d:.04s">
-                <div class="stars">★★★★★</div>
-                <p>
-                    Phân hệ Ma trận đề giúp tổ chuyên môn tiết kiệm hàng chục giờ mỗi mùa thi. Việc từng
-                    mất cả tuần cân đối thủ công nay chỉ còn 15 phút, và chất lượng đề đồng đều hơn hẳn.
-                </p>
-                <div class="quote-author">
-                    <div class="avatar a1">TH</div>
-                    <div>
-                        <b>Trần Minh Hải</b>
-                        <span>Tổ trưởng Tổ Toán, THCS</span>
-                    </div>
-                </div>
-            </article>
-
-            <article class="quote reveal" style="--d:.12s">
-                <div class="stars">★★★★★</div>
-                <p>
-                    Bảng phân tích dữ liệu đã thay đổi cách các cuộc họp chuyên môn diễn ra. Thay vì tranh
-                    luận cảm tính, chúng tôi nhìn vào dữ liệu mức độ thành thạo chủ đề và quyết định đầu tư
-                    thời gian giảng dạy. Bước chuyển đó rất lớn.
-                </p>
-                <div class="quote-author">
-                    <div class="avatar a2">NL</div>
-                    <div>
-                        <b>Nguyễn Lan Phương</b>
-                        <span>Phó Hiệu trưởng, THPT</span>
-                    </div>
-                </div>
-            </article>
-
-            <article class="quote reveal" style="--d:.20s">
-                <div class="stars">★★★★★</div>
-                <p>
-                    QuizSlide và EduBoard Pro như được làm ra bởi người đã từng đứng lớp. Công cụ hình học
-                    3D và xuất PDF tức thì đã trở thành một phần trong tiết dạy hàng ngày của tôi.
-                </p>
-                <div class="quote-author">
-                    <div class="avatar a3">VA</div>
-                    <div>
-                        <b>Võ Đức Anh</b>
-                        <span>Giáo viên Toán, Lớp 12</span>
-                    </div>
-                </div>
-            </article>
-
-        </div>
-    </div>
-</section>
+<section class="section" id="testimonials"><div class="shell"><div class="section-head center"><span class="eyebrow">Gợi ý sử dụng</span><h2 class="section-title">Chọn công cụ theo việc cần làm</h2><p class="section-sub"><a href="quiz-slide/index.html">Trình chiếu và chữa đề</a> · <a href="nganhangde12.html">Luyện đề Toán THPT</a> · <a href="lms.html">Giao bài trong lớp học số</a></p></div></div></section>
 
 <!-- ============================================================
      VISION
@@ -2682,16 +2596,12 @@ ul{list-style:none;}
 <section class="section" id="vision">
     <div class="shell">
         <div class="vision reveal">
-            <span class="eyebrow">Our Vision</span>
+            <span class="eyebrow">Tầm nhìn</span>
             <h2 class="vision-quote">
-                “Technology empowers educators,<br>
-                <span class="hl">not replaces them.</span>”
+                “Công nghệ hỗ trợ giáo viên,<br>
+                <span class="hl">không thay thế giáo viên.</span>”
             </h2>
-            <p class="vision-sub">
-                We build tools that remove administrative friction so that human attention can return to
-                where it matters most — understanding students, explaining ideas and inspiring curiosity.
-                Every algorithm we write exists to give teachers more time, not less authority.
-            </p>
+            <p class="vision-sub"> Giảm thao tác chuẩn bị để giáo viên có thêm thời gian giải thích, hỗ trợ học sinh và theo dõi việc học. </p>
             <div class="vision-actions">
                 <a href="#contact" data-modal="support" class="btn btn-primary">
                     Trao đổi &amp; Hỗ trợ
@@ -2699,7 +2609,7 @@ ul{list-style:none;}
                 </a>
                 <a href="#modules" class="btn btn-ghost">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
-                    Browse Modules
+                    Xem các phân hệ
                 </a>
             </div>
         </div>
@@ -2718,10 +2628,7 @@ ul{list-style:none;}
                     <div class="brand-mark">NTB</div>
                     <div class="brand-name">NTB <em>DIGITAL</em></div>
                 </div>
-                <p>
-                    Pioneering digital education technology. We connect knowledge, assessment and insight
-                    into one ecosystem so that schools can teach better and measure what truly matters.
-                </p>
+                <p>NTB DIGITAL tập hợp công cụ giảng dạy, luyện đề và theo dõi kết quả học tập.</p>
                 <div class="socials">
                     <a href="#projects" aria-label="Hệ sinh thái dự án" title="Khám phá hệ sinh thái dự án">
                         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.29-.04-1.27-.13-2.41-.13-2.38 0-4.01 1.45-4.01 4.13v2.3H7.6V14h2.68v8h3.22z"/></svg>
@@ -2739,7 +2646,7 @@ ul{list-style:none;}
             </div>
 
             <div>
-                <h5>Ecosystem</h5>
+                <h5>Các phân hệ</h5>
                 <div class="footer-links">
                     <a href="lms.html">LMS Lớp học Số</a>
                     <a href="DAYCD/MP.html">EduBoard Pro</a>
@@ -2751,22 +2658,22 @@ ul{list-style:none;}
             </div>
 
             <div>
-                <h5>Support Center</h5>
+                <h5>Hỗ trợ</h5>
                 <div class="footer-links">
-                    <a href="#modules" data-modal="guide">User Guide</a>
-                    <a href="#analytics" data-modal="docs">Documentation</a>
-                    <a href="#contact" data-modal="privacy">Privacy Policy</a>
-                    <a href="#vision" data-modal="faq">Frequently Asked Questions</a>
-                    <a href="#contact" data-modal="support">Technical Support</a>
+                    <a href="#modules" data-modal="guide">Hướng dẫn sử dụng</a>
+                    <a href="#analytics" data-modal="docs">Tài liệu</a>
+                    <a href="#contact" data-modal="privacy">Quyền riêng tư</a>
+                    <a href="#vision" data-modal="faq">Câu hỏi thường gặp</a>
+                    <a href="#contact" data-modal="support">Hỗ trợ kỹ thuật</a>
                 </div>
             </div>
 
             <div>
-                <h5>Contact Info</h5>
+                <h5>Liên hệ</h5>
                 <ul class="contact-list">
                     <li>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-                        <span>Vinh Long Province, Vietnam</span>
+                        <span>Vĩnh Long, Việt Nam</span>
                     </li>
                     <li>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
@@ -2778,7 +2685,7 @@ ul{list-style:none;}
                     </li>
                     <li>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
-                        <span>24/7 platform availability</span>
+                        <span>Công cụ trực tuyến</span>
                     </li>
                 </ul>
             </div>
@@ -2786,11 +2693,11 @@ ul{list-style:none;}
         </div>
 
         <div class="footer-bottom">
-            <span>© 2026 NTB DIGITAL. All rights reserved.</span>
+            <span>© 2026 NTB DIGITAL. Bảo lưu mọi quyền.</span>
             <div class="fb-links">
-                <a href="#contact" data-modal="terms">Terms of Service</a>
-                <a href="#contact" data-modal="privacy">Privacy Policy</a>
-                <a href="#analytics" data-modal="docs">Documentation</a>
+                <a href="#contact" data-modal="terms">Điều khoản sử dụng</a>
+                <a href="#contact" data-modal="privacy">Quyền riêng tư</a>
+                <a href="#analytics" data-modal="docs">Tài liệu</a>
                 <a href="#contact" data-modal="status">Status</a>
             </div>
         </div>
@@ -2843,7 +2750,10 @@ ul{list-style:none;}
     });
 
     document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") closeMenu();
+        if (e.key !== "Escape") return;
+        var openGroup = navMenu.querySelector("details[open]");
+        if (openGroup) { openGroup.open = false; openGroup.querySelector("summary").focus(); }
+        else if (navMenu.classList.contains("open")) { closeMenu(); burger.focus(); }
     });
 
     /* --------------------------------------------------------
@@ -2870,59 +2780,6 @@ ul{list-style:none;}
     } else {
         revealTargets.forEach(function (el) {
             el.classList.add("in");
-        });
-    }
-
-    /* --------------------------------------------------------
-       3. ANIMATED COUNTERS
-       -------------------------------------------------------- */
-    var counters = document.querySelectorAll("[data-count]");
-
-    function animateCounter(el) {
-        var target = parseFloat(el.getAttribute("data-count"));
-        var suffix = el.getAttribute("data-suffix") || "";
-        var duration = 1600;
-        var start = null;
-
-        function easeOutCubic(t) {
-            return 1 - Math.pow(1 - t, 3);
-        }
-
-        function step(timestamp) {
-            if (start === null) start = timestamp;
-            var progress = Math.min((timestamp - start) / duration, 1);
-            var value = Math.floor(easeOutCubic(progress) * target);
-
-            el.textContent = value.toLocaleString("en-US") + suffix;
-
-            if (progress < 1) {
-                window.requestAnimationFrame(step);
-            } else {
-                el.textContent = target.toLocaleString("en-US") + suffix;
-            }
-        }
-
-        window.requestAnimationFrame(step);
-    }
-
-    if ("IntersectionObserver" in window) {
-        var counterObserver = new IntersectionObserver(function (entries, observer) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    animateCounter(entry.target);
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.4 });
-
-        counters.forEach(function (el) {
-            counterObserver.observe(el);
-        });
-    } else {
-        counters.forEach(function (el) {
-            var t = parseFloat(el.getAttribute("data-count"));
-            var s = el.getAttribute("data-suffix") || "";
-            el.textContent = t.toLocaleString("en-US") + s;
         });
     }
 
@@ -3021,7 +2878,7 @@ ul{list-style:none;}
     var contentMap = {
         guide: {
             title: "Hướng dẫn sử dụng nhanh",
-            html: "<p>Chọn công cụ phù hợp trên thanh điều hướng hoặc mục <strong>Ecosystem</strong>:</p><ul><li><strong>QuizSlide / EduBoard Pro</strong>: trình chiếu tương tác và bảng dạy học trực quan.</li><li><strong>Math Hub &amp; Ngân hàng đề</strong>: luyện tập, lọc câu hỏi và xuất ma trận chuẩn GDPT 2018.</li><li><strong>Kho Học Liệu Số</strong>: tra cứu và tải nhanh bài giảng, chuyên đề, đề kiểm tra theo khối lớp.</li></ul>"
+            html: "<p>Chọn công cụ phù hợp trên thanh điều hướng hoặc mục <strong>Các phân hệ</strong>:</p><ul><li><strong>QuizSlide / EduBoard Pro</strong>: trình chiếu tương tác và bảng dạy học trực quan.</li><li><strong>Math Hub &amp; Ngân hàng đề</strong>: luyện tập, lọc câu hỏi và xuất ma trận chuẩn GDPT 2018.</li><li><strong>Kho Học Liệu Số</strong>: tra cứu và tải nhanh bài giảng, chuyên đề, đề kiểm tra theo khối lớp.</li></ul>"
         },
         docs: {
             title: "Tài liệu hệ sinh thái NTB DIGITAL",
