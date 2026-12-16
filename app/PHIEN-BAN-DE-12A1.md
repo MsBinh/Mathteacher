@@ -6,3 +6,5 @@
 - Nếu không có bản yêu cầu, giao diện báo lỗi; không tự chuyển sang đề mẫu hoặc bản khác.
 - 22 câu hiển thị trên QuizSlide, 34 ô làm bài ở LMS, 10 điểm. QuizSlide giữ thang điểm từng phần Đ/S của engine; LMS cộng 0,25 điểm/ý. Nội dung, hình, đáp án gốc giữ nguyên.
 - Phần Supabase dùng dự án riêng đã cài SQL và tài khoản mẫu. Không đưa mật khẩu hay khóa service_role vào GitHub. Firebase, LMS Apps Script và tên miền hiện tại không đổi.
+
+Khu thử Supabase cần cài cả bản SQL cơ sở và migration phiên bản lớp ([PR SQL](https://github.com/MsBinh/Mathteacher/pull/10)). Khi giao đề, chọn bộ đề mới hoặc chọn bản kế tiếp của bộ đề trong đúng lớp. Phiên bản lớp lưu riêng, không ghi đè bản cũ.
