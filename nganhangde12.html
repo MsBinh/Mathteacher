@@ -164,7 +164,7 @@
   <div class="brand" onclick="renderCatalogView()">📑 <span>NGÂN HÀNG ĐỀ</span> TOÁN THPT</div>
   <div class="top-actions">
     <a class="top-btn" href="index.html">🏠 Trang chủ</a>
-    <a class="top-btn lms" href="lms.html">🎓 LMS Lớp học Số</a>
+    <a class="top-btn lms" href="lms.html">Bài giảng</a><a class="top-btn lms" href="app/thu-nghiem.html?mode=online">Kiểm tra online</a>
     <a class="top-btn" href="quiz-slide/index.html">🎞️ QuizSlide</a>
     <button class="top-btn primary" id="btnBackCatalog" style="display:none;" onclick="renderCatalogView()">← Kho đề</button>
     <button class="top-btn" id="btnDrawer" style="display:none;" onclick="toggleMenu()">☰ Mục lục</button>
@@ -185,7 +185,7 @@
 
 <script src="exam-publisher/config.js"></script>
 <script src="exam-publisher/client.js"></script>
-<script src="js/core/exam-12a1.js?release=20261216-v1"></script>
+<script src="js/core/exam-12a1.js?release=20261216-de12"></script>
 <script>
 let catalogStatus = "";
 let currentExamURL = "";
@@ -201,7 +201,7 @@ let activeKeyword = "";
 
 // Tạm chỉ mở công khai tám đề 12A1 đã chốt. Không chỉnh sửa danh mục/dữ liệu nguồn.
 function isVerified12A1(exam) {
-  const m = /^DE(0[1-8])_12A1_HK1_12$/.exec(exam?.id ?? "");
+  const m = /^DE((?:0[1-9]|1[0-2]))_12A1_HK1_12$/.exec(exam?.id ?? "");
   return Boolean(m && exam.file === "JSON_20DE_12A1_2026/DE" + m[1] + "_12A1_HK1_12_verified.json");
 }
 
@@ -386,7 +386,7 @@ async function initBank() {
     const data = validateCatalog(await fetchBankJson(CATALOG_URL));
     fullExamList = data.exams.filter(isVerified12A1).sort((a, b) => a.id.localeCompare(b.id));
     examGroups = data.groups.filter(g => fullExamList.some(e => e.group === g.name));
-    catalogStatus = fullExamList.length === 8 ? "" : "Chỉ tìm thấy " + fullExamList.length + "/8 đề 12A1 trong danh mục.";
+    catalogStatus = fullExamList.length === window.NtbExam12A1.releases.length ? "" : "Chỉ tìm thấy " + fullExamList.length + "/12 đề 12A1 trong danh mục.";
   } catch (e) {
     catalogStatus = "Không tải được danh mục 12A1: " + e.message;
     fullExamList = [];
@@ -411,7 +411,7 @@ function renderCatalogView() {
       <div class="row-between" style="margin-bottom:12px;">
         <div>
           <h2 style="margin:0; font-size:20px;">📚 Kho đề mở Toán THPT (Tra cứu · Luyện tập · Đẩy sang LMS &amp; QuizSlide)</h2>
-          <p><a href="app/thu-nghiem.html">Thử liên thông QuizSlide và LMS với 8 đề 12A1</a></p>
+          <p>Luyện tự do tại đây, hoặc <a href="app/thu-nghiem.html?mode=online">vào Kiểm tra online để làm bài được giao</a>.</p>
           <p style="margin:4px 0 0; color:var(--muted); font-size:13px;">Mở truy cập trực tiếp không cần đăng nhập — lọc nhanh theo chuyên đề, mã đề hoặc tải tệp JSON từ máy.</p>
         </div>
         <label class="btn btn-primary" style="margin:0; cursor:pointer;">
@@ -421,7 +421,7 @@ function renderCatalogView() {
       </div>
       ${window.WebMrBinhPublished?.adminUrl ? '<a class="btn btn-sm" target="_blank" rel="noopener" href="'+esc(window.WebMrBinhPublished.adminUrl)+'">Quản lý đề ôn</a>' : ''}
       ${catalogStatus ? '<p role="alert" style="color:var(--danger);overflow-wrap:anywhere;">'+esc(catalogStatus)+'</p>' : ''}
-      <p role="status" style="margin:6px 0;color:var(--muted);">Danh mục hiện chỉ mở các đề 01–08 của lớp 12A1. Các đề khác tạm ẩn.</p>
+      <p role="status" style="margin:6px 0;color:var(--muted);">Danh mục hiện chỉ mở các đề 01–12 của bộ ôn 12A1. Các đề khác tạm ẩn.</p>
       <div class="grid-2">
         <div class="field">
           <label>Lọc theo Nhóm / Chuyên đề</label>
@@ -574,7 +574,7 @@ function renderExamView() {
         <button class="btn btn-ok btn-sm" onclick="gradePractice()">✅ Chấm thử</button>
         <button class="btn btn-sm" onclick="toggleSolutions()">💡 Hiện/Ẩn lời giải</button>
         ${currentExam.published ? '' : '<button class="btn btn-primary btn-sm" onclick="copyLmsJson()">📋 Chép JSON sang LMS</button>'}
-        ${isVerified12A1(currentExam) ? '<a class="btn btn-sm" href="lms.html?examId='+encodeURIComponent(currentExam.id)+'&amp;version=1">Mở trong LMS · v1</a>' : ''}
+        ${isVerified12A1(currentExam) ? '<a class="btn btn-sm" href="lms.html?examId='+encodeURIComponent(currentExam.id)+'&amp;version=1">Mở bản luyện trong Bài giảng · v1</a>' : ''}
         <button class="btn btn-warn btn-sm" onclick="sendToQuizSlide()">🎞️ Chiếu bằng QuizSlide</button>
         <button class="btn btn-sm" onclick="window.print()">🖨️ In / Lưu PDF</button>
       </div>
@@ -715,7 +715,7 @@ function makeLmsQuestionRows(questions) {
     const id = "q" + (i + 1);
     const stem = q.text || q.content;
     const images = (Array.isArray(q.image) ? q.image : [q.image])
-      .filter(p => typeof p === "string" && /^data\/im\/DE0[1-8]_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png$/.test(p))
+      .filter(p => typeof p === "string" && /^data\/im\/DE(?:0[1-9]|1[0-2])_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png$/.test(p))
       .map(p => "[Hình: " + p + "]");
     const text = [stem, ...images].join("\n");
     const skill = typeof q.skill === "string" ? q.skill : "";
