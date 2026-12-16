@@ -23,7 +23,7 @@ async function logout(){const c=client;client=null;resetPrivate();if(c)await c.a
 function fillClassControls(){
 document.querySelectorAll("[data-classes]").forEach(s=>{
  const prev=s.value;const owner=s.form?.id==="single";s.replaceChildren();
- option(s,s.id==="filterClass"?"Tất cả":owner?"Không gán lớp":"Chọn lớp","");
+ option(s,s.id==="filterClass"?"Tất cả":owner?"Chọn lớp có sẵn":"Chọn lớp","");
  for(const c of classes)option(s,c.name,c.id);
  if(classes.some(c=>c.id===prev))s.value=prev;
 });
@@ -51,6 +51,7 @@ function validate(record){
  if(email&&(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>160||/@accounts\.ntb\.invalid$/i.test(email)))throw Error("Email không đúng định dạng.");
  if(!/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{12,64}$/.test(password)||/[\u0000-\u001F\u007F]/.test(password)||new TextEncoder().encode(password).length>72)throw Error("Mật khẩu phải có 12–64 ký tự, gồm chữ hoa, chữ thường và số (tối đa 72 byte).");
  if(role==="student"&&!classId)throw Error("Chọn lớp cho học sinh.");
+ if(role==="teacher"&&!classId&&!className)throw Error("Chọn lớp có sẵn hoặc nhập tên lớp mới.");
  if(classId&&className)throw Error("Chỉ chọn lớp có sẵn hoặc nhập tên lớp mới.");
  if(className&&className.length>120)throw Error("Tên lớp tối đa 120 ký tự.");
  return record;
