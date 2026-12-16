@@ -185,6 +185,7 @@
 
 <script src="exam-publisher/config.js"></script>
 <script src="exam-publisher/client.js"></script>
+<script src="js/core/exam-12a1.js"></script>
 <script>
 let catalogStatus = "";
 let currentExamURL = "";
@@ -410,6 +411,7 @@ function renderCatalogView() {
       <div class="row-between" style="margin-bottom:12px;">
         <div>
           <h2 style="margin:0; font-size:20px;">📚 Kho đề mở Toán THPT (Tra cứu · Luyện tập · Đẩy sang LMS &amp; QuizSlide)</h2>
+          <p><a href="app/thu-nghiem.html">Thử liên thông QuizSlide và LMS với 8 đề 12A1</a></p>
           <p style="margin:4px 0 0; color:var(--muted); font-size:13px;">Mở truy cập trực tiếp không cần đăng nhập — lọc nhanh theo chuyên đề, mã đề hoặc tải tệp JSON từ máy.</p>
         </div>
         <label class="btn btn-primary" style="margin:0; cursor:pointer;">
@@ -731,7 +733,8 @@ function makeLmsQuestionRows(questions) {
 
 async function copyLmsJson() {
   try {
-    const raw = JSON.stringify(makeLmsQuestionRows(currentQuestions), null, 2);
+    const rows = isVerified12A1(currentExam) && window.NtbExam12A1 ? window.NtbExam12A1.toLms(currentQuestions) : makeLmsQuestionRows(currentQuestions);
+    const raw = JSON.stringify(rows, null, 2);
     try {
       await navigator.clipboard.writeText(raw);
       toast("Đã chép JSON. Trong LMS → Tạo đề → dán đè vào ô Cấu trúc câu hỏi (JSON).");
