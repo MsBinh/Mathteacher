@@ -164,7 +164,7 @@
 
   <script src="../exam-publisher/config.js"></script>
   <script src="../exam-publisher/client.js"></script>
-  <script src="../js/core/exam-12a1.js"></script>
+  <script src="../js/core/exam-12a1.js?release=20261216-v1"></script>
   <script type="module">
     /* ---------------------------------------------------------
        IMPORT — KHỚP CHÍNH XÁC VỚI CÁC NAMED EXPORT TRONG config.js
@@ -173,7 +173,7 @@
                          getParam, DEBUG, log
        --------------------------------------------------------- */
     import { DEFAULTS, getParam } from './js/config.js';
-    import { loadExam }           from './js/data-loader.js';
+    import { loadExam }           from './js/data-loader.js?release=20261216-v1';
     import { SlideEngine }        from './js/slide-engine.js';
     import { bindInput }          from './js/input-handler.js';
     import { submitResult, flushPendingResults } from './js/firebase-sync.js';
@@ -181,7 +181,7 @@
     /* ---------- 1. Đọc tham số URL ---------- */
     const queryParams = new URLSearchParams(location.search);
     const examId = queryParams.has("examId") ? queryParams.get("examId") : (queryParams.has("exam_id") ? queryParams.get("exam_id") : DEFAULTS.EXAM_ID);
-    const publicVersioned12A1 = Boolean(window.NtbExam12A1?.looksLike12A1(examId));
+    const publicVersioned12A1 = /_12A1_HK1_12$/i.test(examId);
     const releaseVersion = queryParams.has("version") ? queryParams.get("version") : "1";
     const studentId   = getParam('studentId', DEFAULTS.STUDENT_ID);
     const studentName = getParam('studentName', '');
