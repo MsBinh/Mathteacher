@@ -138,29 +138,47 @@ by("connect").addEventListener("submit",async ev=>{
 });
 by("logout").addEventListener("click",async()=>{
  try{if(db)await db.auth.signOut({scope:"local"});}
- finally{by("remote").replaceChildren();db=null;profile=null;visibility(false);setStatus("Đã đăng xuất.");}
+ finally{by("catalog").onchange=null;by("remote").replaceChildren();db=null;profile=null;visibility(false);setStatus("Đã đăng xuất.");}
 });
 async function remoteView(){
  const area=by("remote"); const staff=window.NtbPilotAuth.canTeach(profile);
  const classes=await checked(db.from("ntb_classes").select("id,name").order("name"));
- const assignments=await checked(db.from("ntb_assignments").select("id,title,class_id,opens_at,closes_at").order("opens_at",{ascending:false}));
+ const assignments=await checked(db.from("ntb_assignments").select("id,title,class_id,opens_at,closes_at,exam_family_id,exam_version,source_exam_id").order("opens_at",{ascending:false}));
  area.replaceChildren(el("h3",profile.full_name+" · "+(staff?"Giáo viên/quản trị":"Học sinh")));
  if(!classes.length)area.append(el("p","Tài khoản chưa có lớp thử nghiệm."));
  if(staff&&classes.length){
    const choose=el("select");choose.setAttribute("aria-label","Lớp thử nghiệm");
    classes.forEach(c=>{const o=el("option",c.name);o.value=c.id;choose.append(o);});
-   area.append(choose,button("Giao đề thử trong 15 phút",async()=>{
+   const previous=el("select");previous.setAttribute("aria-label","Phiên bản đề trước");
+   function updatePrevious(){
+     previous.replaceChildren();
+     const fresh=el("option","Tạo bộ đề mới trong lớp");fresh.value="";previous.append(fresh);
+     const latest=new Map();
+     for(const a of assignments){
+       if(a.class_id!==choose.value||a.source_exam_id!==selected()?.id||!a.exam_family_id)continue;
+       const last=latest.get(a.exam_family_id);
+       if(!last||last.exam_version<a.exam_version)latest.set(a.exam_family_id,a);
+     }
+     for(const a of latest.values()){
+       const opt=el("option","Tạo bản kế tiếp của: "+a.title+" · bản lớp v"+a.exam_version);opt.value=a.id;previous.append(opt);
+     }
+   }
+   choose.addEventListener("change",updatePrevious);
+   by("catalog").onchange=updatePrevious;
+   updatePrevious();
+   area.append(choose,previous,button("Giao đề thử trong 15 phút",async()=>{
      const entry=selected();
-     if(!confirm("Giao "+entry.name+" cho lớp thử đã chọn?"))return;
+     const classId=choose.value, previousId=previous.value||null;
+     if(!confirm("Giao "+entry.name+" · nguồn v"+entry.version+" cho lớp thử đã chọn?"))return;
      const raw=await loadExam(entry);
      const now=Date.now();
-     await checked(db.rpc("ntb_publish_exam",{p_class_id:choose.value,p_title:entry.name,p_questions:window.NtbExam12A1.toLms(raw),p_opens_at:new Date(now-5000).toISOString(),p_closes_at:new Date(now+900000).toISOString()}));
+     await checked(db.rpc("ntb_publish_exam_version",{p_class_id:classId,p_title:entry.name+" · nguồn v"+entry.version,p_previous_assignment_id:previousId,p_source_exam_id:entry.id,p_questions:window.NtbExam12A1.toLms(raw),p_opens_at:new Date(now-5000).toISOString(),p_closes_at:new Date(now+900000).toISOString()}));
      await remoteView();setStatus("Đã giao đề cho lớp thử.");
    }));
  }
  if(!assignments.length)area.append(el("p","Chưa có đề được giao."));
  for(const a of assignments){
-   const card=el("div");card.className="panel";card.append(el("strong",a.title),el("p","Đóng lúc: "+new Date(a.closes_at).toLocaleString("vi-VN")));
+   const card=el("div");card.className="panel";card.append(el("strong",a.title+(a.exam_version?" · bản lớp v"+a.exam_version:"")),el("p","Đóng lúc: "+new Date(a.closes_at).toLocaleString("vi-VN")));
    const out=el("div");
    if(!staff)card.append(button("Mở đề",async()=>{
      const row=await checked(db.from("ntb_assignments").select("questions").eq("id",a.id).single());
