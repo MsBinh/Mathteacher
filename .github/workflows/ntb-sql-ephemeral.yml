@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - "test/ntb-postgres-ephemeral"
+  pull_request:
+    branches:
+      - "pilot/webmrbinh-supabase-db"
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,10 +22,10 @@ jobs:
           db="$(docker run --rm -d -e POSTGRES_HOST_AUTH_METHOD=trust --network none postgres:16)"
           trap 'docker rm -f "$db" >/dev/null 2>&1 || true' EXIT
           for i in $(seq 1 30); do
-            if docker exec "$db" pg_isready -U postgres >/dev/null 2>&1; then break; fi
+            if docker exec "$db" pg_isready -h 127.0.0.1 -U postgres >/dev/null 2>&1; then break; fi
             sleep 1
           done
-          docker exec "$db" pg_isready -U postgres
+          docker exec "$db" pg_isready -h 127.0.0.1 -U postgres
           docker exec -i "$db" psql -X -U postgres -v ON_ERROR_STOP=1 <<'SQL'
           create role anon nologin;
           create role authenticated nologin;
