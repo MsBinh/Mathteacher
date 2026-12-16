@@ -15,12 +15,20 @@ import { DATA_SOURCE, SCORING, log } from './config.js';
 /* =========================================================================
    1. API CHÍNH
    ========================================================================= */
-export async function loadExam(examId) {
+export async function loadExam(examId, version = '1') {
   if (!examId) {
     throw new Error('Thiếu examId.');
   }
 
-  const raw = await fetchRawExam(examId);
+  const adapter = globalThis.NtbExam12A1;
+  let raw;
+  if (adapter?.looksLike12A1(examId)) {
+    const entry = adapter.release(examId, version);
+    const bank = new URL('../../JSONDL/', import.meta.url);
+    raw = adapter.quizExam(await adapter.loadRelease(entry, bank), entry, bank);
+  } else {
+    raw = await fetchRawExam(examId);
+  }
   const exam = normalizeExam(raw, examId);
 
   log('Đã tải đề thi:', exam.id, '(' + exam.questions.length + ' câu)');
