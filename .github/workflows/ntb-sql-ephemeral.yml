@@ -1,0 +1,37 @@
+name: NTB disposable PostgreSQL RLS check
+on:
+  push:
+    branches:
+      - "test/ntb-postgres-ephemeral"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sql-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Apply migration and exercise roles
+        shell: bash
+        run: |
+          set -euo pipefail
+          db="$(docker run --rm -d -e POSTGRES_HOST_AUTH_METHOD=trust --network none postgres:16)"
+          trap 'docker rm -f "$db" >/dev/null 2>&1 || true' EXIT
+          for i in $(seq 1 30); do
+            if docker exec "$db" pg_isready -U postgres >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          docker exec "$db" pg_isready -U postgres
+          docker exec -i "$db" psql -X -U postgres -v ON_ERROR_STOP=1 <<'SQL'
+          create role anon nologin;
+          create role authenticated nologin;
+          create schema auth;
+          create table auth.users (id uuid primary key, aud text, role text, email text unique);
+          create function auth.uid() returns uuid language sql stable as
+          $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+          grant usage on schema auth to anon,authenticated;
+          grant execute on function auth.uid() to anon,authenticated;
+          SQL
+          docker exec -i "$db" psql -X -U postgres -v ON_ERROR_STOP=1 < database/ntb_pilot.sql
+          docker exec -i "$db" psql -X -U postgres -v ON_ERROR_STOP=1 < database/ntb_pilot_test.sql
