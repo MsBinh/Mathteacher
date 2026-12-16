@@ -105,8 +105,8 @@ by("offline").addEventListener("click",async()=>{
    if(!sw)throw Error("Chưa khởi tạo bộ nhớ. Hãy thử lại sau khi tải lại trang.");
    const ch=new MessageChannel();
    const saved=new Promise((resolve,reject)=>{
-     const tm=setTimeout(()=>reject(Error("Chưa tải xong đề công khai.")),20000);
-     ch.port1.onmessage=e=>{clearTimeout(tm);e.data?.ok?resolve():reject(Error("Không tải đủ 8 đề và hình."));};
+     const tm=setTimeout(()=>reject(Error("Chưa tải xong đề công khai.")),100000);
+     ch.port1.onmessage=e=>{clearTimeout(tm);e.data?.ok?resolve():reject(Error("Chưa lưu đủ đề và hình: " + (e.data?.failed ?? []).slice(0,3).join(", ") + ". Bấm lưu lại để tải tệp còn thiếu."));};
    });
    sw.postMessage({op:"save-public"},[ch.port2]);await saved;
    setStatus("Đã lưu 8 đề công khai và hình. Khi ngoại tuyến dùng nút Chạy thử giao và nộp bài. QuizSlide, đăng nhập và đồng bộ cần mạng; công thức hiện LaTeX nếu thư viện chưa tải.");
