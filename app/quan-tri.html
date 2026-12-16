@@ -6,7 +6,7 @@
 </style>
 <script defer src="../js/core/supabase-client.js?release=20261216-v1"></script>
 <script defer src="../js/modules/ntb-admin-sheet.js?release=20261216-admin1"></script>
-<script defer src="../js/modules/ntb-admin.js?release=20261216-admin1"></script></head>
+<script defer src="../js/modules/ntb-admin.js?release=20261216-activate1"></script></head>
 <body><header><a href="./thu-nghiem.html">← Khu thí điểm</a><h1>Quản trị tài khoản</h1><div>NTB DIGITAL · Supabase thí điểm</div></header>
 <main><p id="notice" class="status" role="status" aria-live="polite"></p>
 <section id="signin" class="card login"><h2>Đăng nhập quản trị</h2><p class="quiet">Chỉ tài khoản quản trị đã được chỉ định mới có quyền xem và thay đổi danh sách.</p>
@@ -16,13 +16,13 @@
 <section class="card"><h2>Tạo một tài khoản</h2>
 <form id="single"><div class="row"><label>Họ và tên<input class="field" name="fullName" required maxlength="120" autocomplete="off"></label><label>Mã đăng nhập cũ<input class="field" name="loginCode" maxlength="80" spellcheck="false" autocomplete="off"></label><label>Email (tùy chọn)<input class="field" type="email" name="email" maxlength="160" autocomplete="off"></label><label>Vai trò<select class="field" name="role"><option value="student">Học sinh</option><option value="teacher">Giáo viên</option></select></label><label>Lớp<select class="field" data-classes name="classId"></select></label><label id="newClassLabel" hidden>Tạo lớp mới cho giáo viên<input class="field" name="className" maxlength="120" placeholder="VD: 12A1"></label><label>Mật khẩu ban đầu<input class="field" type="password" name="password" minlength="12" maxlength="64" autocomplete="new-password" placeholder="Bỏ trống để tạo tự động"></label></div>
 <p class="quiet">Nhập mã hoặc email. Nếu có cả hai, dùng mã để đăng nhập. Để tạo lớp mới, chọn Giáo viên rồi nhập tên lớp mới. Mật khẩu tự đặt cần ít nhất 12 ký tự, gồm chữ hoa, chữ thường và số.</p><div class="actions"><button>Tạo tài khoản</button></div></form></section>
-<section class="card"><h2>Nhập học sinh hàng loạt</h2><p class="quiet">Chọn một lớp cho cả lô. Dán từ Google Sheets/Excel hoặc tải tệp CSV/XLSX. Hàng tiêu đề: <strong>Họ tên | Mã đăng nhập | Email</strong> (email tùy chọn). Tối đa 200 dòng/lô; XLSX đọc trang tính đầu tiên. Mật khẩu tạo ngẫu nhiên cho từng em.</p>
+<section class="card"><h2>Nhập học sinh hàng loạt</h2><p class="quiet">Chọn một lớp cho cả lô. Dán từ Google Sheets/Excel hoặc tải tệp CSV/XLSX. Hàng tiêu đề: <strong>Họ tên | Mã đăng nhập | Email</strong> (email tùy chọn). Tối đa 200 dòng/lô; XLSX đọc trang tính đầu tiên. Học sinh dùng mã đăng nhập, không khai email: cấp mã kích hoạt riêng dùng một lần, có hiệu lực 7 ngày. Khi dùng email sẽ cấp mật khẩu tạm riêng.</p>
 <div class="row"><label>Lớp<select class="field" data-classes id="bulkClass"></select></label><label>Chọn tệp<input class="field" id="bulkFile" type="file" accept=".csv,.tsv,.xlsx"></label></div>
 <label>Nội dung dán<textarea class="field" id="bulkText" spellcheck="false" placeholder="Dán các cột từ bảng tính"></textarea></label>
 <div class="actions"><button type="button" class="secondary" id="preview">Kiểm tra danh sách</button><button type="button" id="import" disabled>Tạo tài khoản đã kiểm tra</button></div>
 <p id="bulkReport" class="status" aria-live="polite"></p><div id="previewBox" class="table-box" hidden></div></section>
-<section class="card" id="credentials" hidden><h2>Phiếu cấp tài khoản tạm</h2><p class="warn">Chứa mật khẩu ban đầu. Chỉ tải một lần, phát riêng từng em, không tải lên thư mục chia sẻ. Phiếu cũng bị xóa khi đăng xuất/rời trang. Không thể xem lại mật khẩu cũ.</p>
-<p id="credentialCount"></p><div class="actions"><button type="button" id="export">Tải CSV tài khoản + mật khẩu một lần</button><button type="button" class="secondary" id="discard">Xóa phiếu chưa tải</button></div></section>
+<section class="card" id="credentials" hidden><h2>Phiếu cấp tài khoản tạm</h2><p class="warn">Chứa mã kích hoạt hoặc mật khẩu tạm. Chỉ tải một lần, phát riêng từng em, không tải lên thư mục chia sẻ. Phiếu cũng bị xóa khi đăng xuất/rời trang. Không thể xem lại mật khẩu cũ.</p>
+<p id="credentialCount"></p><div class="actions"><button type="button" id="export">Tải CSV phiếu cấp tài khoản</button><button type="button" class="secondary" id="discard">Xóa phiếu chưa tải</button></div></section>
 <section class="card"><h2>Danh sách tài khoản</h2>
 <div class="row"><label>Tìm theo họ tên, mã hoặc email<input class="field" id="search" type="search"></label><label>Lọc theo lớp<select class="field" data-classes id="filterClass"></select></label><label>Lọc theo vai trò<select class="field" id="filterRole"><option value="">Tất cả</option><option value="teacher">Giáo viên</option><option value="student">Học sinh</option></select></label></div>
 <p id="accountCount" class="quiet"></p><div class="table-box"><table><thead><tr><th>Họ tên</th><th>Mã/email</th><th>Vai trò</th><th>Lớp</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="rows"></tbody></table></div></section>

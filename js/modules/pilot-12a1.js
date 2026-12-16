@@ -118,7 +118,7 @@ by("offline").addEventListener("click",async()=>{
  }catch(e){setStatus(e.message);}
 });
 let db=null,profile=null;
-const visibility=signed=>{by("connect").hidden=signed;by("logout").hidden=!signed;};
+const visibility=signed=>{by("connect").hidden=signed;by("logout").hidden=!signed;if(new URLSearchParams(location.search).get("lop")==="12A1")by("sample-panel").hidden=!(signed && window.NtbPilotAuth.canTeach(profile));};
 const checked=window.NtbPilotAuth.data;
 by("connect").addEventListener("submit",async ev=>{
  ev.preventDefault();

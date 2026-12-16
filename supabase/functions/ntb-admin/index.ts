@@ -74,18 +74,38 @@ async function readBody(req: Request): Promise<Body> {
     reader.releaseLock();
   }
 }
+const digest = async (v: string) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', encoder.encode(v))), b=>b.toString(16).padStart(2,'0')).join('');
+const randomHex = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), b=>b.toString(16).padStart(2,'0')).join('');
 const authOptions = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
 Deno.serve(async (req) => {
   if (req.headers.get('origin') !== SITE) return reply(403, { ok: false, message: 'Nguồn truy cập không được phép.' });
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: baseHeaders });
   if (req.method !== 'POST') return reply(405, { ok: false, message: 'Phương thức không được hỗ trợ.' });
   try {
+    const b = await readBody(req);
+    const action = b.action;
     const token = req.headers.get('authorization')?.match(/^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/i)?.[1];
-    if (!token || token.length > 8192) throw new Rejection(401, 'Cần đăng nhập lại.');
+
     const url = Deno.env.get('SUPABASE_URL');
     const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
     const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
     if (!url || !anonKey || !serviceKey) throw new Rejection(503, 'Khu quản trị chưa sẵn sàng.');
+    const service = createClient(url, serviceKey, authOptions);
+    if (action === 'activate') {
+      const code = str(b.code), login = str(b.loginCode), nextPassword = password(b.password);
+      const bad = () => new Rejection(400, 'Mã kích hoạt không hợp lệ, đã dùng hoặc hết hạn.');
+      if (!CODE.test(login) || !/^[a-f0-9]{48}$/.test(code) || code === nextPassword) throw bad();
+      const p_hash = await digest(code);
+      const claim = await service.rpc('ntb_activation_claim', {p_login_code:login,p_hash});
+      if (claim.error) throw new Rejection(503, 'Chưa kích hoạt được. Hãy liên hệ giáo viên.');
+      if (!claim.data) throw bad();
+      const upd = await service.auth.admin.updateUserById(claim.data, {password:nextPassword});
+      if (upd.error) throw new Rejection(503, 'Chưa đặt được mật khẩu. Hãy liên hệ giáo viên để được hỗ trợ.');
+      const complete = await service.rpc('ntb_activation_finish', {p_user_id:claim.data,p_hash});
+      if (complete.error || complete.data !== true) throw new Rejection(503, 'Chưa xác nhận được kích hoạt. Hãy liên hệ giáo viên.');
+      return reply(200,{ok:true});
+    }
+    if (!token || token.length > 8192) throw new Rejection(401, 'Cần đăng nhập lại.');
     const caller = createClient(url, anonKey, {
       ...authOptions, global: { headers: { Authorization: 'Bearer ' + token } },
     });
@@ -97,10 +117,7 @@ Deno.serve(async (req) => {
     if (owner.error) throw new Rejection(503, 'Không kiểm tra được quyền quản trị.');
     if (owner.data !== true) throw new Rejection(403, 'Chỉ chủ tài khoản quản trị được sử dụng chức năng này.');
 
-    const b = await readBody(req);
-    const action = b.action;
     if (action === 'me') return reply(200, { ok: true, userId: actorId });
-    const service = createClient(url, serviceKey, authOptions);
     if (action === 'list') {
       const roster = await service.rpc('ntb_admin_list');
       if (roster.error || !Array.isArray(roster.data?.accounts) || !Array.isArray(roster.data?.classes)) {
@@ -133,7 +150,11 @@ Deno.serve(async (req) => {
         throw new Rejection(400, 'Email không hợp lệ.');
       }
       if (!loginCode && !email) throw new Rejection(400, 'Cần mã đăng nhập hoặc email.');
-      const pwd = password(b.password);
+      const activation = b.activation === true;
+      if (activation && (role !== 'student' || !loginCode || email)) throw new Rejection(400, 'Kích hoạt bằng mã chỉ áp dụng cho học sinh dùng mã đăng nhập.');
+      const activationCode = activation ? randomHex() : null;
+      const hash = activationCode ? await digest(activationCode) : null;
+      const pwd = activation ? 'Aa1!' + randomHex() : password(b.password);
       const classId = str(b.classId) ? textUuid(b.classId, 'Mã lớp không hợp lệ.') : null;
       const className = str(b.className) ? label(b.className, 120) : null;
       if ((classId && className) || (!classId && !className) || (role === 'student' && !classId)) {
@@ -148,7 +169,9 @@ Deno.serve(async (req) => {
         throw new Rejection(422, 'Không tạo được tài khoản. Kiểm tra tên đăng nhập và quy định mật khẩu.');
       }
       const userId = created.data.user.id;
-      const attached = await service.rpc('ntb_admin_attach', {
+      const attached = activation ? await service.rpc('ntb_activation_attach', {
+        p_user_id:userId, p_full_name:fullName, p_login_code:loginCode, p_class_id:classId, p_hash:hash,
+      }) : await service.rpc('ntb_admin_attach', {
         p_user_id: userId, p_full_name: fullName, p_login_code: loginCode || null, p_email: email || null,
         p_role: role, p_class_id: classId, p_class_name: className,
       });
@@ -165,7 +188,7 @@ Deno.serve(async (req) => {
         }
       }
       const audited = await audit(userId, 'create');
-      return reply(200, { ok: true, userId, ...(audited ? {} : { warning: 'Đã tạo tài khoản; chưa ghi được nhật ký.' }) });
+      return reply(200, { ok: true, userId, ...(activationCode ? {activationCode} : {}), ...(audited ? {} : { warning: 'Đã tạo tài khoản; chưa ghi được nhật ký.' }) });
     }
     if (action === 'lock' || action === 'reset') {
       const userId = textUuid(b.userId, 'Mã tài khoản không hợp lệ.');
@@ -174,6 +197,17 @@ Deno.serve(async (req) => {
       if (target.error) throw new Rejection(503, 'Không xác minh được tài khoản đích.');
       if (target.data !== true) throw new Rejection(404, 'Không tìm thấy tài khoản giáo viên hoặc học sinh được quản lý.');
       if (action === 'lock' && typeof b.locked !== 'boolean') throw new Rejection(400, 'Trạng thái khóa không hợp lệ.');
+      if (action === 'reset') {
+        const pending = await service.rpc('ntb_activation_pending', {p_user_id:userId});
+        if (pending.error) throw new Rejection(503,'Chưa xác minh được trạng thái kích hoạt.');
+        if (pending.data === true) {
+          const activationCode = randomHex();
+          const r = await service.rpc('ntb_activation_reissue',{p_user_id:userId,p_hash:await digest(activationCode)});
+          if (r.error || r.data !== true) throw new Rejection(409,'Học sinh đang kích hoạt. Hãy đợi tối đa 10 phút rồi thử lại.');
+          const audited = await audit(userId,'reset');
+          return reply(200,{ok:true,activationCode,...(audited ? {} : { warning:'Đã cấp lại mã; chưa ghi được nhật ký.' })});
+        }
+      }
       const update = action === 'lock'
         ? { ban_duration: b.locked ? '876000h' : 'none' }
         : { password: password(b.password) };
