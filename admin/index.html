@@ -1,0 +1,51 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Điều hành học liệu | Nguyễn Thanh Bình</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7fc;color:#112d47;font:16px/1.55 system-ui,sans-serif}main,nav{max-width:1100px;margin:auto;padding:20px}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{justify-content:space-between}a{color:#1557a2;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:30px;background:linear-gradient(110deg,#0a3156,#125496);color:white;border-radius:18px;gap:20px}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(24px,4vw,34px)}h2{font-size:21px}small{font-size:14px}section{margin:18px 0;border:1px solid #dce5ef;border-radius:16px;background:white;padding:22px}input,select,button,.btn{padding:11px;border:1px solid #ccd9ea;background:white;color:#14385d;border-radius:9px;font:inherit;max-width:100%}button,.btn{font-weight:600;cursor:pointer}button{background:#165ed0;color:white}label{display:grid;gap:4px;font-size:14px;margin-bottom:10px}.flex{flex:1;min-width:190px}.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.links a{padding:14px;border-radius:10px;background:#edf5ff}#report{overflow:auto}table{border-collapse:collapse;min-width:590px;width:100%}td,th{padding:9px;text-align:left;border-bottom:1px solid #dde4ed}p{color:#536983}output{display:block;color:#125063;margin-top:10px;overflow-wrap:anywhere}.muted{color:#c2e1ff}textarea{width:100%;height:82px}
+</style><nav><a href="/">NTB DIGITAL</a><a href="../hoclieu.html">Kho cá nhân</a></nav><main>
+<header><div><small class="muted">NGUYỄN THANH BÌNH · THCS &amp; THPT TRẦN TRƯỜNG SINH</small><h1>Điều hành học liệu số</h1><small>Khu quản trị riêng yêu cầu đăng nhập bằng tài khoản chủ Site.</small></div><a class="btn" href="https://hoclieu-tts-binh.khakigoat129.chatgpt.site" rel="noopener noreferrer" target="_blank">Mở quản trị riêng</a></header>
+<section><h2>Liên kết luyện tập Toán 12</h2><p>Chọn đề và câu. Thêm video chữa bài nếu có, rồi sao chép liên kết để giao trên LMS. Người nhận liên kết sẽ thấy video đã đính kèm.</p>
+<div class="row"><label class="flex">Đề ôn tập<select id="exam"></select></label><label>Câu<select id="q"></select></label></div>
+<label>Video YouTube do giáo viên cung cấp (tùy chọn)<input id="yt" type="url" placeholder="https://youtu.be/…"></label>
+<div class="row"><button id="copy">Sao chép liên kết</button><a id="preview" target="_blank" rel="noopener noreferrer">Mở thử Quiz-slide</a><a href="../lms.html">Vào LMS cá nhân</a></div><output id="msg"></output><textarea hidden id="manual" readonly></textarea></section>
+<section><h2>Báo cáo học liệu theo tổ</h2><p>Trong <a href="https://thcsthpttrantruongsinh.edu.vn/MeetingSystem/index.html?page=hoc-lieu" target="_blank" rel="noopener noreferrer">kho trường</a>, quản trị viên lọc bài và chọn “Xuất báo cáo JSON”. Mở tệp tại đây để tổng hợp. Tệp chỉ được đọc trong bộ nhớ của trình duyệt.</p>
+<div class="row"><input type="file" id="file" accept=".json"><button id="csv" hidden>Xuất tổng hợp CSV</button><button id="clear" hidden>Đóng báo cáo</button></div>
+<output id="note"></output><div id="report"></div></section>
+<section><h2>Lối vào hệ thống</h2><div class="links"><a href="../quiz-slide/">Quiz-slide</a><a href="../app/thu-nghiem.html?mode=online">Kiểm tra online</a><a href="https://thcsthpttrantruongsinh.edu.vn/lop-hoc-so/">Lớp học số trường</a><a href="https://thcsthpttrantruongsinh.edu.vn/van-ban/">Tra cứu văn bản</a></div></section></main>
+<script>
+const el=id=>document.getElementById(id)
+let exams=[["HKI_PV01_12A1_HK1_12","Đề chuẩn 01 – Toán 12 HKI",2],["HKI_PV02_12A1_HK1_12","Đề chuẩn 02 – Toán 12 HKI",2],["HKI_PV03_12A1_HK1_12","Đề chuẩn 03 – Toán 12 HKI",2],["DE01_12A1_HK1_12","Đề 01 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE02_12A1_HK1_12","Đề 02 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE03_12A1_HK1_12","Đề 03 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE04_12A1_HK1_12","Đề 04 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE05_12A1_HK1_12","Đề 05 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE06_12A1_HK1_12","Đề 06 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE07_12A1_HK1_12","Đề 07 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE08_12A1_HK1_12","Đề 08 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE09_12A1_HK1_12","Đề 09 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE10_12A1_HK1_12","Đề 10 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE11_12A1_HK1_12","Đề 11 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE12_12A1_HK1_12","Đề 12 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE13_12A1_HK1_12","Đề 13 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE14_12A1_HK1_12","Đề 14 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE15_12A1_HK1_12","Đề 15 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE16_12A1_HK1_12","Đề 16 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE17_12A1_HK1_12","Đề 17 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE18_12A1_HK1_12","Đề 18 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE19_12A1_HK1_12","Đề 19 - Ôn tập cuối HK1 Toán 12 (12A1)",1],["DE20_12A1_HK1_12","Đề 20 - Ôn tập cuối HK1 Toán 12 (12A1)",1]]
+function refresh(){
+const [id,name,ver]=exams[el('exam').selectedIndex],v=el('yt').value.trim()
+let url=new URL('../quiz-slide/slide.html',location.href)
+url.search=new URLSearchParams({examId:id,version:ver})
+const hash=new URLSearchParams({cau:el('q').value})
+el('manual').hidden=true;el('msg').textContent=''
+if(v){let m=v.match(/^https:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?v=|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})(?:[?&#].*)?$/)
+if(!m){el('msg').textContent='Kiểm tra lại liên kết YouTube.';el('preview').removeAttribute('href');el('copy').disabled=true;return}
+hash.set('yt',m[1])}
+url.hash=hash;el('preview').href=url.href;el('copy').disabled=false}
+exams.forEach(([id,name])=>el('exam').add(new Option(name,id)))
+for(let i=1;i<=22;i++)el('q').add(new Option(i,i))
+;['exam','q','yt'].forEach(k=>el(k).oninput=refresh);refresh()
+el('copy').onclick=async()=>{let url=el('preview').href;if(!url)return;try{await navigator.clipboard.writeText(url);el('msg').textContent='Đã sao chép liên kết.'}catch{el('manual').hidden=false;el('manual').value=url;el('manual').select()}}
+let table=[]
+function reset(){table=[];el('report').replaceChildren();el('csv').hidden=el('clear').hidden=true;el('note').textContent=''}
+el('clear').onclick=()=>{reset();el('file').value=''}
+function summary(d){
+if(d.schema!=='TTS-KTNB-1'||!Array.isArray(d.rows)||!d.rows.length)throw Error()
+const groups=new Map(),seen=new Set()
+for(let x of d.rows){
+if(typeof x.id!=='string'||!x.id||typeof x.confirmed!=='boolean'||seen.has(x.id))throw Error()
+seen.add(x.id)
+let cols=[x.year,x.group,x.teacher,x.subject].map(v=>String(v||'Chưa rõ')),key=JSON.stringify(cols)
+if(!groups.has(key))groups.set(key,[...cols,0,0,0,0])
+let row=groups.get(key);row[4]++;row[x.confirmed?5:6]++;if(x.kind==='Video')row[7]++
+}
+return [['Năm học','Tổ','Giáo viên','Môn','Số bài','Đã xác nhận','Chưa xác nhận','Video'],...groups.values()]}
+el('file').onchange=async ev=>{reset();let file=ev.target.files[0];if(!file)return
+try{if(file.size>10000000)throw Error();let d=JSON.parse(await file.text());table=summary(d)
+let t=document.createElement('table');table.forEach((row,i)=>{let tr=t.insertRow();row.forEach(v=>{let c=document.createElement(i?'td':'th');c.textContent=v;tr.append(c)})});el('report').append(t)
+el('note').textContent=d.rows.length+' bài theo bộ lọc · '+(table.length-1)+' nhóm · Xuất ngày '+new Date(d.created).toLocaleDateString('vi-VN')
+el('csv').hidden=el('clear').hidden=false}catch{el('note').textContent='Tệp không đúng mẫu TTS-KTNB-1, trùng mã hoặc vượt 10 MB.'}}
+el('csv').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+table.map(row=>row.map(v=>'"'+String(v).replace(/^([=+@\s-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Tong-hop-hoc-lieu.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+</script></html>
