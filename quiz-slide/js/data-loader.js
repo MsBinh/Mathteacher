@@ -22,7 +22,12 @@ export async function loadExam(examId, version) {
 
   const adapter = globalThis.NtbExam12A1;
   let raw;
-  if (/_12A1_HK1_12$/i.test(examId)) {
+  if (/^hub-[a-f0-9]{24}$/.test(examId)) {
+    const res=await fetch(new URL('../../JSONDL/quiz-published.json',import.meta.url),{cache:'no-store'});
+    if(!res.ok) throw Error('Không tải được kho đề mới.');
+    raw=(await res.json()).find(x=>x.id===examId);
+    if(!raw) throw Error('Đề chưa được đồng bộ. Vui lòng thử lại sau.');
+  } else if (/_12A1_HK1_12$/i.test(examId)) {
     if (typeof adapter?.loadRelease !== "function") throw new Error("Bộ đọc phiên bản chưa cập nhật. Hãy tải lại trang.");
     const entry = adapter.release(examId, version);
     const bank = new URL('../../JSONDL/', import.meta.url);
