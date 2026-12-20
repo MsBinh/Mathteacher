@@ -7,7 +7,7 @@
 <div class="row"><label class="flex">Đề ôn tập<select id="exam"></select></label><label>Câu<select id="q"></select></label></div>
 <label>Video YouTube do giáo viên cung cấp (tùy chọn)<input id="yt" type="url" placeholder="https://youtu.be/…"></label>
 <div class="row"><button id="copy">Sao chép liên kết</button><a id="preview" target="_blank" rel="noopener noreferrer">Mở thử Quiz-slide</a><a href="../lms.html">Vào LMS cá nhân</a></div><output id="msg"></output><textarea hidden id="manual" readonly></textarea></section>
-<section><h2>Báo cáo học liệu theo tổ</h2><p>Trong <a href="https://thcsthpttrantruongsinh.edu.vn/MeetingSystem/index.html?page=hoc-lieu" target="_blank" rel="noopener noreferrer">kho trường</a>, quản trị viên lọc bài và chọn “Xuất báo cáo JSON”. Mở tệp tại đây để tổng hợp. Tệp chỉ được đọc trong bộ nhớ của trình duyệt.</p>
+<section><h2>Báo cáo học liệu theo tổ</h2><button id="live">Đọc báo cáo từ trường</button><p>Ở cửa sổ trường, đăng nhập quản trị, lọc theo nhu cầu rồi chọn “Chuyển tổng hợp sang trang điều hành”. Tên giáo viên, tổ, môn, năm học, loại bài và trạng thái xác nhận chỉ được xử lý trong trình duyệt. Có thể dùng JSON nếu cửa sổ bị chặn.</p><p>Trong <a href="https://thcsthpttrantruongsinh.edu.vn/MeetingSystem/index.html?page=hoc-lieu" target="_blank" rel="noopener noreferrer">kho trường</a>, quản trị viên lọc bài và chọn “Xuất báo cáo JSON”. Mở tệp tại đây để tổng hợp. Tệp chỉ được đọc trong bộ nhớ của trình duyệt.</p>
 <div class="row"><input type="file" id="file" accept=".json"><button id="csv" hidden>Xuất tổng hợp CSV</button><button id="clear" hidden>Đóng báo cáo</button></div>
 <output id="note"></output><div id="report"></div></section>
 <section><h2>Lối vào hệ thống</h2><div class="links"><a href="../quiz-slide/">Quiz-slide</a><a href="../app/thu-nghiem.html?mode=online">Kiểm tra online</a><a href="https://thcsthpttrantruongsinh.edu.vn/lop-hoc-so/">Lớp học số trường</a><a href="https://thcsthpttrantruongsinh.edu.vn/van-ban/">Tra cứu văn bản</a></div></section></main>
@@ -32,7 +32,7 @@ let table=[]
 function reset(){table=[];el('report').replaceChildren();el('csv').hidden=el('clear').hidden=true;el('note').textContent=''}
 el('clear').onclick=()=>{reset();el('file').value=''}
 function summary(d){
-if(d.schema!=='TTS-KTNB-1'||!Array.isArray(d.rows)||!d.rows.length)throw Error()
+if(d.schema!=='TTS-KTNB-1'||!Array.isArray(d.rows))throw Error()
 const groups=new Map(),seen=new Set()
 for(let x of d.rows){
 if(typeof x.id!=='string'||!x.id||typeof x.confirmed!=='boolean'||seen.has(x.id))throw Error()
@@ -42,10 +42,17 @@ if(!groups.has(key))groups.set(key,[...cols,0,0,0,0])
 let row=groups.get(key);row[4]++;row[x.confirmed?5:6]++;if(x.kind==='Video')row[7]++
 }
 return [['Năm học','Tổ','Giáo viên','Môn','Số bài','Đã xác nhận','Chưa xác nhận','Video'],...groups.values()]}
-el('file').onchange=async ev=>{reset();let file=ev.target.files[0];if(!file)return
-try{if(file.size>10000000)throw Error();let d=JSON.parse(await file.text());table=summary(d)
+function present(d){reset();table=summary(d)
 let t=document.createElement('table');table.forEach((row,i)=>{let tr=t.insertRow();row.forEach(v=>{let c=document.createElement(i?'td':'th');c.textContent=v;tr.append(c)})});el('report').append(t)
 el('note').textContent=d.rows.length+' bài theo bộ lọc · '+(table.length-1)+' nhóm · Xuất ngày '+new Date(d.created).toLocaleDateString('vi-VN')
-el('csv').hidden=el('clear').hidden=false}catch{el('note').textContent='Tệp không đúng mẫu TTS-KTNB-1, trùng mã hoặc vượt 10 MB.'}}
+el('csv').hidden=el('clear').hidden=false}
+let schoolTab
+const schoolOrigin='https://thcsthpttrantruongsinh.edu.vn'
+el('live').onclick=()=>{reset();schoolTab=window.open(schoolOrigin+'/MeetingSystem/index.html?page=hoc-lieu&report=ntb','_blank');el('note').textContent=schoolTab?'Chờ quản trị viên chuyển báo cáo từ cửa sổ trường.':'Cửa sổ bị chặn. Có thể mở báo cáo JSON bên dưới.'}
+window.addEventListener('message',ev=>{
+if(!schoolTab||ev.origin!==schoolOrigin||ev.source!==schoolTab||ev.data?.schema!=='TTS-KTNB-1')return
+try{present(ev.data);el('note').textContent='Firebase trường · '+el('note').textContent}catch{el('note').textContent='Báo cáo không hợp lệ.'}})
+el('file').onchange=async ev=>{reset();let file=ev.target.files[0];if(!file)return
+try{if(file.size>10000000)throw Error();present(JSON.parse(await file.text()))}catch{el('note').textContent='Tệp không đúng mẫu TTS-KTNB-1, trùng mã hoặc vượt 10 MB.'}}
 el('csv').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+table.map(row=>row.map(v=>'"'+String(v).replace(/^([=+@\s-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Tong-hop-hoc-lieu.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 </script></html>
