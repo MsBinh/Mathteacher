@@ -141,6 +141,42 @@
   }
   .toast.show { display: block; }
 
+
+  /* THU VIỆN ĐỀ: chọn một nhóm trước khi hiển thị danh sách */
+  .bank-intro h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 2.8vw, 1.85rem); }
+  .bank-intro p { margin: 6px 0; color: var(--muted); }
+  .bank-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .bank-layout { display:grid; grid-template-columns:minmax(215px, 278px) minmax(0, 1fr); gap:16px; align-items:start; }
+  .bank-sidebar { position:sticky; top:76px; padding:14px; }
+  .bank-sidebar h2 { font-size:1.05rem; margin:0 0 10px; }
+  .bank-grade { margin:12px 0 6px; padding:6px 8px; border-radius:6px; background:#eff6ff; color:#1e3a8a; font-size:.87rem; }
+  .bank-group { width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; background:transparent; border:1px solid transparent; border-radius:8px; padding:9px 8px; min-height:42px; color:var(--text); text-align:left; font:inherit; font-size:.88rem; line-height:1.35; cursor:pointer; }
+  .bank-group:hover { background:#f8fafc; }
+  .bank-group[aria-pressed=true] { background:#dbeafe; border-color:#93c5fd; color:#1e3a8a; font-weight:700; }
+  .bank-count { color:#1e3a8a; background:#e2e8f0; border-radius:999px; padding:2px 8px; font-size:.75rem; white-space:nowrap; }
+  .bank-results { min-width:0; }
+  .bank-results h2 { scroll-margin-top:100px; margin:0 0 3px; font-size:1.25rem; overflow-wrap:anywhere; }
+  .bank-results-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .bank-results-bar p { margin:0; color:var(--muted); font-size:.85rem; }
+  .bank-search-control { display:flex; gap:6px; align-items:center; }
+  .bank-search-control .input { min-width:0; }
+  .bank-search-control .btn { white-space:nowrap; }
+  #examGrid { grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); }
+  .bank-empty { grid-column:1/-1; color:var(--muted); line-height:1.6; margin:0; }
+  .bank-group:focus-visible, .bank-search-control .btn:focus-visible { outline:3px solid #2563eb; outline-offset:2px; }
+  @media (max-width:720px) {
+    body { padding-top:0; }
+    .topbar { position:sticky; min-height:60px; height:auto; align-items:flex-start; flex-direction:column; padding:8px 12px; gap:5px; }
+    .top-actions { gap:4px; }
+    .top-btn { height:30px; padding:0 7px; font-size:.73rem; }
+    .container { padding-top:10px; }
+    .bank-layout { grid-template-columns:minmax(0,1fr); gap:0; }
+    .bank-sidebar { position:static; }
+    .bank-intro { padding:14px; }
+    .bank-results-bar.card { padding:12px; }
+    .bank-results-bar .field { width:100%; }
+  }
+
   /* PRINT STYLES */
   @media print {
     body { padding-top: 0; background: #fff; }
@@ -198,6 +234,7 @@ let currentExam = null;
 let currentQuestions = [];
 let activeLevelFilter = "ALL";
 let activeKeyword = "";
+let selectedBankGroup = null;
 
 // Chỉ mở các đề có trong danh sách đã kiểm định.
 function isVerified12A1(exam) {
@@ -392,6 +429,41 @@ async function initBank() {
     examGroups = [];
   }
   renderCatalogView();
+  const requested = new URLSearchParams(window.location.search).get("examId");
+  const target = fullExamList.find(e => e.id === requested);
+  if (target) {
+    selectedBankGroup = getBankSections().find(s => s.items.includes(target))?.key ?? null;
+    await openExamById(target.id);
+  }
+}
+
+function bankSearchText(value) {
+  return norm(value).normalize("NFD").replace(/\p{M}/gu,"").replace(/đ/g,"d");
+}
+
+function getBankGrade(exam, group) {
+  const declared = String(exam.grade ?? exam.khoi ?? exam.khoi_lop ?? group?.grade ?? group?.khoi ?? "").trim();
+  const explicit = /^(?:(?:khối|lớp)\s*)?(10|11|12)(?:[a-z]\d*)?$/i.exec(declared);
+  if (explicit) return Number(explicit[1]);
+  const label = bankSearchText([exam.group, exam.name].join(" "));
+  const named = /\b(?:toan|khoi|lop)\s*(10|11|12)\b/.exec(label);
+  const classed = /(?:^|[^a-z0-9])(10|11|12)[a-z]\d*(?![a-z0-9])/.exec(label);
+  const id = /(?:^|_)(10|11|12)[a-z]\d*(?:_|$)/i.exec(exam.id);
+  return Number((named || classed || id)?.[1]) || 0;
+}
+
+function getBankSections() {
+  const sections = new Map();
+  const groups = new Map(examGroups.map((g, i) => [g.name, { ...g, index: i }]));
+  for (const exam of fullExamList) {
+    const name = exam.group || "Đề chưa phân nhóm";
+    const meta = groups.get(name);
+    const grade = getBankGrade(exam, meta);
+    const key = grade + ":" + name;
+    if (!sections.has(key)) sections.set(key, { key, grade, name, order: meta?.order ?? meta?.index ?? 999, items: [] });
+    sections.get(key).items.push(exam);
+  }
+  return [...sections.values()].sort((a,b) => (a.grade || 99) - (b.grade || 99) || a.order - b.order || a.name.localeCompare(b.name,"vi"));
 }
 
 function renderCatalogView() {
@@ -402,74 +474,102 @@ function renderCatalogView() {
   document.body.classList.remove("show-solutions");
   document.getElementById("btnBackCatalog").style.display = "none";
   document.getElementById("btnDrawer").style.display = "none";
+  document.getElementById("slideMenu").classList.remove("active");
+  document.getElementById("menuOverlay").classList.remove("active");
 
-  const groupsHtml = examGroups.map(g => `<option value="${esc(g.name)}">${esc((g.icon || "📁") + " " + g.name)}</option>`).join("");
+  const sections = getBankSections();
+  if (!sections.some(s => s.key === selectedBankGroup)) selectedBankGroup = null;
+  const gradeLabels = [...new Set(sections.map(s => s.grade))];
+  const menu = gradeLabels.map(grade => `
+    <section aria-labelledby="bank-grade-${grade}">
+      <h3 class="bank-grade" id="bank-grade-${grade}">${grade ? "Khối " + grade : "Chưa phân khối"}</h3>
+      ${sections.filter(s => s.grade === grade).map(s => `<button type="button" class="bank-group" data-bank-group="${esc(s.key)}" aria-pressed="false" aria-controls="examGrid"><span>${esc(s.name)}</span><span class="bank-count">${s.items.length} đề</span></button>`).join("")}
+    </section>`).join("");
   const root = document.getElementById("appRoot");
   root.innerHTML = `
-    <div class="card">
-      <div class="row-between" style="margin-bottom:12px;">
-        <div>
-          <h2 style="margin:0; font-size:20px;">📚 Kho đề mở Toán THPT (Tra cứu · Luyện tập · Đẩy sang LMS &amp; QuizSlide)</h2>
-          <p>Luyện tự do tại đây, hoặc <a href="app/thu-nghiem.html?mode=online">vào Kiểm tra online để làm bài được giao</a>.</p>
-          <p style="margin:4px 0 0; color:var(--muted); font-size:13px;">Mở truy cập trực tiếp không cần đăng nhập — lọc nhanh theo chuyên đề, mã đề hoặc tải tệp JSON từ máy.</p>
-        </div>
-        <label class="btn btn-primary" style="margin:0; cursor:pointer;">
-          📂 Mở tệp đề .json từ máy
+    <div class="card bank-intro">
+      <h1>Ngân hàng đề Toán THPT</h1>
+      <p>Chọn một nhóm theo khối để luyện tập. Đề được giao chính thức nằm ở <a href="app/thu-nghiem.html?mode=online">Kiểm tra online</a>.</p>
+      <div class="bank-actions">
+        <label class="btn btn-sm" style="cursor:pointer;">📂 Mở đề JSON từ máy
           <input type="file" accept=".json,application/json" style="display:none;" onchange="loadLocalJsonFile(this.files[0]); this.value='';" />
         </label>
+        ${window.WebMrBinhPublished?.adminUrl ? '<a class="btn btn-sm" target="_blank" rel="noopener" href="'+esc(window.WebMrBinhPublished.adminUrl)+'">Quản lý đề ôn</a>' : ''}
       </div>
-      ${window.WebMrBinhPublished?.adminUrl ? '<a class="btn btn-sm" target="_blank" rel="noopener" href="'+esc(window.WebMrBinhPublished.adminUrl)+'">Quản lý đề ôn</a>' : ''}
       ${catalogStatus ? '<p role="alert" style="color:var(--danger);overflow-wrap:anywhere;">'+esc(catalogStatus)+'</p>' : ''}
-      <p role="status" style="margin:6px 0;color:var(--muted);">Ba đề chuẩn ở đầu danh mục. Chỉ gồm Chương 1 và bài Tọa độ của vectơ trong không gian. Ở bản 2, phần trả lời ngắn có độ khó cao hơn. Bộ 20 đề ôn 12A1 vẫn giữ nguyên.</p>
-      <div class="grid-2">
-        <div class="field">
-          <label>Lọc theo Nhóm / Chuyên đề</label>
-          <select id="filterGroup" class="select" onchange="renderExamGrid()">
-            <option value="">Tất cả nhóm (${fullExamList.length} đề)</option>
-            ${groupsHtml}
-          </select>
-        </div>
-        <div class="field">
-          <label>Tìm nhanh theo tên đề hoặc mã ID</label>
-          <div style="display:flex; gap:8px;">
-            <input id="searchBank" class="input" type="text" placeholder="VD: Hàm số, GK1, MATH_001..." oninput="renderExamGrid()" />
-            <button class="btn btn-primary" onclick="lookupID()">Tìm ID</button>
+    </div>
+    <div class="bank-layout">
+      <aside class="card bank-sidebar" aria-labelledby="bank-nav-title">
+        <h2 id="bank-nav-title">Nhóm đề</h2>
+        <nav aria-label="Nhóm đề theo khối">${menu || "<p>Chưa có nhóm đề trong danh mục.</p>"}</nav>
+      </aside>
+      <section class="bank-results" aria-labelledby="bank-selected-title">
+        <div class="card bank-results-bar">
+          <div><h2 id="bank-selected-title">Chọn nhóm đề</h2><p id="bank-result-count" role="status"></p></div>
+          <div class="field" id="bank-search-wrap" hidden>
+            <label for="searchBank">Tìm trong nhóm đang chọn</label>
+            <div class="bank-search-control">
+              <input id="searchBank" class="input" type="search" placeholder="Nhập tên hoặc mã đề" oninput="renderExamGrid()" />
+              <button class="btn btn-sm" type="button" onclick="lookupID()">Tìm ID</button>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-    <div id="examGrid" class="grid-2"></div>
-  `;
+        <div id="examGrid" class="grid-2"></div>
+      </section>
+    </div>`;
+  root.querySelectorAll("[data-bank-group]").forEach(button => {
+    button.onclick = () => {
+      selectedBankGroup = button.dataset.bankGroup;
+      document.getElementById("searchBank").value = "";
+      renderExamGrid();
+      if (window.matchMedia?.("(max-width:720px)").matches) {
+        document.getElementById("bank-selected-title").scrollIntoView({block:"nearest"});
+      }
+    };
+  });
+  document.getElementById("searchBank").addEventListener("keydown", e => {
+    if (e.key === "Enter") lookupID();
+  });
   renderExamGrid();
 }
 
 function renderExamGrid() {
-  const gVal = norm(document.getElementById("filterGroup")?.value);
-  const qVal = norm(document.getElementById("searchBank")?.value);
-  const filtered = fullExamList.filter(e => {
-    const okGroup = !gVal || norm(e.group) === gVal;
-    const okQ = !qVal || norm(e.name).includes(qVal) || norm(e.id).includes(qVal) || norm(e.group).includes(qVal);
-    return okGroup && okQ;
-  });
+  const selected = getBankSections().find(s => s.key === selectedBankGroup);
+  const searchBox = document.getElementById("bank-search-wrap");
+  const heading = document.getElementById("bank-selected-title");
+  const count = document.getElementById("bank-result-count");
   const grid = document.getElementById("examGrid");
+  for (const button of document.querySelectorAll("[data-bank-group]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.bankGroup === selectedBankGroup));
+  }
+  searchBox.hidden = !selected;
+  heading.textContent = selected?.name ?? "Chọn nhóm đề";
+  if (!selected) {
+    count.textContent = "";
+    grid.innerHTML = '<p class="card bank-empty">Chọn một nhóm để xem các đề trong nhóm đó.</p>';
+    return;
+  }
+  const qVal = bankSearchText(document.getElementById("searchBank").value);
+  const filtered = selected.items.filter(e => !qVal || bankSearchText(e.name).includes(qVal) || bankSearchText(e.id).includes(qVal));
+  count.textContent = qVal ? filtered.length + "/" + selected.items.length + " đề" : selected.items.length + " đề";
   if (!filtered.length) {
-    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">Không tìm thấy đề phù hợp. Thầy có thể chọn tệp <code>.json</code> từ máy ở nút phía trên.</div>`;
+    grid.innerHTML = '<p class="card bank-empty">Không tìm thấy đề trong nhóm này. Hãy đổi từ khóa hoặc chọn nhóm khác.</p>';
     return;
   }
   grid.innerHTML = filtered.map(e => `
-    <div class="card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+    <article class="card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
       <div>
         <div class="row-between" style="margin-bottom:6px;">
-          <span class="badge type-badge">${esc(e.group || "Kho đề")}</span>
-          <span style="font-size:12px;color:var(--muted);font-weight:700;">ID: ${esc(e.id)}</span>
+          <span class="badge type-badge">${esc(selected.grade ? "Khối " + selected.grade : "Kho đề")}</span>
+          <span style="font-size:12px;color:var(--muted);font-weight:700;overflow-wrap:anywhere;">ID: ${esc(e.id)}</span>
         </div>
         <h3 style="margin:4px 0; font-size:16px; line-height:1.4;">${esc(e.name)}</h3>
-        <div style="font-size:13px; color:var(--muted);">Số câu hỏi: <strong>${e.question_count || (e.inlineQuestions ? e.inlineQuestions.length : "—")}</strong></div>
+        <div style="font-size:13px; color:var(--muted);">Số câu hỏi: <strong>${esc(e.question_count || (e.inlineQuestions ? e.inlineQuestions.length : "—"))}</strong></div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-primary btn-sm" data-exam-id="${esc(e.id)}">👁️ Mở đề &amp; Luyện tập</button>
+        <button class="btn btn-primary btn-sm" data-exam-id="${esc(e.id)}">Mở đề và luyện tập</button>
       </div>
-    </div>
+    </article>
   `).join("");
   grid.querySelectorAll("[data-exam-id]").forEach(btn => {
     btn.onclick = () => openExamById(btn.dataset.examId);
@@ -477,11 +577,12 @@ function renderExamGrid() {
 }
 
 function lookupID() {
-  const idVal = norm(document.getElementById("searchBank")?.value);
-  if (!idVal) return toast("Nhập mã ID hoặc tên đề để tìm");
-  const found = fullExamList.find(e => norm(e.id) === idVal || norm(e.id).includes(idVal));
+  const idVal = bankSearchText(document.getElementById("searchBank")?.value);
+  if (!idVal) return toast("Nhập mã ID đề để tìm");
+  const selected = getBankSections().find(s => s.key === selectedBankGroup);
+  const found = selected?.items.find(e => bankSearchText(e.id) === idVal || bankSearchText(e.id).includes(idVal));
   if (found) openExamById(found.id);
-  else toast("Không tìm thấy mã đề: " + idVal);
+  else toast("Không tìm thấy mã đề trong nhóm đang chọn");
 }
 
 async function openExamById(id) {
