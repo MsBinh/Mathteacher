@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Thư viện bài giảng video của thầy Nguyễn Thanh Bình. Chọn khối lớp, chuyên đề và xem ngay trên NTB DIGITAL.">
+<title>Bài giảng video | NTB DIGITAL</title>
+<style>
+:root{color-scheme:light;--ink:#132843;--muted:#506683;--blue:#1858b2;--dark:#0a2345;--line:#d9e4f2;--bg:#f3f7fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ef9700;outline-offset:3px}
+.top{background:#0a2345;color:white}.top .shell{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;min-height:64px}.top a{color:#e8f2ff;text-decoration:none}.top a:hover{text-decoration:underline}.logo{font-size:.96rem;font-weight:800;letter-spacing:.09em}.top nav{display:flex;align-items:center;gap:1.25rem;font-size:.9rem}.shell{max-width:1210px;margin:auto;padding-inline:24px}.skip{position:absolute;inset-inline-start:1rem;top:-8rem;padding:.6rem;background:white;z-index:3}.skip:focus{top:.4rem}
+.hero{background:linear-gradient(115deg,#0d2e57,#12478c 70%,#1968b1);color:white;padding-block:clamp(1.9rem,5vw,3.8rem)}.kicker{margin:0 0 .6rem;color:#c5e2ff;font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(2rem,5.7vw,3.55rem);line-height:1.06;margin:0}.hero p:last-child{margin:.85rem 0 0;color:#e6f1ff;max-width:58ch}
+.workspace{display:grid;grid-template-columns:minmax(14rem,17rem) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);padding-block:2rem 3rem}.panel{background:white;border:1px solid var(--line);border-radius:1rem;box-shadow:0 3px 14px #19345308}.filters{padding:1rem;align-self:start;position:sticky;top:1rem}.filters summary{font-weight:800;cursor:pointer;color:var(--dark)}.filters label,.toolbar label{display:block;font-size:.85rem;font-weight:700;margin-bottom:.3rem}.filters select,.toolbar input,.toolbar select{width:100%;min-height:44px;padding:.55rem .65rem;color:var(--ink);border:1px solid #b7c9e0;border-radius:.6rem;background:white}.group{margin-top:1rem}.clear{margin-top:.9rem;background:#edf5ff;color:var(--blue);border:1px solid #c6ddfa;padding:.48rem .75rem;border-radius:.6rem;font-weight:700}.toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(9rem,12rem);gap:.85rem;margin-bottom:.7rem}.status{margin:.25rem 0 .8rem;color:var(--muted);font-size:.92rem;min-height:1.5rem}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{overflow:hidden;display:flex;flex-direction:column}.cover{aspect-ratio:16/9;display:grid;place-items:center;background:radial-gradient(ellipse at 78% 10%,#3b79cc,#113a6d 64%,#0c2851);color:#e5f0ff}.cover span{display:grid;place-items:center;width:3.25rem;height:3.25rem;border-radius:50%;border:1px solid #c6dfff;background:#ffffff1b;font-size:1.25rem}.body{padding:1rem;display:flex;flex-direction:column;gap:.58rem;flex:1}.meta{display:flex;flex-wrap:wrap;gap:.35rem}.tag{font-size:.75rem;font-weight:700;background:#eaf3ff;color:#184f91;border-radius:20rem;padding:.17rem .62rem}.card h2{font-size:1.14rem;line-height:1.28;margin:0;overflow-wrap:anywhere}.card p{margin:0;color:var(--muted);font-size:.91rem;overflow-wrap:anywhere}.actions{margin-top:auto;padding-top:.4rem}.play{border:1px solid #174f9f;border-radius:.6rem;background:#1858b2;color:white;font-weight:700;padding:.53rem .8rem;min-height:44px}.play:hover{background:#103e85}.empty{padding:2rem 1rem;text-align:center}.empty h2{font-size:1.17rem;margin:0 0 .35rem}.empty p{margin:0;color:var(--muted)}
+.viewer{padding:1rem;margin-bottom:1rem;scroll-margin-top:1rem}.viewer[hidden],.empty[hidden]{display:none}.viewer-head{display:flex;gap:.75rem;align-items:start;justify-content:space-between;margin-bottom:.65rem}.viewer h2{font-size:clamp(1rem,3vw,1.45rem);margin:0;overflow-wrap:anywhere}.close{flex:none;background:white;border:1px solid #a9bfdc;border-radius:.55rem;color:var(--ink);min-width:44px;min-height:44px}.frame{aspect-ratio:16/9;background:#0d1e33;border-radius:.65rem;overflow:hidden;width:100%}.frame iframe{width:100%;height:100%;border:0}.fallback{margin:.6rem 0 0;font-size:.9rem}footer{border-top:1px solid var(--line);color:var(--muted);padding-block:1.1rem;text-align:center;font-size:.88rem}
+@media(max-width:760px){.shell{padding-inline:15px}.workspace{grid-template-columns:minmax(0,1fr);gap:1rem;padding-block:1rem 2rem}.filters{position:static}.top .shell{flex-wrap:wrap;min-height:58px;gap:.2rem .9rem;padding-block:.48rem}.top nav{gap:.7rem;flex-wrap:wrap}.toolbar{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}@media(max-width:480px){.cards{grid-template-columns:minmax(0,1fr)}.toolbar{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#catalog">Đến danh sách video</a>
+<header class="top"><div class="shell"><a class="logo" href="./">NTB DIGITAL</a><nav aria-label="Điều hướng"><a href="./">Trang chủ</a><a href="lms.html">Lớp học số</a><a href="nganhangde12.html">Ngân hàng đề</a></nav></div></header>
+<section class="hero"><div class="shell"><p class="kicker">Học liệu của thầy Nguyễn Thanh Bình</p><h1>Bài giảng video</h1><p>Chọn bài theo khối lớp và chuyên đề. Em có thể xem ngay tại đây, không cần mở trang khác.</p></div></section>
+<main class="shell workspace">
+  <aside class="panel filters" aria-label="Bộ lọc video">
+    <details id="filterPanel" open><summary>Lọc bài giảng</summary>
+      <div class="group"><label for="grade">Khối lớp</label><select id="grade"><option value="">Tất cả khối</option></select></div>
+      <div class="group"><label for="topic">Chuyên đề</label><select id="topic"><option value="">Tất cả chuyên đề</option></select></div>
+      <div class="group"><label for="kind">Loại video</label><select id="kind"><option value="">Tất cả loại</option><option>Bài giảng</option><option>Chữa đề</option></select></div>
+      <button type="button" class="clear" id="clear">Xóa bộ lọc</button>
+    </details>
+  </aside>
+  <section id="catalog" aria-label="Danh sách bài giảng">
+    <div class="toolbar"><div><label for="search">Tìm bài giảng</label><input type="search" placeholder="Tên bài, chuyên đề, số câu…" id="search" autocomplete="off"></div><div><label for="sort">Sắp xếp</label><select id="sort"><option value="new">Mới nhất</option><option value="az">Tên A–Z</option></select></div></div>
+    <p class="status" id="status" role="status" aria-live="polite">Đang tải danh mục…</p>
+    <section id="viewer" class="panel viewer" aria-labelledby="videoTitle" hidden>
+      <div class="viewer-head"><h2 id="videoTitle" tabindex="-1"></h2><button type="button" class="close" id="close" aria-label="Đóng video">✕</button></div>
+      <div class="frame" id="frame"></div><p class="fallback"><a id="fallback" target="_blank" rel="noopener noreferrer">Mở trên YouTube nếu không phát được (tab mới)</a></p>
+    </section>
+    <div class="cards" id="cards"></div><div class="panel empty" id="empty" hidden><h2 id="emptyTitle"></h2><p id="emptyText"></p></div>
+    <noscript><p>Vui lòng bật JavaScript để lọc và xem bài giảng.</p></noscript>
+  </section>
+</main>
+<footer>NTB DIGITAL · Bài giảng video</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fold=value=>String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase().trim();
+const ytid=/^[a-zA-Z0-9_-]{11}$/;
+let videos=[],opened=null,loadError=false;
+const query=new URLSearchParams(location.search);
+const selectOptions=(id,label,entries)=>{$(id).replaceChildren(new Option(label,""),...entries.map(([value,text])=>new Option(text,value)));};
+function setTopics(){
+ const selected=$("topic").value;
+ const topics=[...new Set(videos.filter(v=>!$("grade").value||v.grade===$("grade").value).map(v=>v.topic))].filter(Boolean).sort((a,b)=>a.localeCompare(b,"vi"));
+ selectOptions("topic","Tất cả chuyên đề",topics.map(x=>[x,x]));
+ if (topics.includes(selected)) $("topic").value=selected;
+}
+function cleanCatalog(payload){
+ if (!Array.isArray(payload)) throw Error("invalid catalog");
+ const seen=new Set();
+ const accepted=[];
+ for(const v of payload){
+  if(!v||v.status!=="published"||typeof v.youtubeId!=="string"||!ytid.test(v.youtubeId)||typeof v.title!=="string"||!v.title.trim()||seen.has(v.youtubeId))continue;
+  seen.add(v.youtubeId);
+  accepted.push({youtubeId:v.youtubeId,title:v.title.trim(),grade:/^(6|7|8|9|10|11|12)$/.test(String(v.grade))?String(v.grade):"",topic:typeof v.topic==="string"?v.topic.trim():"",kind:v.kind==="Chữa đề"?"Chữa đề":"Bài giảng",summary:typeof v.summary==="string"?v.summary:"",ref:typeof v.ref==="string"?v.ref:"",publishedAt:/^\d{4}-\d\d-\d\d$/.test(v.publishedAt??"")?v.publishedAt:""});
+ }
+ return accepted;
+}
+function visible(){
+ const term=fold($("search").value);
+ return videos.filter(v=>(!$("grade").value||v.grade===$("grade").value)&&(!$("topic").value||v.topic===$("topic").value)&&(!$("kind").value||v.kind===$("kind").value)&&fold([v.title,v.topic,v.kind,v.ref,v.summary,v.grade?"Lớp "+v.grade:""].join(" ")).includes(term))
+ .sort((a,b)=>($("sort").value==="az"?0:b.publishedAt.localeCompare(a.publishedAt))||a.title.localeCompare(b.title,"vi",{numeric:true}));
+}
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n;}
+function removeFrame(restore){
+ if(!opened)return;
+ const old=opened; opened=null; $("viewer").hidden=true;$("frame").replaceChildren();
+ if(restore)(old.trigger?.isConnected?old.trigger:$("search")).focus();
+}
+function play(v,trigger=null){
+ removeFrame(false);
+ $("videoTitle").textContent=v.title;$("fallback").href="https://www.youtube.com/watch?v="+v.youtubeId;
+ const iframe=el("iframe");iframe.title="Video: "+v.title;
+ iframe.src="https://www.youtube-nocookie.com/embed/"+v.youtubeId;
+ iframe.allow="encrypted-media; picture-in-picture; fullscreen";iframe.allowFullscreen=true;iframe.referrerPolicy="strict-origin-when-cross-origin";
+ $("frame").append(iframe);$("viewer").hidden=false;opened={id:v.youtubeId,trigger};
+ $("viewer").scrollIntoView({block:"start"});$("videoTitle").focus({preventScroll:true});
+}
+function render(){
+ const result=visible();
+ if(opened)removeFrame(false);
+ $("cards").replaceChildren();
+ for(const v of result){
+  const card=el("article","panel card");
+  const cover=el("div","cover");cover.setAttribute("aria-hidden","true");cover.append(el("span","","▶"));
+  const body=el("div","body"),meta=el("div","meta");
+  for(const t of [v.grade&&"Lớp "+v.grade,v.kind,v.topic].filter(Boolean)) meta.append(el("span","tag",t));
+  body.append(meta,el("h2","",v.title));
+  if(v.ref)body.append(el("p","",v.ref));
+  if(v.summary)body.append(el("p","",v.summary));
+  const actions=el("div","actions"),button=el("button","play","Xem video");button.type="button";button.setAttribute("aria-label","Xem video: "+v.title);button.addEventListener("click",()=>play(v,button));actions.append(button);body.append(actions);card.append(cover,body);$("cards").append(card);
+ }
+ $("status").textContent=loadError?"Không tải được danh mục.":result.length+" video";
+ $("empty").hidden=Boolean(result.length);
+ $("emptyTitle").textContent=loadError?"Chưa tải được danh mục":videos.length?"Không tìm thấy bài phù hợp":"Video đang được cập nhật";
+ $("emptyText").textContent=loadError?"Hãy tải lại trang sau ít phút.":videos.length?"Thử đổi từ khóa hoặc xóa bộ lọc.":"Các bài giảng mới sẽ xuất hiện tại đây sau khi được đăng.";
+}
+$("grade").addEventListener("change",()=>{setTopics();render();});
+for(const id of ["topic","kind","sort"])$(id).addEventListener("change",render);
+$("search").addEventListener("input",render);
+$("clear").addEventListener("click",()=>{for(const id of ["grade","topic","kind","search"])$(id).value="";setTopics();render();});
+$("close").addEventListener("click",()=>removeFrame(true));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&opened)removeFrame(true);});
+if(matchMedia("(max-width: 760px)").matches)$("filterPanel").open=false;
+(async()=>{
+ try{
+  const response=await fetch("data/bai-giang-video.json",{cache:"no-cache"});
+  if(!response.ok)throw Error("catalog unavailable");
+  videos=cleanCatalog(await response.json());
+  const grades=[...new Set(videos.map(v=>v.grade))].filter(Boolean).sort((a,b)=>Number(a)-Number(b));
+  selectOptions("grade","Tất cả khối",grades.map(g=>[g,"Lớp "+g]));
+  if(grades.includes(query.get("lop")))$("grade").value=query.get("lop");
+  setTopics();
+  if(["Bài giảng","Chữa đề"].includes(query.get("loai")))$("kind").value=query.get("loai");
+  // A direct link never starts third-party playback until clicked.
+  const chosen=videos.find(v=>v.youtubeId===query.get("video"));
+  if(chosen){$("grade").value="";$("kind").value="";setTopics();$("search").value=chosen.title;}
+ }catch(err){loadError=true;}
+ render();
+})();
+</script>
+</body>
+</html>
