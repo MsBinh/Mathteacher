@@ -173,7 +173,7 @@
                          getParam, DEBUG, log
        --------------------------------------------------------- */
     import { DEFAULTS, getParam } from './js/config.js';
-    import { loadExam }           from './js/data-loader.js?release=20261220-hub';
+    import { loadExam }           from './js/data-loader.js?release=20261222-chuyen-de';
     import { SlideEngine }        from './js/slide-engine.js';
     import { bindInput }          from './js/input-handler.js';
     import { submitResult, flushPendingResults } from './js/firebase-sync.js';
@@ -182,6 +182,8 @@
     const queryParams = new URLSearchParams(location.search);
     const examId = queryParams.has("examId") ? queryParams.get("examId") : (queryParams.has("exam_id") ? queryParams.get("exam_id") : DEFAULTS.EXAM_ID);
     const publicVersioned12A1 = /^hub-[a-f0-9]{24}$/.test(examId) || /_12A1_HK1_12$/i.test(examId);
+    const topicPractice = /^chuyende-/.test(examId);
+    const localPractice = publicVersioned12A1 || topicPractice;
     const releaseVersion = queryParams.has("version") ? queryParams.get("version") : undefined;
     const studentId   = getParam('studentId', DEFAULTS.STUDENT_ID);
     const studentName = getParam('studentName', '');
@@ -258,7 +260,7 @@
       const exam = await loadExam(examId, (queryParams.getAll("examId").length + queryParams.getAll("exam_id").length > 1 || queryParams.getAll("version").length > 1) ? "" : releaseVersion);
       engine.setExam(exam);
       if(publicVersioned12A1 && Number.isInteger(lessonNumber) && lessonNumber>1 && lessonNumber<=22) engine.goTo(lessonNumber-1);
-      if (publicVersioned12A1) dom.btnSubmit.textContent = "Chấm thử";
+      if (localPractice) dom.btnSubmit.textContent = "Chấm thử";
       dom.loading.hidden = true;
       dom.app.hidden = false;
     } catch (err) {
@@ -272,7 +274,7 @@
     /* ---------- 6. Nộp bài ---------- */
     async function handleSubmit() {
       const result  = engine.getResult();
-      if (publicVersioned12A1) { openSummary(result, {ok:true, offline:false, practice:true}); return; }
+      if (localPractice) { openSummary(result, {ok:true, offline:false, practice:true}); return; }
       const missing = result.totalQuestions - result.answeredCount;
 
       const question = missing > 0
@@ -377,7 +379,7 @@
     });
 
     /* ---------- 9. Gửi lại bài làm tồn đọng ---------- */
-    if (!publicVersioned12A1) flushPendingResults().then(function (n) {
+    if (!localPractice) flushPendingResults().then(function (n) {
       if (n > 0) showToast('📤 Đã đồng bộ ' + n + ' bài làm tồn đọng.', 'success');
     });
 

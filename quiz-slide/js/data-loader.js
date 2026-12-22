@@ -45,6 +45,10 @@ export async function loadExam(examId, version) {
    2. FETCH RAW
    ========================================================================= */
 async function fetchRawExam(examId) {
+  if (String(examId).startsWith('chuyende-')) {
+    const { loadTopicQuiz } = await import('../../js/core/toan-chuyen-de.mjs?v=1');
+    return loadTopicQuiz(String(examId));
+  }
   if (String(examId).startsWith('pub-')) {
     const publisher = globalThis.WebMrBinhPublished;
     if (!publisher?.publicUrl) throw new Error('Kho đề công bố chưa được kết nối.');
