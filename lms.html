@@ -262,16 +262,17 @@
 
   </style>
 <script src="js/core/exam-12a1.js?release=20261216-hki-pv03-v2"></script>
+<link rel="stylesheet" href="assets/learning-workspace.css?v=20261223" />
 </head>
-<body>
+<body class="learning-workspace">
 
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
       <div class="brand-mark">LMS</div>
       <div>
-        <div class="brand-title">NTB DIGITAL · LMS Lớp học Số</div>
-        <div class="brand-sub">Bài giảng nhiều phần · Thảo luận MeetingSystem · Kiểm tra &amp; Đồng bộ Sheets</div>
+        <div class="brand-title">NTB DIGITAL · Lớp học số</div>
+        <div class="brand-sub">Học tập · Thảo luận · Kiểm tra</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -326,7 +327,7 @@
 
   <!-- APP VIEW -->
   <section id="appView" class="hidden">
-    <div class="card" style="margin-top: 18px; padding: 14px 18px;">
+    <div class="card class-strip" style="margin-top: 18px; padding: 14px 18px;">
       <div class="row-between">
         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
           <div>
@@ -342,10 +343,10 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="lessons" onclick="switchTab('lessons')">📚 Bài giảng (Nhiều phần)</button>
-      <button class="tab-btn" data-tab="exams" onclick="switchTab('exams')">📝 Kiểm tra định kỳ &amp; Đề PDF</button>
-      <button id="tabBtnGrading" class="tab-btn hidden" data-tab="grading" onclick="switchTab('grading')">✅ Chấm tự luận &amp; Xuất điểm</button>
-      <button class="tab-btn" data-tab="insights" onclick="switchTab('insights')">🎯 Bổ trợ &amp; Đối chiếu</button>
+      <button class="tab-btn active" data-tab="lessons" onclick="switchTab('lessons')">📚 Bài giảng</button>
+      <button class="tab-btn" data-tab="exams" onclick="switchTab('exams')">📝 Kiểm tra trong lớp</button>
+      <button id="tabBtnGrading" class="tab-btn hidden" data-tab="grading" onclick="switchTab('grading')">✅ Chấm bài &amp; Điểm</button>
+      <button class="tab-btn" data-tab="insights" onclick="switchTab('insights')">🎯 Tiến bộ</button>
       <button id="tabBtnUsers" class="tab-btn hidden" data-tab="users" onclick="switchTab('users')">👥 Quản lý Lớp &amp; HS</button>
     </div>
 
@@ -1312,7 +1313,7 @@ function renderLessons() {
 
   document.getElementById("lessonDetail").innerHTML = `
     <div class="card">
-      <div class="row-between">
+      <div class="row-between lesson-hero">
         <div>
           <span class="badge badge-role">${esc(cur.topic)}</span>
           <h2 style="margin:6px 0 0;">${esc(cur.title)}</h2>
@@ -1320,24 +1321,30 @@ function renderLessons() {
         ${isTeacher ? `<button class="btn btn-sm" onclick="toggleLessonLock('${esc(cur.lesson_id)}', ${!cur.locked})">${cur.locked ? "🔓 Mở thảo luận" : "🔒 Khóa thảo luận"}</button>` : ""}
       </div>
 
-      <!-- MULTI-SECTION PILLS -->
+      <div class="lesson-reader">
+      <aside class="lesson-outline" aria-label="Các phần của bài giảng">
+      <div class="lesson-outline-label">Nội dung học tập · ${sections.length} phần</div>
       <div class="section-pills">
         ${sections.map((s, idx) => `
           <button class="sec-pill ${s.section_id === sec.section_id ? "active" : ""}" onclick="selectSection('${esc(s.section_id)}')">
-            ${idx + 1}. ${esc(s.title)}
+            <span class="section-index">${idx + 1}</span><span>${esc(s.title)}</span>
           </button>`).join("")}
         ${isTeacher ? `<button class="btn btn-sm" onclick="openSectionModal('${esc(cur.lesson_id)}', '')">+ Thêm phần</button>` : ""}
       </div>
 
+      </aside>
+      <div class="lesson-body-panel">
       <!-- 4 SUBTABS INSIDE EACH SECTION -->
       <div class="subtabs">
         <button class="subtab-btn ${state.sectionSubTab === "content" ? "active" : ""}" onclick="switchSectionSubTab('content')">📖 Nội dung bài giảng</button>
-        <button class="subtab-btn ${state.sectionSubTab === "discussion" ? "active" : ""}" onclick="switchSectionSubTab('discussion')">💬 Thảo luận (${secComments.length})</button>
+        <button class="subtab-btn discussion-tab ${state.sectionSubTab === "discussion" ? "active" : ""}" onclick="switchSectionSubTab('discussion')">💬 Thảo luận (${secComments.length})</button>
         <button class="subtab-btn ${state.sectionSubTab === "quiz" ? "active" : ""}" onclick="switchSectionSubTab('quiz')">⚡ Kiểm tra nhanh ${secExam ? "•" : ""}</button>
         <button class="subtab-btn ${state.sectionSubTab === "results" ? "active" : ""}" onclick="switchSectionSubTab('results')">📊 Kết quả làm bài</button>
       </div>
 
       <div>${subContentHtml}</div>
+      </div>
+      </div>
     </div>`;
 
   const nlHost = document.getElementById("nlBodyEditorHost");

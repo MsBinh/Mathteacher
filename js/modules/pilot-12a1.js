@@ -36,7 +36,16 @@ async function loadExam(entry){
  return window.NtbExam12A1.loadRelease(entry,bank);
 }
 function answerForm(area,questions,submit){
- const form=el("form");
+ const form=el("form");form.className="answer-layout";
+ const panel=el("aside");panel.className="answer-index";
+ const title=el("strong","Tiến độ làm bài");
+ const count=el("div");count.className="answer-count";count.setAttribute("aria-live","polite");
+ const progress=el("progress");progress.className="answer-progress";progress.max=Math.max(1,questions.length);progress.setAttribute("aria-label","Số ô trả lời đã điền");
+ const buttons=el("div");buttons.className="answer-buttons";
+ const legend=el("p","Ô màu xanh: đã trả lời. Chọn số để đến đúng câu hoặc ý.");legend.className="answer-legend";
+ panel.append(title,count,progress,buttons,legend);
+ const questionList=el("div");questionList.className="answer-questions";
+ const indexed=[];
  questions.forEach(q=>{
    const box=el("fieldset");const leg=el("legend","Câu "+q.id.replace(/^q/,"")+" · "+q.points+" điểm");box.append(leg);
    const content=el("div");content.className="question";rich(content,q.text);box.append(content);
@@ -48,9 +57,27 @@ function answerForm(area,questions,submit){
        label.append(radio,document.createTextNode(" "));rich(label,opt);box.append(label);
      });
    }
-   form.append(box);
+   questionList.append(box);
+   const jump=el("button",q.id.replace(/^q/,""));jump.type="button";
+   jump.setAttribute("aria-label","Đến "+leg.textContent);
+   jump.addEventListener("click",()=>{box.scrollIntoView({block:"start",behavior:"smooth"});box.querySelector("input")?.focus({preventScroll:true});});
+   buttons.append(jump);indexed.push({box,jump});
  });
- const send=el("button","Nộp bài");send.type="submit";form.append(send);
+ function updateProgress(){
+   let done=0;
+   for(const {box,jump} of indexed){
+     const answered=!!box.querySelector("input[type=radio]:checked")||Array.from(box.querySelectorAll("input:not([type=radio])")).some(i=>i.value.trim()!=="");
+     jump.classList.toggle("answered",answered);
+     jump.title=answered?"Đã trả lời":"Chưa trả lời";
+     if(answered)done++;
+   }
+   count.textContent=done+" / "+questions.length+" ô trả lời";
+   progress.value=done;
+ }
+ form.addEventListener("input",updateProgress);form.addEventListener("change",updateProgress);
+ const send=el("button","Nộp bài");send.type="submit";
+ const actions=el("div");actions.className="answer-submit";actions.append(send);questionList.append(actions);
+ form.append(panel,questionList);updateProgress();
  form.addEventListener("submit",async event=>{event.preventDefault();send.disabled=true;
    try{await submit(Object.fromEntries(new FormData(form)));}catch(e){setStatus(e.message);send.disabled=false;}
  });
@@ -198,7 +225,7 @@ async function remoteView(){
  }
  if(!assignments.length)area.append(el("p",staff&&classes.length?"Chưa giao đề nào. Chọn đề ở mục trên, sau đó chọn lớp nhận đề.":"Chưa có đề được giao."));
  for(const a of assignments){
-   const card=el("div");card.className="panel";card.append(el("strong",a.title+(a.exam_version?" · bản lớp v"+a.exam_version:"")),el("p","Đóng lúc: "+new Date(a.closes_at).toLocaleString("vi-VN")));
+   const card=el("div");card.className="panel assignment-card";card.append(el("strong",a.title+(a.exam_version?" · bản lớp v"+a.exam_version:"")),el("p","Đóng lúc: "+new Date(a.closes_at).toLocaleString("vi-VN")));
    const out=el("div");
    if(!staff)card.append(button("Mở đề",async()=>{
      const row=await checked(db.from("ntb_assignments").select("questions").eq("id",a.id).single());
