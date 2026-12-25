@@ -249,10 +249,20 @@ function isApprovedGrade11(exam) {
     Number(exam.grade) === 11 && Number(exam.version) === 1 &&
     exam.file === "JSON_03DE_TOAN11_HKI_2026/" + exam.id + ".json";
 }
+// Ba đề ôn HKI lớp 10 ngày 24/12/2026 được kiểm định và duyệt riêng.
+const APPROVED_GRADE10 = new Set(["HKI2026_TOAN10_DE01","HKI2026_TOAN10_DE02","HKI2026_TOAN10_DE03"]);
+function isApprovedGrade10(exam) {
+  return APPROVED_GRADE10.has(exam.id) &&
+    Number(exam.grade) === 10 && Number(exam.version) === 1 &&
+    exam.file === "JSON_03DE_TOAN10_HKI_2026/" + exam.id + ".json";
+}
 function isApprovedBankExam(exam) {
-  return isVerified12A1(exam) || isApprovedGrade11(exam);
+  return isVerified12A1(exam) || isApprovedGrade11(exam) || isApprovedGrade10(exam);
 }
 function approvedBankOrder(a,b) {
+  if (isApprovedGrade10(a) && isApprovedGrade10(b)) return a.id.localeCompare(b.id);
+  if (isApprovedGrade10(a)) return -1;
+  if (isApprovedGrade10(b)) return 1;
   if (isApprovedGrade11(a) && isApprovedGrade11(b)) return a.id.localeCompare(b.id);
   if (isApprovedGrade11(a)) return -1;
   if (isApprovedGrade11(b)) return 1;
@@ -440,7 +450,7 @@ async function initBank() {
     const data = validateCatalog(await fetchBankJson(CATALOG_URL));
     fullExamList = data.exams.filter(isApprovedBankExam).sort(approvedBankOrder);
     examGroups = data.groups.filter(g => fullExamList.some(e => e.group === g.name));
-    const expected = window.NtbExam12A1.releases.length + APPROVED_GRADE11.size;
+    const expected = window.NtbExam12A1.releases.length + APPROVED_GRADE11.size + APPROVED_GRADE10.size;
     catalogStatus = fullExamList.length === expected ? "" : "Chỉ tìm thấy " + fullExamList.length + "/" + expected + " đề trong danh mục.";
   } catch (e) {
     catalogStatus = "Không tải được danh mục đề: " + e.message;
