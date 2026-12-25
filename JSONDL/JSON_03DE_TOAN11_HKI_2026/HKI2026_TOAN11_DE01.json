@@ -207,13 +207,13 @@
       "D": "Hợp tác xã trồng được tất cả 20 hàng cây."
     },
     "correct": "T,F,T,T",
-    "solution": "a) Đúng: $u_1=45$, $d=6$.<br>b) Sai: $u_n=45+6(n-1)=6n+39$.<br>c) Đúng: $u_{15}=45+14\\cdot6=129$.<br>d) Đúng: $S_n=\\frac n2[90+6(n-1)]=3n(n+14)$. Giải $3n(n+14)=2040$ được $(n-20)(n+34)=0$, chọn $n=20$ vì $n>0$."
+    "solution": "a) Đúng: $u_1=45$, $d=6$.<br>b) Sai: $u_n=45+6(n-1)=6n+39$.<br>c) Đúng: $u_{15}=45+14\\cdot6=129$.<br>d) Đúng: $S_n=\\frac n2[90+6(n-1)]=3n(n+14)$. Giải $3n(n+14)=2040$ được $(n-20)(n+34)=0$, chọn $n=20$ vì $n\\gt 0$."
   },
   {
     "id": "15",
     "title": "Câu 15",
     "type": "true_false",
-    "text": "Cho hàm số $f(x)=\\begin{cases}\\dfrac{\\sqrt{x+3}-2}{x-1}&\\text{khi }x>1,\\\\[3pt]mx^2-2x+\\dfrac54&\\text{khi }x\\le1\\end{cases}$ (với $m$ là tham số thực). Khi đó:",
+    "text": "Cho hàm số $f(x)=\\begin{cases}\\dfrac{\\sqrt{x+3}-2}{x-1}&\\text{khi }x\\gt 1,\\\\[3pt]mx^2-2x+\\dfrac54&\\text{khi }x\\le1\\end{cases}$ (với $m$ là tham số thực). Khi đó:",
     "image": "",
     "options": {
       "A": "$\\lim\\limits_{x\\to6} f(x)=\\dfrac13$.",
@@ -222,7 +222,7 @@
       "D": "Khi $m=1$, phương trình $f(x)=\\dfrac12$ vô nghiệm trên khoảng $(0;1)$."
     },
     "correct": "F,T,T,F",
-    "solution": "a) Sai: với $x>1$, nhân liên hợp được $f(x)=\\frac1{\\sqrt{x+3}+2}$; tại $x=6$ giá trị là $1/5$.<br>b) Đúng: mẫu tiến tới vô cùng nên giới hạn bằng 0.<br>c) Đúng: hai nhánh liên tục trên miền tương ứng; tại 1, giới hạn phải $1/4$, giới hạn trái và giá trị $m-3/4$. Với $m=1$, cả hai bằng $1/4$.<br>d) Sai: khi $m=1$, $f(1/2)=1/4-1+5/4=1/2$; có nghiệm trong $(0;1)$."
+    "solution": "a) Sai: với $x\\gt 1$, nhân liên hợp được $f(x)=\\frac1{\\sqrt{x+3}+2}$; tại $x=6$ giá trị là $1/5$.<br>b) Đúng: mẫu tiến tới vô cùng nên giới hạn bằng 0.<br>c) Đúng: hai nhánh liên tục trên miền tương ứng; tại 1, giới hạn phải $1/4$, giới hạn trái và giá trị $m-3/4$. Với $m=1$, cả hai bằng $1/4$.<br>d) Sai: khi $m=1$, $f(1/2)=1/4-1+5/4=1/2$; có nghiệm trong $(0;1)$."
   },
   {
     "id": "16",
@@ -255,7 +255,7 @@
     "text": "Một đơn vị thi công khoan giếng công nghiệp báo giá khoan một giếng nước sâu theo quy tắc sau: mét khoan đầu tiên có chi phí là 250 nghìn đồng, và kể từ mét khoan thứ hai trở đi, chi phí khoan mỗi mét tăng thêm 30 nghìn đồng so với mét khoan ngay trước đó. Một trang trại có ngân sách tối đa là 14 triệu đồng cho việc khoan giếng. Hỏi trang trại có thể khoan được giếng sâu tối đa bao nhiêu mét (biết độ sâu giếng là số nguyên dương)?",
     "image": "",
     "correct": "23",
-    "solution": "Gọi $n$ là số mét khoan, $n\\in\\mathbb N^*$. Chi phí từng mét là cấp số cộng $u_1=250$, $d=30$ (nghìn đồng). Tổng chi phí $S_n=\\frac n2[500+30(n-1)]=15n^2+235n$. Ngân sách 14 triệu tương đương 14000 nghìn. Tính $S_{23}=13340\\le14000$, $S_{24}=14280>14000$. Vì chi phí tăng theo $n$, độ sâu tối đa là 23 m."
+    "solution": "Gọi $n$ là số mét khoan, $n\\in\\mathbb N^*$. Chi phí từng mét là cấp số cộng $u_1=250$, $d=30$ (nghìn đồng). Tổng chi phí $S_n=\\frac n2[500+30(n-1)]=15n^2+235n$. Ngân sách 14 triệu tương đương 14000 nghìn. Tính $S_{23}=13340\\le14000$, $S_{24}=14280\\gt 14000$. Vì chi phí tăng theo $n$, độ sâu tối đa là 23 m."
   },
   {
     "id": "19",
@@ -273,7 +273,7 @@
     "text": "Cho dãy số $(u_n)$ có số hạng tổng quát $u_n=\\dfrac{3^n+2\\cdot5^{n+1}}{4\\cdot5^n-2^n}$ với mọi $n\\in\\mathbb N^*$. Tính giới hạn $\\lim\\limits_{n\\to+\\infty}u_n$.",
     "image": "",
     "correct": "2,5",
-    "solution": "Chia cả tử và mẫu cho $5^n$: $u_n=\\frac{(3/5)^n+10}{4-(2/5)^n}$. Vì $|3/5|<1$, $|2/5|<1$, hai lũy thừa tiến tới 0. Do đó $\\lim u_n=10/4=2{,}5$."
+    "solution": "Chia cả tử và mẫu cho $5^n$: $u_n=\\frac{(3/5)^n+10}{4-(2/5)^n}$. Vì $|3/5|\\lt 1$, $|2/5|\\lt 1$, hai lũy thừa tiến tới 0. Do đó $\\lim u_n=10/4=2{,}5$."
   },
   {
     "id": "21",
