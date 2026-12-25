@@ -1,0 +1,3 @@
+# 03 đề ôn HKI Toán 11 — 24/12/2026
+
+Nguồn: bản in học sinh `03_de_on_HK1_Toan11_TikZ.pdf` (6 trang) và mã LaTeX cùng tên, đáp án `Dap_an_03_de_on_HK1_Toan11.tex` do thầy cung cấp qua cuộc trò chuyện Soạn đề ôn HK1 ngày 24/12. Giữ đề và thứ tự phương án, gồm cả câu I.10 về phép chiếu song song ở mỗi đề (bộ gốc). Không đăng PDF nguồn. 17 hình lấy trực tiếp từ các hình TikZ đã biên dịch trong bản in, kiểm tra từng hình. 66 lời giải được viết lại theo từng bước, đối chiếu đủ 102 ô với đáp án gốc, rà lại tính toán, kiểm tra độc lập các giới hạn và phép tính chính bằng SymPy/Python. Cấu trúc từng đề 12 TN + 4 Đ/S + 6 TLN; bộ đọc `normalizeQuestions` của Ngân hàng đề tải đủ 22 câu và 4 ý cho mỗi Đ/S. Không thay đổi 23 đề lớp 12, LMS, Firebase/Supabase. 
