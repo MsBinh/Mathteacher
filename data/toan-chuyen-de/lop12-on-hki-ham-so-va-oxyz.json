@@ -1,0 +1,783 @@
+{
+  "schemaVersion": 1,
+  "id": "lop12-on-hki-ham-so-va-oxyz",
+  "grade": 12,
+  "source": {
+    "rights": "original",
+    "credit": "NTB DIGITAL · Bộ bài tập tự biên soạn theo nội dung Toán 12: ứng dụng đạo hàm, khảo sát hàm số và vectơ – hệ tọa độ Oxyz. 25/12/2026."
+  },
+  "sections": {
+    "ly-thuyet": [
+      {
+        "id": "huong-dan",
+        "title": "Cách ôn tập",
+        "content": "Làm lần lượt 20 câu trắc nghiệm, 6 câu đúng/sai (24 ý) và 6 câu trả lời ngắn. Chọn từng mục rồi bấm Mở QuizSlide để trình chiếu hoặc tự làm. Xem lời giải sau khi thử giải độc lập. Câu 1–10 trắc nghiệm, 1–3 đúng/sai và 1–3 trả lời ngắn thuộc khảo sát hàm số; các câu còn lại thuộc vectơ và hệ tọa độ Oxyz."
+      }
+    ],
+    "tu-luan": [],
+    "trac-nghiem": [
+      {
+        "id": "tn-1",
+        "title": "Câu 1. Đọc đồ thị đạo hàm",
+        "content": "Cho hàm số $f$ có đạo hàm trên $\\mathbb R$ và đồ thị $y=f'(x)$ như hình. Hàm số nghịch biến trên khoảng nào?",
+        "solution": "Đồ thị $f'$ nằm dưới trục hoành giữa hai nghiệm $-1$ và $2$. Do đó $f'(x)<0$ trên $(-1;2)$, suy ra $f$ nghịch biến trên khoảng này.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$(-\\infty;-1)$"
+          },
+          {
+            "key": "B",
+            "content": "$(-1;2)$"
+          },
+          {
+            "key": "C",
+            "content": "$(2;+\\infty)$"
+          },
+          {
+            "key": "D",
+            "content": "$(-2;3)$"
+          }
+        ],
+        "answer": "B",
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/tn01.png",
+        "imageAlt": "Đồ thị parabol đạo hàm cắt trục hoành tại −1 và 2."
+      },
+      {
+        "id": "tn-2",
+        "title": "Câu 2. Cực trị",
+        "content": "Hàm số $y=x^3-6x^2+9x+1$ đạt cực đại tại điểm có hoành độ bằng",
+        "solution": "$y'=3x^2-12x+9=3(x-1)(x-3)$. Dấu của $y'$ lần lượt là $+,-,+$ trên các khoảng chia bởi $1,3$. Tại $x=1$, đạo hàm đổi từ dương sang âm nên đó là hoành độ cực đại.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$3$"
+          },
+          {
+            "key": "B",
+            "content": "$0$"
+          },
+          {
+            "key": "C",
+            "content": "$2$"
+          },
+          {
+            "key": "D",
+            "content": "$1$"
+          }
+        ],
+        "answer": "D"
+      },
+      {
+        "id": "tn-3",
+        "title": "Câu 3. Giá trị lớn nhất trên đoạn",
+        "content": "Giá trị lớn nhất của hàm số $f(x)=x^3-3x+2$ trên $[-2;3]$ bằng",
+        "solution": "$f'(x)=3(x^2-1)=0\\Leftrightarrow x=\\pm1$. Tính $f(-2)=0$, $f(-1)=4$, $f(1)=0$, $f(3)=20$. So sánh các giá trị, lớn nhất là $20$.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$20$"
+          },
+          {
+            "key": "B",
+            "content": "$4$"
+          },
+          {
+            "key": "C",
+            "content": "$2$"
+          },
+          {
+            "key": "D",
+            "content": "$18$"
+          }
+        ],
+        "answer": "A"
+      },
+      {
+        "id": "tn-4",
+        "title": "Câu 4. Tiệm cận đứng và ngang",
+        "content": "Đồ thị hàm số $y=\\dfrac{2x-1}{x+3}$ có hai đường tiệm cận nào?",
+        "solution": "Viết $y=2-\\dfrac7{x+3}$. Khi $x\\to-3^\\pm$, hàm số tiến tới vô cực theo một phía; khi $x\\to\\pm\\infty$, $y\\to2$. Hai tiệm cận là $x=-3$ và $y=2$.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$x=3,\\ y=2$"
+          },
+          {
+            "key": "B",
+            "content": "$x=-3,\\ y=-1$"
+          },
+          {
+            "key": "C",
+            "content": "$x=-3,\\ y=2$"
+          },
+          {
+            "key": "D",
+            "content": "$x=2,\\ y=-3$"
+          }
+        ],
+        "answer": "C",
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/tn04.png",
+        "imageAlt": "Hai nhánh hyperbol và hai đường tiệm cận x = −3, y = 2."
+      },
+      {
+        "id": "tn-5",
+        "title": "Câu 5. Tiệm cận xiên",
+        "content": "Tiệm cận xiên của đồ thị $y=\\dfrac{x^2+2x+5}{x-1}$ là",
+        "solution": "Chia đa thức: $y=x+3+\\dfrac8{x-1}$. Khi $x\\to\\pm\\infty$, hiệu $y-(x+3)\\to0$. Vậy tiệm cận xiên là $y=x+3$.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$y=x+2$"
+          },
+          {
+            "key": "B",
+            "content": "$y=x+3$"
+          },
+          {
+            "key": "C",
+            "content": "$y=2x+3$"
+          },
+          {
+            "key": "D",
+            "content": "$y=x-1$"
+          }
+        ],
+        "answer": "B",
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/tn05.png",
+        "imageAlt": "Đồ thị phân thức bậc hai trên bậc nhất cùng đường tiệm cận xiên."
+      },
+      {
+        "id": "tn-6",
+        "title": "Câu 6. Nhận dạng đồ thị",
+        "content": "Đồ thị trong hình là đồ thị của hàm số nào?",
+        "solution": "Đồ thị đi lên từ trái sang phải ở hai đầu, đi qua gốc tọa độ, có cực đại $(-1;2)$ và cực tiểu $(1;-2)$. Hàm $x^3-3x$ có đạo hàm $3(x^2-1)$ và đúng các điểm đặc trưng đó.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$y=-x^3+3x$"
+          },
+          {
+            "key": "B",
+            "content": "$y=x^3+3x$"
+          },
+          {
+            "key": "C",
+            "content": "$y=x^3-3x$"
+          },
+          {
+            "key": "D",
+            "content": "$y=x^3-3x+1$"
+          }
+        ],
+        "answer": "C",
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/tn06.png",
+        "imageAlt": "Đồ thị bậc ba đi qua O, cực đại (−1;2), cực tiểu (1;−2)."
+      },
+      {
+        "id": "tn-7",
+        "title": "Câu 7. Đồng biến có tham số",
+        "content": "Cho $f(x)=x^3-3mx+2$. Có bao nhiêu giá trị nguyên của $m$ trong $[-3;3]$ để hàm số đồng biến trên $\\mathbb R$?",
+        "solution": "$f'(x)=3(x^2-m)$. Điều kiện $f'(x)\\ge0$ với mọi $x$ tương đương $m\\le0$. Khi $m=0$, đạo hàm chỉ bằng 0 tại một điểm, hàm vẫn đồng biến. Các giá trị là $-3,-2,-1,0$ (4 giá trị).",
+        "options": [
+          {
+            "key": "A",
+            "content": "$3$"
+          },
+          {
+            "key": "B",
+            "content": "$4$"
+          },
+          {
+            "key": "C",
+            "content": "$5$"
+          },
+          {
+            "key": "D",
+            "content": "$7$"
+          }
+        ],
+        "answer": "B"
+      },
+      {
+        "id": "tn-8",
+        "title": "Câu 8. Kinh tế – lợi nhuận",
+        "content": "Một cơ sở sản xuất $x$ sản phẩm/ngày ($0\\le x\\le100$). Lợi nhuận (nghìn đồng) là $P(x)=-2x^2+160x-1200$. Để lợi nhuận lớn nhất, cần sản xuất bao nhiêu sản phẩm?",
+        "solution": "$P'(x)=-4x+160=0\\Leftrightarrow x=40$. Đạo hàm dương trước 40 và âm sau 40 trong miền xét. Lợi nhuận lớn nhất tại $x=40$ sản phẩm.",
+        "options": [
+          {
+            "key": "A",
+            "content": "20"
+          },
+          {
+            "key": "B",
+            "content": "30"
+          },
+          {
+            "key": "C",
+            "content": "40"
+          },
+          {
+            "key": "D",
+            "content": "80"
+          }
+        ],
+        "answer": "C"
+      },
+      {
+        "id": "tn-9",
+        "title": "Câu 9. Hộp không nắp",
+        "content": "Một tấm bìa hình vuông cạnh 12 cm được cắt bốn hình vuông cạnh $x$ ở bốn góc rồi gấp thành hộp không nắp. Thể tích hộp được biểu diễn bởi",
+        "solution": "Sau khi cắt, đáy có cạnh $12-2x$, chiều cao bằng $x$; miền khả thi $0<x<6$. Thể tích là $x(12-2x)^2$.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$V=(12-x)^2x$"
+          },
+          {
+            "key": "B",
+            "content": "$V=4x(12-x)^2$"
+          },
+          {
+            "key": "C",
+            "content": "$V=x^2(12-2x)$"
+          },
+          {
+            "key": "D",
+            "content": "$V=x(12-2x)^2$"
+          }
+        ],
+        "answer": "D",
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/tn09.png",
+        "imageAlt": "Tấm bìa vuông cạnh 12, bốn góc cắt cạnh x, đáy cạnh 12 − 2x."
+      },
+      {
+        "id": "tn-10",
+        "title": "Câu 10. Chuyển động",
+        "content": "Một vật chuyển động thẳng có li độ $s(t)=t^3-9t^2+24t$ (m), $0\\le t\\le6$ (giây). Vận tốc đạt giá trị nhỏ nhất tại thời điểm nào?",
+        "solution": "$v(t)=s'(t)=3t^2-18t+24$. $v'(t)=6t-18$, đổi từ âm sang dương tại $t=3$. Do đó vận tốc nhỏ nhất tại 3 giây.",
+        "options": [
+          {
+            "key": "A",
+            "content": "1 giây"
+          },
+          {
+            "key": "B",
+            "content": "2 giây"
+          },
+          {
+            "key": "C",
+            "content": "3 giây"
+          },
+          {
+            "key": "D",
+            "content": "4 giây"
+          }
+        ],
+        "answer": "C"
+      },
+      {
+        "id": "tn-11",
+        "title": "Câu 11. Tọa độ điểm và vectơ",
+        "content": "Trong $Oxyz$, cho $A(1;-2;3)$, $B(4;0;-1)$. Tọa độ $\\overrightarrow{AB}$ là",
+        "solution": "Lấy tọa độ điểm cuối trừ điểm đầu: $\\overrightarrow{AB}=(4-1;0-(-2);-1-3)=(3;2;-4)$.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$(3;2;-4)$"
+          },
+          {
+            "key": "B",
+            "content": "$(5;-2;2)$"
+          },
+          {
+            "key": "C",
+            "content": "$(-3;-2;4)$"
+          },
+          {
+            "key": "D",
+            "content": "$(3;-2;-4)$"
+          }
+        ],
+        "answer": "A"
+      },
+      {
+        "id": "tn-12",
+        "title": "Câu 12. Phép toán vectơ",
+        "content": "Cho $\\vec u=(2;-1;3)$, $\\vec v=(-1;4;0)$. Tọa độ $2\\vec u-\\vec v$ là",
+        "solution": "$2\\vec u=(4;-2;6)$. Lấy từng tọa độ trừ tương ứng: $(4+1;-2-4;6-0)=(5;-6;6)$.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$(3;2;6)$"
+          },
+          {
+            "key": "B",
+            "content": "$(5;-6;3)$"
+          },
+          {
+            "key": "C",
+            "content": "$(5;-6;6)$"
+          },
+          {
+            "key": "D",
+            "content": "$(3;-2;6)$"
+          }
+        ],
+        "answer": "C"
+      },
+      {
+        "id": "tn-13",
+        "title": "Câu 13. Trung điểm trong không gian",
+        "content": "Cho $A(-2;3;1)$ và $B(4;-1;5)$. Trung điểm của đoạn $AB$ có tọa độ",
+        "solution": "Trung điểm có tọa độ bằng trung bình cộng từng cặp: $\\left(\\dfrac{-2+4}2;\\dfrac{3-1}2;\\dfrac{1+5}2\\right)=(1;1;3)$.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$(2;2;6)$"
+          },
+          {
+            "key": "B",
+            "content": "$(1;1;3)$"
+          },
+          {
+            "key": "C",
+            "content": "$(1;-1;3)$"
+          },
+          {
+            "key": "D",
+            "content": "$(3;-2;2)$"
+          }
+        ],
+        "answer": "B"
+      },
+      {
+        "id": "tn-14",
+        "title": "Câu 14. Khoảng cách – thiết bị bay",
+        "content": "Hai thiết bị bay có tọa độ $A(0;3;4)$, $B(12;3;9)$ (m). Khoảng cách giữa chúng bằng",
+        "solution": "$\\overrightarrow{AB}=(12;0;5)$. $AB=\\sqrt{12^2+0^2+5^2}=13$ m.",
+        "options": [
+          {
+            "key": "A",
+            "content": "12 m"
+          },
+          {
+            "key": "B",
+            "content": "17 m"
+          },
+          {
+            "key": "C",
+            "content": "13 m"
+          },
+          {
+            "key": "D",
+            "content": "7 m"
+          }
+        ],
+        "answer": "C",
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/tn14.png",
+        "imageAlt": "Mô hình hai điểm A và B trong không gian, lệch ngang 12 m và cao độ 5 m."
+      },
+      {
+        "id": "tn-15",
+        "title": "Câu 15. Tích vô hướng",
+        "content": "Cho $\\vec a=(1;2;-2)$ và $\\vec b=(3;-1;2)$. Tích vô hướng $\\vec a\\cdot\\vec b$ bằng",
+        "solution": "$\\vec a\\cdot\\vec b=1\\cdot3+2\\cdot(-1)+(-2)\\cdot2=3-2-4=-3$.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$-3$"
+          },
+          {
+            "key": "B",
+            "content": "$3$"
+          },
+          {
+            "key": "C",
+            "content": "$-1$"
+          },
+          {
+            "key": "D",
+            "content": "$9$"
+          }
+        ],
+        "answer": "A"
+      },
+      {
+        "id": "tn-16",
+        "title": "Câu 16. Góc giữa hai vectơ",
+        "content": "Cho $\\vec u=(1;0;1)$ và $\\vec v=(0;1;1)$. Góc giữa hai vectơ bằng",
+        "solution": "$\\vec u\\cdot\\vec v=1$; $|\\vec u|=|\\vec v|=\\sqrt2$. Do đó $\\cos(\\vec u,\\vec v)=1/2$, góc bằng $60^\\circ$.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$30^\\circ$"
+          },
+          {
+            "key": "B",
+            "content": "$45^\\circ$"
+          },
+          {
+            "key": "C",
+            "content": "$90^\\circ$"
+          },
+          {
+            "key": "D",
+            "content": "$60^\\circ$"
+          }
+        ],
+        "answer": "D",
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/tn16.png",
+        "imageAlt": "Hai vectơ cùng gốc O có đầu mút U(1;0;1), V(0;1;1)."
+      },
+      {
+        "id": "tn-17",
+        "title": "Câu 17. Điều kiện vuông góc",
+        "content": "Hai vectơ $\\vec a=(m;2;-1)$ và $\\vec b=(3;-1;4)$ vuông góc khi",
+        "solution": "Hai vectơ khác $\\vec0$ vuông góc khi tích vô hướng bằng 0: $3m-2-4=0$, suy ra $m=2$.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$m=-2$"
+          },
+          {
+            "key": "B",
+            "content": "$m=2$"
+          },
+          {
+            "key": "C",
+            "content": "$m=0$"
+          },
+          {
+            "key": "D",
+            "content": "$m=6$"
+          }
+        ],
+        "answer": "B"
+      },
+      {
+        "id": "tn-18",
+        "title": "Câu 18. Cùng phương",
+        "content": "Vectơ nào cùng phương với $\\vec u=(2;-3;1)$?",
+        "solution": "Hai vectơ khác $\\vec0$ cùng phương nếu một vectơ là bội của vectơ kia. Ta có $(-4;6;-2)=-2(2;-3;1)$.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$(4;6;2)$"
+          },
+          {
+            "key": "B",
+            "content": "$(1;-3;1)$"
+          },
+          {
+            "key": "C",
+            "content": "$(-4;6;-2)$"
+          },
+          {
+            "key": "D",
+            "content": "$(0;3;-1)$"
+          }
+        ],
+        "answer": "C"
+      },
+      {
+        "id": "tn-19",
+        "title": "Câu 19. Hợp lực",
+        "content": "Một vật chịu hai lực $\\vec F_1=(6;0;0)$ và $\\vec F_2=(0;8;0)$ (N). Độ lớn của hợp lực bằng",
+        "solution": "$\\vec F=\\vec F_1+\\vec F_2=(6;8;0)$. Độ lớn $|\\vec F|=\\sqrt{36+64}=10$ N.",
+        "options": [
+          {
+            "key": "A",
+            "content": "14 N"
+          },
+          {
+            "key": "B",
+            "content": "2 N"
+          },
+          {
+            "key": "C",
+            "content": "48 N"
+          },
+          {
+            "key": "D",
+            "content": "10 N"
+          }
+        ],
+        "answer": "D",
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/tn19.png",
+        "imageAlt": "Hai lực vuông góc và đường chéo hình bình hành biểu diễn hợp lực."
+      },
+      {
+        "id": "tn-20",
+        "title": "Câu 20. Hình hộp – vectơ",
+        "content": "Kho hàng có dạng hình hộp chữ nhật $ABCD.A'B'C'D'$. Chọn $A$ làm gốc tọa độ, các trục $Ox,Oy,Oz$ lần lượt theo hướng $AB,AD,AA'$, với $B(8;0;0)$, $D(0;6;0)$, $A'(0;0;4)$ (m). Tọa độ $C'$ là",
+        "solution": "$\\overrightarrow{AC'}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AA'}=(8;6;4)$. Vì $A$ là gốc, $C'(8;6;4)$.",
+        "options": [
+          {
+            "key": "A",
+            "content": "$(8;6;4)$"
+          },
+          {
+            "key": "B",
+            "content": "$(8;4;6)$"
+          },
+          {
+            "key": "C",
+            "content": "$(6;8;4)$"
+          },
+          {
+            "key": "D",
+            "content": "$(8;6;0)$"
+          }
+        ],
+        "answer": "A",
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/tn20.png",
+        "imageAlt": "Hình hộp ABCD.A'B'C'D', các cạnh AB = 8, AD = 6, AA' = 4."
+      }
+    ],
+    "dung-sai": [
+      {
+        "id": "ds-1",
+        "title": "Câu 1. Khảo sát phân thức",
+        "content": "Cho $f(x)=\\dfrac{x^2-2x+5}{x-1}$ có đồ thị như hình. Xét các khẳng định sau.",
+        "solution": "a) Đúng: mẫu bằng 0 tại $x=1$. \nb) Đúng: $f(x)=x-1+4/(x-1)$, hiệu với $x-1$ tiến về 0 ở vô cực.\nc) Sai: $f'(x)=1-4/(x-1)^2<0$ trên $(1;3)$.\nd) Đúng: tại $x=3$, đạo hàm đổi dấu từ âm sang dương; $f(3)=2+2=4$. Cực đại còn lại tại $x=-1$.",
+        "statements": [
+          {
+            "key": "a",
+            "content": "Tập xác định là $\\mathbb R\\setminus\\{1\\}$.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "content": "Đồ thị nhận $y=x-1$ làm tiệm cận xiên.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "content": "Hàm số đồng biến trên $(1;3)$.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "content": "Hàm số đạt cực tiểu tại $x=3$ với giá trị $4$.",
+            "answer": true
+          }
+        ],
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/ds01.png",
+        "imageAlt": "Đồ thị phân thức có tiệm cận đứng và xiên, hai nhánh cong."
+      },
+      {
+        "id": "ds-2",
+        "title": "Câu 2. Kinh tế – giá bán",
+        "content": "Một cửa hàng bán một loại sản phẩm. Khi giá bán là $p$ (nghìn đồng/sản phẩm), số lượng bán được theo mô hình là $q=120-2p$ với $20\\le p\\le60$. Chi phí mỗi sản phẩm là 20 nghìn đồng, không có chi phí cố định.",
+        "solution": "a) Đúng: $R=pq$.\nb) Đúng: $L=(p-20)(120-2p)=-2p^2+160p-2400$.\nc) Sai: $L'=-4p+160=0$ tại $p=40$, dấu đổi từ dương sang âm; giá bán tối ưu là 40 nghìn.\nd) Đúng: $L(40)=800$ nghìn đồng.",
+        "statements": [
+          {
+            "key": "a",
+            "content": "Doanh thu là $R(p)=120p-2p^2$.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "content": "Lợi nhuận là $L(p)=-2p^2+160p-2400$.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "content": "Lợi nhuận lớn nhất khi $p=30$.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "content": "Lợi nhuận lớn nhất bằng 800 nghìn đồng.",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "id": "ds-3",
+        "title": "Câu 3. Tối ưu diện tích – hàng rào",
+        "content": "Một mảnh vườn chữ nhật nằm sát một bức tường dài, không cần rào cạnh giáp tường. Người ta dùng hết 120 m hàng rào cho ba cạnh còn lại. Gọi $x$ (m) là chiều dài mỗi cạnh vuông góc tường.",
+        "solution": "a) Đúng: tổng ba cạnh $2x+y=120$.\nb) Sai: cần $x>0$ và $120-2x>0$, tức $0<x<60$.\nc) Đúng: $S=x(120-2x)$.\nd) Đúng: $S'(x)=120-4x=0$ tại $x=30$. Đây là cực đại (đạo hàm đổi dấu $+\\to-$), $S(30)=1800$.",
+        "statements": [
+          {
+            "key": "a",
+            "content": "Chiều dài cạnh song song tường là $120-2x$.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "content": "Miền giá trị khả thi của $x$ là $0<x<120$.",
+            "answer": false
+          },
+          {
+            "key": "c",
+            "content": "Diện tích là $S(x)=120x-2x^2$.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "content": "Diện tích lớn nhất là $1800\\,\\mathrm{m}^2$.",
+            "answer": true
+          }
+        ],
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/ds03.png",
+        "imageAlt": "Mảnh vườn sát tường, hai cạnh vuông góc dài x, cạnh đối diện tường có chiều dài y."
+      },
+      {
+        "id": "ds-4",
+        "title": "Câu 4. Hộp chữ nhật và tọa độ",
+        "content": "Một phòng học hình hộp chữ nhật có gốc $O$ tại một góc sàn; ba cạnh theo trục $Ox,Oy,Oz$ dài lần lượt 8 m, 6 m, 3 m. Đặt $A(8;0;0)$, $B(0;6;0)$, $C(0;0;3)$ và $D$ là đỉnh đối diện $O$.",
+        "solution": "a) Đúng: cộng ba vectơ cạnh theo trục.\nb) Sai: $OD=\\sqrt{64+36+9}=\\sqrt{109}$ m, không bằng 11.\nc) Đúng: lấy trung bình tọa độ $O,D$.\nd) Sai: $\\overrightarrow{OA}=(8;0;0)$ và $\\overrightarrow{OB}=(0;6;0)$ có tích vô hướng 0.",
+        "statements": [
+          {
+            "key": "a",
+            "content": "$D(8;6;3)$.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "content": "$OD=11$ m.",
+            "answer": false
+          },
+          {
+            "key": "c",
+            "content": "Trung điểm của $OD$ là $(4;3;1{,}5)$.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "content": "$\\overrightarrow{OA}\\cdot\\overrightarrow{OB}=48$.",
+            "answer": false
+          }
+        ],
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/ds04.png",
+        "imageAlt": "Phòng học hình hộp, O và D là hai đỉnh đối diện; A, B, C lần lượt trên ba trục."
+      },
+      {
+        "id": "ds-5",
+        "title": "Câu 5. Đường bay và độ dịch chuyển",
+        "content": "Trong hệ trục $Oxyz$ (đơn vị km), một thiết bị khảo sát đi qua $A(1;2;1)$, $B(4;6;1)$ rồi đến $C(4;6;4)$ theo hai đoạn thẳng.",
+        "solution": "a) Đúng: $B-A=(3;4;0)$.\nb) Đúng: $AB=5$, $BC=3$, tổng bằng 8 km.\nc) Đúng: $\\overrightarrow{AC}=(3;4;3)$, $AC=\\sqrt{9+16+9}=\\sqrt{34}$ km.\nd) Sai: $\\overrightarrow{BC}=(0;0;3)$, tích vô hướng với $\\overrightarrow{AB}$ bằng 0, nên góc $90^\\circ$.",
+        "statements": [
+          {
+            "key": "a",
+            "content": "$\\overrightarrow{AB}=(3;4;0)$.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "content": "Quãng đường theo lộ trình bằng 8 km.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "content": "Độ lớn độ dịch chuyển từ $A$ đến $C$ là $\\sqrt{34}$ km.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "content": "$\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ tạo góc $60^\\circ$.",
+            "answer": false
+          }
+        ],
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/ds05.png",
+        "imageAlt": "Đường đi A đến B trên cùng mặt phẳng ngang, sau đó B đến C thẳng đứng."
+      },
+      {
+        "id": "ds-6",
+        "title": "Câu 6. Tam giác và trọng tâm",
+        "content": "Cho $A(2;0;0)$, $B(0;2;0)$, $C(0;0;2)$ trong không gian $Oxyz$. Gọi $G$ là trọng tâm tam giác $ABC$.",
+        "solution": "a) Đúng: cả ba cạnh đều dài $2\\sqrt2$.\nb) Sai: tọa độ trọng tâm là trung bình cộng, $G(2/3;2/3;2/3)$.\nc) Đúng: $\\overrightarrow{AB}=(-2;2;0)$, $\\overrightarrow{AC}=(-2;0;2)$ nên tích vô hướng bằng 4.\nd) Đúng: $OG=\\sqrt{3(2/3)^2}=2\\sqrt3/3$.",
+        "statements": [
+          {
+            "key": "a",
+            "content": "Tam giác $ABC$ là tam giác đều.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "content": "$G(1;1;1)$.",
+            "answer": false
+          },
+          {
+            "key": "c",
+            "content": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=4$.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "content": "$OG=\\dfrac{2\\sqrt3}{3}$.",
+            "answer": true
+          }
+        ],
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/ds06.png",
+        "imageAlt": "Tam giác tạo bởi ba điểm có tọa độ bằng 2 lần lượt trên ba trục."
+      }
+    ],
+    "tra-loi-ngan": [
+      {
+        "id": "tln-1",
+        "title": "Câu 1. Tối ưu thể tích hộp",
+        "content": "Từ tấm bìa chữ nhật 24 cm × 15 cm, cắt bốn hình vuông cạnh $x$ ở các góc rồi gấp hộp không nắp. Tìm $x$ (cm) để thể tích hộp lớn nhất trên miền khả thi. Nhập số.",
+        "solution": "Miền $0<x<7{,}5$. $V(x)=x(24-2x)(15-2x)=4x^3-78x^2+360x$. \n$V'(x)=12x^2-156x+360=12(x-3)(x-10)$.\nTrong miền khả thi, $V'$ dương khi $0<x<3$, âm khi $3<x<7{,}5$. Do đó đạt cực đại tại $x=3$ cm (thể tích $486\\,\\mathrm{cm}^3$).",
+        "answer": "3",
+        "acceptableAnswers": [],
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/tln01.png",
+        "imageAlt": "Bìa chữ nhật 24 cm × 15 cm, cắt bốn góc cạnh x, phần đáy được đánh dấu."
+      },
+      {
+        "id": "tln-2",
+        "title": "Câu 2. Chi phí trung bình",
+        "content": "Một xưởng có chi phí sản xuất $x$ sản phẩm là $C(x)=x^2+100x+3600$ (nghìn đồng), $10\\le x\\le150$. Tính mức chi phí trung bình nhỏ nhất trên mỗi sản phẩm, theo nghìn đồng.",
+        "solution": "Chi phí trung bình $A(x)=C(x)/x=x+100+3600/x$.\n$A'(x)=1-3600/x^2=0\\Leftrightarrow x=60$ (vì $x>0$).\n$A'$ âm trước 60, dương sau 60 trong miền; $A(60)=60+100+60=220$ nghìn đồng.",
+        "answer": "220",
+        "acceptableAnswers": []
+      },
+      {
+        "id": "tln-3",
+        "title": "Câu 3. Tối ưu thời gian di chuyển",
+        "content": "Một người ở bờ sông tại $A$, muốn đến $C$ trên bờ đối diện. Hình chiếu vuông góc của $A$ lên bờ đối diện là $B$, với $AB=600$ m và $BC=800$ m. Người đó chèo thuyền từ $A$ đến điểm $M$ thuộc đoạn $BC$ với tốc độ 3 m/s rồi đi xe đạp từ $M$ đến $C$ với tốc độ 5 m/s. Tìm $BM$ (m) để tổng thời gian ngắn nhất. Nhập số.",
+        "solution": "Đặt $x=BM$, $0\\le x\\le800$. Từ tam giác vuông $ABM$, thời gian $T(x)=\\dfrac{\\sqrt{600^2+x^2}}3+\\dfrac{800-x}5$.\n$T'(x)=\\dfrac{x}{3\\sqrt{360000+x^2}}-\\dfrac15$. Giải $T'(x)=0$ được $5x=3\\sqrt{360000+x^2}$. Bình phương (hai vế không âm): $16x^2=3240000$, suy ra $x=450$.\nVì $x/\\sqrt{360000+x^2}$ tăng trên $[0;800]$, đạo hàm đổi dấu từ âm sang dương tại 450. Vậy $BM=450$ m.",
+        "answer": "450",
+        "acceptableAnswers": [],
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/tln03.png",
+        "imageAlt": "Sông rộng 600 m, B và C nằm trên bờ đối diện, M là điểm cập bờ giữa B và C."
+      },
+      {
+        "id": "tln-4",
+        "title": "Câu 4. Tâm điểm lắp camera",
+        "content": "Trên một trần phẳng, bốn vị trí lắp cáp có tọa độ $A(0;0;6)$, $B(8;0;6)$, $C(8;6;6)$, $D(0;6;6)$ (m). Camera $M$ ở cao độ 2 m, ngay dưới tâm hình chữ nhật $ABCD$. Tính độ dài đoạn cáp thẳng $MA$, làm tròn đến hàng phần mười (m).",
+        "solution": "Tâm trần là trung điểm của $AC$, có tọa độ $(4;3;6)$. Do camera ở ngay dưới tâm và cao độ 2, $M(4;3;2)$.\n$MA=\\sqrt{(4-0)^2+(3-0)^2+(2-6)^2}=\\sqrt{41}\\approx6{,}403$ m. Làm tròn được 6,4 m.",
+        "answer": "6.4",
+        "acceptableAnswers": [
+          "6,4",
+          "6.40",
+          "6,40"
+        ],
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/tln04.png",
+        "imageAlt": "Hình chữ nhật trên trần, camera dưới tâm và một dây cáp nối đến góc A."
+      },
+      {
+        "id": "tln-5",
+        "title": "Câu 5. Tìm điểm thẳng hàng – trạm tiếp sóng",
+        "content": "Trong không gian (đơn vị km), một tuyến cáp thẳng nối trạm $A(2;1;3)$ và $B(8;4;6)$. Trạm trung chuyển $M$ thuộc đoạn $AB$ thỏa mãn $AM=2MB$. Tính tổng ba tọa độ của $M$.",
+        "solution": "Vì $AM=2MB$ nên $\\overrightarrow{AM}=\\dfrac23\\overrightarrow{AB}$.\n$\\overrightarrow{AB}=(6;3;3)$, suy ra $M=(2+4;1+2;3+2)=(6;3;5)$.\nTổng cần tìm là $6+3+5=14$.",
+        "answer": "14",
+        "acceptableAnswers": [],
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/tln05.png",
+        "imageAlt": "Điểm M chia đoạn AB thành hai phần, AM dài gấp đôi MB."
+      },
+      {
+        "id": "tln-6",
+        "title": "Câu 6. Công của lực trong không gian",
+        "content": "Một thiết bị tác dụng lực không đổi $\\vec F=(3;4;12)$ (N) lên vật đang dịch chuyển từ $A(1;2;0)$ đến $B(5;5;2)$ (m). Công của lực bằng tích vô hướng của lực với vectơ độ dịch chuyển. Tính công (J).",
+        "solution": "Vectơ độ dịch chuyển $\\overrightarrow{AB}=(4;3;2)$.\n$W=\\vec F\\cdot\\overrightarrow{AB}=3\\cdot4+4\\cdot3+12\\cdot2=12+12+24=48$ J.",
+        "answer": "48",
+        "acceptableAnswers": [],
+        "image": "img/lop12-on-hki-ham-so-va-oxyz/tln06.png",
+        "imageAlt": "Vectơ lực và vectơ dịch chuyển trong hệ tọa độ, cùng gốc minh họa."
+      }
+    ]
+  }
+}
