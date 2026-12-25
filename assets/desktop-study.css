@@ -1,0 +1,80 @@
+/* NTB DIGITAL – cân đối chữ và hình cho màn hình máy tính.
+   Không áp dụng cho điện thoại, khổ in hoặc giao diện quản trị. */
+@media screen and (min-width: 1024px) {
+  :root {
+    --study-text: 19px;
+    --study-solution: 18px;
+    --study-image-width: 460px;
+    --study-image-height: 300px;
+  }
+
+  /* Ngân hàng đề: câu hỏi, lựa chọn, lời giải. */
+  #appRoot .question .q-body {
+    font-size: var(--study-text);
+    line-height: 1.7;
+  }
+  #appRoot .question .option-row,
+  #appRoot .question .tf-row,
+  #appRoot .question .input,
+  #appRoot .question .q-head {
+    font-size: var(--study-solution);
+  }
+  #appRoot .question .solution-box {
+    font-size: var(--study-solution);
+    line-height: 1.7;
+  }
+
+  /* Toán chuyên đề; giữ chế độ trình chiếu nguyên cỡ. */
+  #reader .item { font-size: var(--study-text); line-height: 1.7; }
+  #reader:not(.presenting) .item h3 { font-size: 1em; }
+  #reader.presenting .item,
+  .presenting #reader .item {
+    font-size: clamp(1.15rem, 3.5vw, 2.15rem);
+  }
+
+  /* Lớp học số, bài giảng và kiểm tra online. */
+  .learning-workspace .lesson-rich-body,
+  .learning-workspace .q-card,
+  .learning-workspace .q-card .opt-label,
+  .online-workspace .answer-questions .question,
+  .online-workspace .answer-questions fieldset label {
+    font-size: var(--study-text);
+    line-height: 1.7;
+  }
+  .learning-workspace .lesson-rich-body th,
+  .learning-workspace .lesson-rich-body td,
+  .learning-workspace .discussion-content {
+    font-size: var(--study-solution);
+  }
+
+  /* Hình giữ tỷ lệ, không kéo giãn hình nhỏ hoặc đổi dữ liệu gốc.
+     !important thắng kích thước inline của ảnh sinh từ JSON. */
+  #appRoot .question .q-body img,
+  #appRoot .question .solution-box img,
+  #appRoot .question .option-row img,
+  #appRoot .question .tf-row img,
+  #reader .item img,
+  .learning-workspace .lesson-rich-body img,
+  .learning-workspace .q-card img,
+  .online-workspace .answer-questions fieldset img,
+  .slide .slide__question img,
+  .slide .answer__content img,
+  .slide .tf-row__content img,
+  .slide .solution img {
+    width: auto !important;
+    height: auto !important;
+    max-width: min(100%, var(--study-image-width)) !important;
+    max-height: var(--study-image-height) !important;
+    object-fit: contain;
+  }
+  /* Trình chiếu máy tính: chữ lớn, hình không chiếm hết slide. */
+  .app .stage {
+    --fs-body: clamp(22px, 1.85vw, 30px);
+    --fs-answer: clamp(21px, 1.8vw, 29px);
+  }
+  #reader.presenting .item img,
+  .presenting #reader .item img {
+    max-width: min(100%, 560px) !important;
+    max-height: min(42vh, 360px) !important;
+  }
+}
