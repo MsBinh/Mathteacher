@@ -242,6 +242,23 @@ function isVerified12A1(exam) {
   return window.NtbExam12A1.approved(exam);
 }
 
+// Ba đề ôn HKI lớp 11 ngày 24/12/2026 đã được duyệt công bố.
+const APPROVED_GRADE11 = new Set(["HKI2026_TOAN11_DE01","HKI2026_TOAN11_DE02","HKI2026_TOAN11_DE03"]);
+function isApprovedGrade11(exam) {
+  return APPROVED_GRADE11.has(exam.id) &&
+    Number(exam.grade) === 11 && Number(exam.version) === 1 &&
+    exam.file === "JSON_03DE_TOAN11_HKI_2026/" + exam.id + ".json";
+}
+function isApprovedBankExam(exam) {
+  return isVerified12A1(exam) || isApprovedGrade11(exam);
+}
+function approvedBankOrder(a,b) {
+  if (isApprovedGrade11(a) && isApprovedGrade11(b)) return a.id.localeCompare(b.id);
+  if (isApprovedGrade11(a)) return -1;
+  if (isApprovedGrade11(b)) return 1;
+  return window.NtbExam12A1.catalogOrder(a,b);
+}
+
 function norm(s) { return (s || "").toString().trim().toLowerCase(); }
 function esc(s) {
   return String(s == null ? "" : s)
@@ -421,11 +438,12 @@ function showLoadError(title, message, url = "", examId = "") {
 async function initBank() {
   try {
     const data = validateCatalog(await fetchBankJson(CATALOG_URL));
-    fullExamList = data.exams.filter(isVerified12A1).sort(window.NtbExam12A1.catalogOrder);
+    fullExamList = data.exams.filter(isApprovedBankExam).sort(approvedBankOrder);
     examGroups = data.groups.filter(g => fullExamList.some(e => e.group === g.name));
-    catalogStatus = fullExamList.length === window.NtbExam12A1.releases.length ? "" : "Chỉ tìm thấy " + fullExamList.length + "/" + window.NtbExam12A1.releases.length + " đề trong danh mục.";
+    const expected = window.NtbExam12A1.releases.length + APPROVED_GRADE11.size;
+    catalogStatus = fullExamList.length === expected ? "" : "Chỉ tìm thấy " + fullExamList.length + "/" + expected + " đề trong danh mục.";
   } catch (e) {
-    catalogStatus = "Không tải được danh mục 12A1: " + e.message;
+    catalogStatus = "Không tải được danh mục đề: " + e.message;
     fullExamList = [];
     examGroups = [];
   }
