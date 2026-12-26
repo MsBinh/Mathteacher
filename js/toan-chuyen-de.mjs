@@ -1,4 +1,4 @@
-import {sections,loadCatalog,loadTopic,quizUrl,resolveImage} from './core/toan-chuyen-de.mjs?v=1';
+import {sections,loadCatalog,loadTopic,quizUrl,resolveImage} from './core/toan-chuyen-de.mjs?v=20261226-nh1';
 
 const $=id=>document.getElementById(id), grades=$('grades'), status=$('status'), topics=$('topics'), reader=$('reader'), search=$('search');
 const el=(tag,content,cls)=>{const e=document.createElement(tag);if(content!==undefined)e.textContent=content;if(cls)e.className=cls;return e;};

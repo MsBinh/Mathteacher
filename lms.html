@@ -825,7 +825,7 @@ function renderLmsQuestionText(value) {
     } else if (m[2]) {
       html += "<br>";
     } else {
-      html += '<img src="JSONDL/data/im/' + esc(m[3]) + '" alt="Hình minh họa" loading="lazy" style="display:block;max-width:100%;max-height:360px;height:auto;margin:8px auto;object-fit:contain">';
+      html += '<img src="JSONDL/data/im/' + esc(m[3]) + (m[3].startsWith('LATEX12_KTTX12_LAN101_VECTO_') ? '?v=8afdef0' : '') + '" alt="Hình minh họa" loading="lazy" style="display:block;max-width:100%;max-height:360px;height:auto;margin:8px auto;object-fit:contain">';
     }
     last = m.index + m[0].length;
   }
