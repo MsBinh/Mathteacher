@@ -52,7 +52,7 @@ export function bindInput(opts) {
     if (isTypingContext(event.target)) return;
 
     /* 4.2 Modal đang mở -> chỉ cho ESC */
-    if (isModalOpen() && event.key !== 'Escape') return;
+    if ((isModalOpen() || document.querySelector('dialog[open]')) && event.key !== 'Escape') return;
 
     const key = event.key;
     const q = engine.current;
@@ -104,7 +104,7 @@ export function bindInput(opts) {
       return;
     }
 
-    if (!q) return;
+    if (!q || engine.solutionVisible) return;
 
     /* 4.7 Single: chọn A/B/C/D hoặc 1/2/3/4 */
     if (q.type === 'single') {
@@ -160,6 +160,7 @@ export function bindInput(opts) {
   if (stageEl) {
     stageEl.addEventListener('click', function (e) {
       if (e.target.closest('button'))           return;
+      if (e.target.closest('.qs-question-view, .solution, .slide__header')) return;
       if (e.target.closest('.slide__question')) return;
       if (e.target.closest('.solution'))        return;
       if (e.target.closest('mjx-container'))    return;

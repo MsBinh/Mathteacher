@@ -67,7 +67,7 @@
   function quizExam(raw, entry, bankBase) {
     const questions=normalize(raw).map(q=>{
       const content=q.text+(q.image?'<img loading="lazy" alt="Hình minh họa" src="'+esc(new URL(q.image,bankBase).href)+'">':"");
-      const base={id:q.id,content,explanation:q.solution??"",points:q.type==="true_false"?1:q.type==="short_answer"?0.5:0.25};
+      const base={id:q.id,content,explanation:q.solution??"",presentation:q.presentation,points:q.type==="true_false"?1:q.type==="short_answer"?0.5:0.25};
       if(q.type==="true_false")return {...base,type:"true_false",statements:q.statements};
       if(q.type==="short_answer")return {...base,type:"short_answer",answer:String(q.correct)};
       return {...base,type:"single",options:optionPairs(q.options).map(([key,content])=>({key,content})),answer:q.correct};
@@ -110,3 +110,4 @@
 }
   window.NtbExam12A1=Object.freeze({approved,releases,catalogOrder,release,looksLike12A1,query,link,loadRelease,normalize,toLms:raw=>makeLmsQuestionRows(normalize(raw)),quizExam,openQuiz});
 })();
+

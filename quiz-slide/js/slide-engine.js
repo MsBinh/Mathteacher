@@ -42,6 +42,13 @@ export class SlideEngine {
     this.solutionVisible = false;
     this.slideEls        = [];
     this.startedAt       = null;
+    this.fitFrame = 0;
+    this.stageEl.addEventListener('load', () => this.requestFit(), true);
+    this.stageEl.addEventListener('toggle', () => this.requestFit(), true);
+    if (typeof ResizeObserver !== 'undefined') {
+      this.resizeObserver = new ResizeObserver(() => this.requestFit());
+      this.resizeObserver.observe(this.stageEl);
+    }
 
     log('SlideEngine đã khởi tạo (đa loại câu hỏi).');
   }
@@ -118,15 +125,68 @@ export class SlideEngine {
     const qDiv = document.createElement('div');
     qDiv.className = 'slide__question tex2jax_process';
     qDiv.innerHTML = question.content;
-    slide.appendChild(qDiv);
+    const prompt = document.createElement('div');
+    prompt.className = 'qs-prompt';
+    // Put standalone figures beside the stem, not below it. Keep embedded
+    // diagrams/tables inside their original HTML so their order is preserved.
+    const images = Array.from(qDiv.children).filter(el => el.tagName === 'IMG');
+    if (images.length === 1 && qDiv.querySelectorAll('img').length === 1) {
+      const image = images[0];
+      const figure = document.createElement('figure');
+      figure.className = 'qs-figure';
+      if (image.previousElementSibling?.tagName === 'BR') image.previousElementSibling.remove();
+      figure.append(image);
+      const layout = document.createElement('div');
+      layout.className = 'qs-stem-grid';
+      layout.append(qDiv, figure);
+      prompt.append(layout);
+    } else prompt.append(qDiv);
+
+    const rail = document.createElement('aside');
+    rail.className = 'qs-rail';
+    const railLabel = document.createElement('div');
+    railLabel.className = 'qs-rail-label';
+    railLabel.textContent = 'TRẢ LỜI';
+    rail.append(railLabel);
+    const body = document.createElement('div');
+    body.className = 'qs-question-view';
+    body.append(prompt, rail);
+    slide.append(body);
 
     /* Body theo loại */
     if (question.type === 'single') {
-      slide.appendChild(this._buildSingleBody(question));
+      const options = this._buildSingleBody(question);
+      const choices = document.createElement('div');
+      choices.className = 'qs-choices';
+      for (const opt of question.options) {
+        const line = document.createElement('div');
+        line.className = 'qs-choice tex2jax_process';
+        const label = document.createElement('strong');
+        label.textContent = opt.key + '.';
+        const content = document.createElement('div');
+        content.innerHTML = opt.content;
+        line.append(label, content);
+        choices.append(line);
+      }
+      prompt.append(choices);
+      rail.append(options);
     } else if (question.type === 'true_false') {
-      slide.appendChild(this._buildTrueFalseBody(question));
+      const statements = document.createElement('div');
+      statements.className = 'qs-statements';
+      for (const st of question.statements) {
+        const line = document.createElement('div');
+        line.className = 'qs-choice tex2jax_process';
+        const label = document.createElement('strong');
+        label.textContent = st.key + ')';
+        const content = document.createElement('div');
+        content.innerHTML = st.content;
+        line.append(label, content);
+        statements.append(line);
+      }
+      prompt.append(statements);
+      rail.append(this._buildTrueFalseBody(question));
     } else if (question.type === 'short_answer') {
-      slide.appendChild(this._buildShortAnswerBody(question));
+      rail.append(this._buildShortAnswerBody(question));
     }
 
     /* Khối lời giải */
@@ -151,9 +211,8 @@ export class SlideEngine {
       btn.dataset.qid = q.id;
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', 'false');
-      btn.innerHTML =
-        '<span class="answer__label">' + opt.key + '</span>' +
-        '<span class="answer__content">' + opt.content + '</span>';
+      btn.textContent = opt.key;
+      btn.setAttribute('aria-label', 'Chọn phương án ' + opt.key);
 
       const self = this;
       btn.addEventListener('click', function () {
@@ -184,7 +243,7 @@ export class SlideEngine {
 
       const stText = document.createElement('div');
       stText.className = 'tf-row__content tex2jax_process';
-      stText.innerHTML = '<span class="tf-row__key">' + st.key + ')</span> ' + st.content;
+      stText.textContent = st.key + ')';
       row.appendChild(stText);
 
       const btns = document.createElement('div');
@@ -295,12 +354,86 @@ export class SlideEngine {
       answerDisplay = '<strong>Đáp án đúng: ' + q.answer + '</strong>' + extra;
     }
 
-    sol.innerHTML =
-      '<div class="solution__label">💡 Lời giải</div>' +
-      '<div class="solution__content">' +
-        answerDisplay + '<br>' +
-        (q.explanation || 'Chưa có lời giải thích cho câu này.') +
-      '</div>';
+    const teaching = q.presentation || {};
+    const title = document.createElement('div');
+    title.className = 'qs-solution-title';
+    title.textContent = 'LỜI GIẢI · Câu ' + q.order;
+    const layout = document.createElement('div');
+    layout.className = 'qs-solution-grid';
+    const context = document.createElement('div');
+    context.className = 'qs-solution-context tex2jax_process';
+    const caption = document.createElement('div');
+    caption.className = 'qs-section-label';
+    caption.textContent = teaching.summary ? 'TÓM TẮT BÀI TOÁN' : 'ĐỀ BÀI';
+    context.append(caption);
+    const stem = document.createElement('div');
+    if (teaching.summary) stem.textContent = teaching.summary;
+    else stem.innerHTML = q.content;
+    context.append(stem);
+    if (q.type === 'true_false' && !teaching.summary) {
+      for (const st of q.statements) {
+        const line = document.createElement('div');
+        line.className = 'qs-brief-statement';
+        line.innerHTML = st.key + ') ' + st.content;
+        context.append(line);
+      }
+    }
+    const work = document.createElement('div');
+    work.className = 'qs-solution-work';
+    if (teaching.keyIdea) {
+      const key = document.createElement('div');
+      key.className = 'qs-key-idea tex2jax_process';
+      const label = document.createElement('div');
+      label.className = 'qs-section-label';
+      label.textContent = 'CHÌA KHÓA GIẢI TOÁN';
+      const text = document.createElement('div');
+      text.textContent = teaching.keyIdea;
+      key.append(label, text);
+      work.append(key);
+    }
+    const explanation = document.createElement('div');
+    explanation.className = 'solution__content tex2jax_process';
+    const detail = document.createElement('div');
+    detail.className = 'qs-full-explanation';
+    detail.innerHTML = q.explanation || 'Chưa có lời giải thích cho câu này.';
+    if (teaching.steps?.length || teaching.conclusion) {
+      if (teaching.steps?.length) {
+        const list = document.createElement('ol');
+        list.className = 'qs-teaching-steps';
+        for (const step of teaching.steps) {
+          const li = document.createElement('li');
+          li.textContent = step;
+          list.append(li);
+        }
+        explanation.append(list);
+      }
+      if (teaching.conclusion) {
+        const conclusion = document.createElement('div');
+        conclusion.className = 'qs-conclusion';
+        conclusion.textContent = teaching.conclusion;
+        explanation.append(conclusion);
+      }
+      const more = document.createElement('details');
+      more.className = 'qs-detail';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Xem lời giải đầy đủ';
+      more.append(summary, detail);
+      explanation.append(more);
+    } else explanation.append(detail);
+    const result = document.createElement('div');
+    result.className = 'qs-result tex2jax_process';
+    result.innerHTML = answerDisplay;
+    if (q.type === 'single') {
+      const correct = q.options.find(o => o.key === q.answer);
+      if (correct) {
+        const text = document.createElement('span');
+        text.innerHTML = ' · ' + correct.content;
+        result.append(text);
+      }
+    }
+    work.append(explanation, result);
+    layout.append(context, work);
+    sol.append(title, layout);
     return sol;
   }
 
@@ -314,7 +447,7 @@ export class SlideEngine {
         return;
       }
       window.MathJax.typesetPromise()
-        .then(function () { log('MathJax render xong.'); })
+        .then(function () { log('MathJax render xong.'); self.requestFit(); })
         .catch(function (err) { console.error('[MathJax]', err); });
     }
 
@@ -357,6 +490,8 @@ export class SlideEngine {
       oldEl.setAttribute('aria-hidden', 'true');
     }
 
+    // Each new question starts unrevealed, even after a solution slide.
+    if (newIndex !== this.currentIndex) this.solutionVisible = false;
     this.currentIndex = newIndex;
 
     if (newEl) {
@@ -392,6 +527,10 @@ export class SlideEngine {
 
     const sol = slide.querySelector('.solution');
     if (sol) sol.hidden = !this.solutionVisible;
+    const questionView = slide.querySelector('.qs-question-view');
+    if (questionView) questionView.hidden = this.solutionVisible;
+    slide.classList.toggle('qs-solution-visible', this.solutionVisible);
+    if (idx === this.currentIndex) this.requestFit();
   }
 
   _refreshSingle(slide, q) {
@@ -488,6 +627,34 @@ export class SlideEngine {
         input.classList.add('is-wrong');
       }
     }
+  }
+
+  // Fit only the active slide. Keep a legible minimum; if an exceptional
+  // question is still too tall, expose all content with a scroll fallback.
+  requestFit() {
+    if (this.fitFrame) cancelAnimationFrame(this.fitFrame);
+    this.fitFrame = requestAnimationFrame(() => {
+      this.fitFrame = 0;
+      const slide = this.slideEls[this.currentIndex];
+      if (!slide || slide.clientHeight === 0) return;
+      slide.classList.remove('qs-overflow');
+      slide.style.removeProperty('--qs-fit-font');
+      slide.style.removeProperty('--qs-fit-image');
+      if (window.innerWidth < 1024) return;
+      const zoom = Math.max(.8, Math.min(1.6, Number(this.stageEl.dataset.zoom || 100) / 100));
+      const preferred = Math.max(22, Math.min(32, window.innerWidth * .019)) * zoom;
+      const imageCap = Math.min(300, Math.max(145, slide.clientHeight * .38));
+      const minimum = Math.min(preferred, 17);
+      let font = preferred;
+      for (let i = 0; i < 22; i++) {
+        slide.style.setProperty('--qs-fit-font', font + 'px');
+        slide.style.setProperty('--qs-fit-image', Math.max(105, imageCap * (font / preferred)) + 'px');
+        if (slide.scrollHeight <= slide.clientHeight + 2 && slide.scrollWidth <= slide.clientWidth + 2) break;
+        if (font <= minimum) break;
+        font = Math.max(minimum, font - 1);
+      }
+      slide.classList.toggle('qs-overflow', slide.scrollHeight > slide.clientHeight + 2 || slide.scrollWidth > slide.clientWidth + 2);
+    });
   }
 
   /* =====================================================================
@@ -740,6 +907,8 @@ export class SlideEngine {
       this.solutionVisible = !this.solutionVisible;
     }
     this._refreshSlideUI(this.currentIndex);
+    const slide = this.slideEls[this.currentIndex];
+    if (slide) slide.scrollTop = 0;
     this._emitState();
     return this.solutionVisible;
   }

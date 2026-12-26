@@ -46,7 +46,7 @@ export async function loadExam(examId, version) {
    ========================================================================= */
 async function fetchRawExam(examId) {
   if (String(examId).startsWith('chuyende-')) {
-    const { loadTopicQuiz } = await import('../../js/core/toan-chuyen-de.mjs?v=1');
+    const { loadTopicQuiz } = await import('../../js/core/toan-chuyen-de.mjs?v=20261226');
     return loadTopicQuiz(String(examId));
   }
   if (String(examId).startsWith('pub-')) {
@@ -184,6 +184,7 @@ function normalizeQuestion(q, index, examId) {
     type:        type,
     content:     content,
     explanation: String(q.explanation || '').trim(),
+    presentation: normalizePresentation(q.presentation),
     points:      Number(q.points) || SCORING.POINTS_PER_QUESTION
   };
 
@@ -279,6 +280,17 @@ function normalizeQuestion(q, index, examId) {
 /* =========================================================================
    5. Chuẩn hoá options cho single choice
    ========================================================================= */
+function normalizePresentation(value) {
+  if (!value || typeof value !== 'object') return {};
+  const field = key => typeof value[key] === 'string' ? value[key].trim() : '';
+  return {
+    summary: field('summary'),
+    keyIdea: field('keyIdea'),
+    steps: Array.isArray(value.steps) ? value.steps.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim()) : [],
+    conclusion: field('conclusion')
+  };
+}
+
 function normalizeOptions(rawOptions) {
   if (!Array.isArray(rawOptions)) return [];
 

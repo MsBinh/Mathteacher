@@ -902,15 +902,15 @@ function sendToQuizSlide() {
     const content = rawText + questionImageMarkup(q, rawText, true);
     const explanation = q.solution || q.explanation || "";
     if (q.type === "true_false" && Array.isArray(q.statements)) {
-      return { id: q.id || ("q" + (i + 1)), type: "true_false", content, statements: q.statements, explanation };
+      return { id: q.id || ("q" + (i + 1)), type: "true_false", content, statements: q.statements, explanation, presentation:q.presentation };
     }
     if (q.type === "short_answer") {
-      return { id: q.id || ("q" + (i + 1)), type: "short_answer", content, answer: String(q.correct ?? q.answer ?? ""), explanation };
+      return { id: q.id || ("q" + (i + 1)), type: "short_answer", content, answer: String(q.correct ?? q.answer ?? ""), explanation, presentation:q.presentation };
     }
     const opts = Array.isArray(q.options)
       ? q.options.map((o, oi) => ({ key: o.key || String.fromCharCode(65 + oi), content: o.content || String(o) }))
       : Object.entries(q.options || {}).map(([k, v]) => ({ key: k, content: String(v) }));
-    return { id: q.id || ("q" + (i + 1)), type: "single", content, options: opts, answer: String(q.correct ?? q.answer ?? "A").toUpperCase(), explanation };
+    return { id: q.id || ("q" + (i + 1)), type: "single", content, options: opts, answer: String(q.correct ?? q.answer ?? "A").toUpperCase(), explanation, presentation:q.presentation };
   });
   const examObj = { id: "custom_" + Date.now(), title: currentExam.name, subject: "Toán", questions: qs };
   localStorage.setItem("quizslide_exam_" + examObj.id, JSON.stringify(examObj));
