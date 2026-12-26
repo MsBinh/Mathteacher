@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "id": "lop12-nguyen-ham-nh1",
+  "grade": 12,
+  "title": "Nguyên hàm – Bài tập thực tế và đúng/sai",
+  "source": {
+    "credit": "NH1.tex – kho LATEX12 của GV Nguyễn Thanh Bình; ghi nguồn từng bài. Gemini chuyển đổi, MathContentStudio GPT kiểm định v1.1. Quyền công bố được thầy xác nhận ngày 26/12/2026.",
+    "rights": "permission"
+  },
+  "sections": {
+    "ly-thuyet": [],
+    "tu-luan": [
+      {
+        "id": "t12-nh1-tl-01",
+        "content": "Xét dao động điều hoà của một chất điểm có vận tốc tức thời tại thời điểm $t$ là: $v(t) = -0{,}2\\pi \\sin(\\pi t)$, trong đó, $t$ tính bằng giây, $v(t)$ tính bằng $\\mathrm{m/s}$. Tìm phương trình li độ $x(t)$, biết $v(t)$ là đạo hàm của $x(t)$ và $x(0) = 0{,}2\\,(\\mathrm{m})$.",
+        "solution": "Ta có: $\\int v(t)\\,\\mathrm{d}t = \\int -0{,}2\\pi \\sin(\\pi t)\\,\\mathrm{d}t = -0{,}2\\pi \\int \\sin(\\pi t)\\,\\mathrm{d}t = 0{,}2 \\cos(\\pi t) + C$. Do $x'(t) = v(t)$ nên $x(t)$ là một nguyên hàm của $v(t)$. Vì $x(0) = 0{,}2$ nên $0{,}2\\cos 0 + C = 0{,}2 \\Rightarrow C = 0$. Vậy $x(t) = 0{,}2 \\cos(\\pi t)$.",
+        "presentation": {
+          "summary": "Cho vận tốc tức thời $v(t) = -0{,}2\\pi \\sin(\\pi t)$ (m/s) và $x(0) = 0{,}2$ (m). Tìm phương trình li độ $x(t)$.",
+          "keyIdea": "Vì $x'(t) = v(t)$ nên $x(t)$ là một nguyên hàm của $v(t)$; dùng điều kiện ban đầu $x(0) = 0{,}2$ để xác định hằng số $C$.",
+          "steps": [
+            "Bước 1: Tính nguyên hàm $x(t) = \\int (-0{,}2\\pi \\sin(\\pi t))\\,\\mathrm{d}t = 0{,}2\\cos(\\pi t) + C$.",
+            "Bước 2: Thay $t = 0$ vào $x(t)$, từ $x(0) = 0{,}2$ suy ra $0{,}2 + C = 0{,}2 \\Rightarrow C = 0$."
+          ],
+          "conclusion": "Phương trình li độ là $x(t) = 0{,}2\\cos(\\pi t)$ (m)."
+        },
+        "answer": "$x(t) = 0{,}2 \\cos(\\pi t)$"
+      },
+      {
+        "id": "t12-nh1-tl-02",
+        "content": "Một viên đạn được bắn thẳng đứng lên trên từ mặt đất với vận tốc tại thời điểm $t$ ($t = 0$ là thời điểm viên đạn được bắn lên) cho bởi $v(t) = 150 - 9{,}8t$ ($\\mathrm{m/s}$). Tìm độ cao của viên đạn (tính từ mặt đất): a) Sau $t = 3$ giây; b) Khi nó đạt độ cao lớn nhất (làm tròn kết quả đến chữ số thập phân thứ nhất của mét).",
+        "solution": "Độ cao $h(t)$ của viên đạn tại thời điểm $t$ là $h(t) = \\int (150 - 9{,}8t)\\,\\mathrm{d}t = 150t - 4{,}9t^2 + C$. Vì bắn từ mặt đất nên $h(0) = 0 \\Rightarrow C = 0$, suy ra $h(t) = 150t - 4{,}9t^2$ (m). a) Sau $t = 3$ giây: $h(3) = 150 \\cdot 3 - 4{,}9 \\cdot 3^2 = 405{,}9$ (m). b) Viên đạn đạt độ cao lớn nhất khi $v(t) = 0 \\Leftrightarrow t_{\\max} = \\dfrac{150}{9{,}8}$. Khi đó $h_{\\max} = 150 \\cdot t_{\\max} - 4{,}9 \\cdot t_{\\max}^2 \\approx 1148{,}0$ (m).",
+        "presentation": {
+          "summary": "Viên đạn bắn thẳng đứng từ mặt đất với $v(t) = 150 - 9{,}8t$ (m/s). Tìm độ cao tại $t = 3$ s và độ cao lớn nhất.",
+          "keyIdea": "Tìm hàm độ cao $h(t) = \\int v(t)\\,\\mathrm{d}t$ với $h(0) = 0$; độ cao đạt cực đại tại thời điểm vận tốc $v(t) = 0$.",
+          "steps": [
+            "Bước 1: $h(t) = 150t - 4{,}9t^2 + C$; từ $h(0) = 0$ suy ra $h(t) = 150t - 4{,}9t^2$.",
+            "Bước 2: Tính $h(3) = 150\\cdot 3 - 4{,}9\\cdot 9 = 405{,}9$ (m).",
+            "Bước 3: Giải $v(t) = 0 \\Rightarrow t_{\\max} = \\dfrac{150}{9{,}8}$, thay vào $h(t)$ được $h_{\\max} \\approx 1148{,}0$ (m)."
+          ],
+          "conclusion": "a) $405{,}9$ m; b) Độ cao lớn nhất khoảng $1148{,}0$ m."
+        },
+        "answer": "a) $405{,}9\\,\\mathrm{m}$; b) $\\approx 1148{,}0\\,\\mathrm{m}$"
+      },
+      {
+        "id": "t12-nh1-tl-03",
+        "content": "Một quần thể vi khuẩn ban đầu gồm $500$ vi khuẩn, sau đó bắt đầu tăng trưởng. Gọi $P(t)$ là số lượng vi khuẩn của quần thể đó tại thời điểm $t$, trong đó $t$ tính theo ngày ($0 \\le t \\le 10$). Tốc độ tăng trưởng của quần thể vi khuẩn đó cho bởi hàm số $P'(t) = k\\sqrt{t}$, trong đó $k$ là hằng số. Sau $1$ ngày, số lượng vi khuẩn của quần thể đó đã tăng lên thành $600$ vi khuẩn. (Nguồn: R. Larson and B. Edwards, Calculus 10e, Cengage 2014). Số lượng vi khuẩn của quần thể đó sau $7$ ngày là bao nhiêu con?",
+        "solution": "Ta có $P(t) = \\int P'(t)\\,\\mathrm{d}t = \\int k\\sqrt{t}\\,\\mathrm{d}t = \\dfrac{2}{3}k t\\sqrt{t} + C$. Vì ban đầu có $500$ vi khuẩn nên $P(0) = 500 \\Rightarrow C = 500$. Sau $1$ ngày có $600$ vi khuẩn nên $P(1) = \\dfrac{2}{3}k + 500 = 600 \\Rightarrow k = 150$. Suy ra $P(t) = 100t\\sqrt{t} + 500$. Sau $7$ ngày, số lượng vi khuẩn là $P(7) = 100 \\cdot 7\\sqrt{7} + 500 = 700\\sqrt{7} + 500 \\approx 2352$ (con).",
+        "presentation": {
+          "summary": "Quần thể vi khuẩn có $P(0) = 500$, tốc độ tăng trưởng $P'(t) = k\\sqrt{t}$ ($0 \\le t \\le 10$) và $P(1) = 600$. Tính $P(7)$.",
+          "keyIdea": "Lấy nguyên hàm $P(t) = \\int k\\sqrt{t}\\,\\mathrm{d}t$, dùng hai điều kiện $P(0)=500$ và $P(1)=600$ để tìm $C$ và $k$.",
+          "steps": [
+            "Bước 1: $P(t) = \\dfrac{2}{3}kt\\sqrt{t} + C$.",
+            "Bước 2: Từ $P(0) = 500 \\Rightarrow C = 500$; từ $P(1) = 600 \\Rightarrow \\dfrac{2}{3}k = 100 \\Rightarrow k = 150$.",
+            "Bước 3: Tính $P(7) = 100\\cdot 7\\sqrt{7} + 500 = 700\\sqrt{7} + 500 \\approx 2352$."
+          ],
+          "conclusion": "Sau $7$ ngày, số lượng vi khuẩn khoảng $2352$ con."
+        },
+        "answer": "$500 + 700\\sqrt{7} \\approx 2352$ con"
+      },
+      {
+        "id": "t12-nh1-tl-04",
+        "content": "Tại một lễ hội dân gian, tốc độ thay đổi lượng khách tham dự được biểu diễn bằng hàm số $B'(t) = 20t^3 - 300t^2 + 1000t$, trong đó $t$ tính bằng giờ ($0 \\le t \\le 15$), $B'(t)$ tính bằng khách/giờ. (Nguồn: A. Bigalke et al., Mathematik, Grundkurs ma-1, Cornelsen 2016). Sau một giờ, $500$ người đã có mặt tại lễ hội. a) Viết công thức của hàm số $B(t)$ biểu diễn số lượng khách tham dự lễ hội với $0 \\le t \\le 15$. b) Sau $3$ giờ sẽ có bao nhiêu khách tham dự lễ hội? c) Số lượng khách tham dự lễ hội lớn nhất là bao nhiêu? d) Tại thời điểm nào thì tốc độ thay đổi lượng khách tham dự lễ hội là lớn nhất?",
+        "solution": "a) $B(t) = \\int (20t^3 - 300t^2 + 1000t)\\,\\mathrm{d}t = 5t^4 - 100t^3 + 500t^2 + C$. Vì $B(1) = 500 \\Rightarrow 405 + C = 500 \\Rightarrow C = 95$. Vậy $B(t) = 5t^4 - 100t^3 + 500t^2 + 95$ ($0 \\le t \\le 15$). b) $B(3) = 5\\cdot 3^4 - 100\\cdot 3^3 + 500\\cdot 3^2 + 95 = 2300$ (khách). c) $B'(t) = 20t(t-5)(t-10) = 0 \\Leftrightarrow t \\in \\{0; 5; 10\\}$. Ta có $B(0)=95, B(5)=3220, B(10)=95, B(15)=28220$. Vậy lượng khách lớn nhất là $28220$ khách tại $t=15$. d) $B''(t) = 60t^2 - 600t + 1000 = 0 \\Leftrightarrow t = \\dfrac{15 \\pm 5\\sqrt{3}}{3}$. So sánh $B'(0)=0$, $B'\\left(\\dfrac{15-5\\sqrt{3}}{3}\\right) \\approx 962{,}25$, $B'\\left(\\dfrac{15+5\\sqrt{3}}{3}\\right) \\approx -962{,}25$, $B'(15) = 15000$. Vậy tốc độ thay đổi lượng khách lớn nhất tại $t = 15$ giờ.",
+        "presentation": {
+          "summary": "Cho $B'(t) = 20t^3 - 300t^2 + 1000t$ ($0 \\le t \\le 15$) và $B(1) = 500$. Tìm $B(t)$, $B(3)$, $\\max B(t)$ và thời điểm $\\max B'(t)$.",
+          "keyIdea": "Tìm $B(t)$ bằng nguyên hàm kết hợp $B(1)=500$; sau đó áp dụng quy tắc tìm GTLN trên đoạn $[0;15]$ cho $B(t)$ và $B'(t)$.",
+          "steps": [
+            "Bước 1: $B(t) = 5t^4 - 100t^3 + 500t^2 + C$, thay $B(1)=500 \\Rightarrow C=95$.",
+            "Bước 2: Thay $t=3$ được $B(3) = 2300$ khách.",
+            "Bước 3: Giải $B'(t)=0 \\Rightarrow t \\in \\{0;5;10\\}$, so sánh các giá trị biên và cực trị suy ra $\\max_{[0;15]} B(t) = B(15) = 28220$.",
+            "Bước 4: Giải $B''(t)=0$ trên $[0;15]$, so sánh giá trị $B'(t)$ suy ra $\\max_{[0;15]} B'(t) = B'(15) = 15000$ tại $t=15$."
+          ],
+          "conclusion": "a) $B(t)=5t^4-100t^3+500t^2+95$; b) $2300$ khách; c) $28220$ khách; d) Tại $t=15$ giờ."
+        },
+        "answer": "a) $B(t) = 5t^4 - 100t^3 + 500t^2 + 95$; b) $2300$ khách; c) $28220$ khách; d) $t = 15$ giờ"
+      },
+      {
+        "id": "t12-nh1-tl-05",
+        "content": "Trong Vật lí, chu kì bán rã $T_{\\frac{1}{2}}$ của một chất phóng xạ là thời gian để một nửa lượng chất phóng xạ đó phân rã và biến đổi thành chất khác. Giả sử tốc độ phân rã của một chất phóng xạ được cho bởi $N'(t) = -\\lambda N_0 e^{-\\lambda t}$, trong đó $N_0$ là lượng chất phóng xạ ban đầu tại $t = 0$ và $\\lambda \\gt 0$ là hằng số (hằng số phân rã). Tìm chu kì bán rã $T_{\\frac{1}{2}}$.",
+        "solution": "Ta có $N(t) = \\int (-\\lambda N_0 e^{-\\lambda t})\\,\\mathrm{d}t = N_0 e^{-\\lambda t} + C$. Thay $t = 0$ ta được $N(0) = N_0 + C = N_0 \\Rightarrow C = 0$, suy ra $N(t) = N_0 e^{-\\lambda t}$. Khi $t = T_{\\frac{1}{2}}$ thì $N(t) = \\dfrac{N_0}{2} \\Leftrightarrow N_0 e^{-\\lambda T_{\\frac{1}{2}}} = \\dfrac{N_0}{2} \\Leftrightarrow e^{-\\lambda T_{\\frac{1}{2}}} = \\dfrac{1}{2} \\Leftrightarrow \\lambda T_{\\frac{1}{2}} = \\ln 2 \\Leftrightarrow T_{\\frac{1}{2}} = \\dfrac{\\ln 2}{\\lambda}$.",
+        "presentation": {
+          "summary": "Cho tốc độ phân rã $N'(t) = -\\lambda N_0 e^{-\\lambda t}$ với $N(0) = N_0$, $\\lambda \\gt 0$. Tìm chu kì bán rã $T_{\\frac{1}{2}}$.",
+          "keyIdea": "Tìm hàm lượng chất phóng xạ $N(t)$ bằng nguyên hàm với điều kiện $N(0) = N_0$, rồi giải phương trình $N(T_{\\frac{1}{2}}) = \\dfrac{N_0}{2}$.",
+          "steps": [
+            "Bước 1: $N(t) = \\int (-\\lambda N_0 e^{-\\lambda t})\\,\\mathrm{d}t = N_0 e^{-\\lambda t} + C$.",
+            "Bước 2: Từ $N(0) = N_0 \\Rightarrow C = 0$, suy ra $N(t) = N_0 e^{-\\lambda t}$.",
+            "Bước 3: Giải $N_0 e^{-\\lambda T_{\\frac{1}{2}}} = \\dfrac{N_0}{2} \\Leftrightarrow T_{\\frac{1}{2}} = \\dfrac{\\ln 2}{\\lambda}$."
+          ],
+          "conclusion": "Chu kì bán rã là $T_{\\frac{1}{2}} = \\dfrac{\\ln 2}{\\lambda}$."
+        },
+        "answer": "$T_{\\frac{1}{2}} = \\dfrac{\\ln 2}{\\lambda}$"
+      }
+    ],
+    "trac-nghiem": [],
+    "dung-sai": [
+      {
+        "id": "t12-nh1-ds-01",
+        "content": "Biết hàm số $f(x)$ thỏa mãn các điều kiện $f'(x) = 2x + 3$ và đồ thị hàm số $y = f(x)$ đi qua điểm $M(0;1)$. Các mệnh đề sau đúng hay sai?",
+        "solution": "a) Sai. $f'(x) = 2x+3 = 0 \\Leftrightarrow x = -\\dfrac{3}{2}$, hàm số chỉ đồng biến trên $\\left(-\\dfrac{3}{2}; +\\infty\\right)$. b) Đúng. $f'(0)=3$, tiếp tuyến tại $M(0;1)$ là $y=3x+1$. c) Đúng. $f(x) = x^2+3x+C$, $f(0)=1 \\Rightarrow C=1 \\Rightarrow f(2) = 4+6+1=11$. d) Sai. $\\int (x^2+3x+1)\\,\\mathrm{d}x = \\dfrac{1}{3}x^3 + \\dfrac{3}{2}x^2 + x + C$.",
+        "presentation": {
+          "summary": "Cho $f'(x)=2x+3$ và $f(0)=1$. Xét tính đơn điệu, tiếp tuyến tại $M(0;1)$, giá trị $f(2)$ và nguyên hàm của $f(x)$.",
+          "keyIdea": "Xét dấu $f'(x)$ cho ý a), dùng $f'(0)$ cho ý b), lấy nguyên hàm tìm $f(x)$ cho ý c) và d).",
+          "steps": [
+            "Tìm nghiệm $f'(x)=0$ để xét tính đồng biến.",
+            "Viết tiếp tuyến $y=f'(0)(x-0)+1$.",
+            "Tìm $f(x)=x^2+3x+1$, tính $f(2)=11$ và nguyên hàm $\\int f(x)\\,\\mathrm{d}x$."
+          ],
+          "conclusion": "Đáp án: a) Sai, b) Đúng, c) Đúng, d) Sai."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "Hàm số $f(x)$ đồng biến trên khoảng $(-\\infty; +\\infty)$.",
+            "answer": false
+          },
+          {
+            "key": "b",
+            "content": "Phương trình tiếp tuyến của đồ thị hàm số $f(x)$ tại điểm $M$ là $y = 3x + 1$.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "content": "Giá trị $f(2)$ bằng $11$.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "content": "$\\int f(x)\\,\\mathrm{d}x = \\dfrac{1}{3}x^3 + \\dfrac{3}{2}x^2 - x + C$.",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "id": "t12-nh1-ds-02",
+        "content": "(THPT Lý Thường Kiệt - Hà Nội 2025) Xét các mệnh đề sau:",
+        "solution": "a) Đúng. $\\int (x^{\\frac{2}{3}}+x-2)\\,\\mathrm{d}x = \\dfrac{3}{5}\\sqrt[3]{x^5}+\\dfrac{1}{2}x^2-2x+C$. Đạo hàm của $\\frac35\\sqrt[3]{x^5}$ bằng $|x|^{2/3}$ kể cả tại $x=0$ (dùng định nghĩa đạo hàm tại 0). b) Sai trên mỗi khoảng $x\\neq0$. Thiếu dấu trừ: $-\\dfrac{1}{2023^2 x^{2023}} + C$. c) Sai. Kết quả đúng là $\\dfrac{1}{6}(2x-2024)^3 + C$. d) Sai. Kết quả đúng là $\\dfrac{1}{20}x^5 + x^4 + C$.",
+        "presentation": {
+          "summary": "Kiểm tra 4 công thức nguyên hàm cơ bản của hàm lũy thừa và đa thức.",
+          "keyIdea": "Áp dụng công thức $\\int x^\\alpha\\,\\mathrm{d}x = \\dfrac{x^{\\alpha+1}}{\\alpha+1}+C$ ($\\alpha \\neq -1$) để đối chiếu từng ý.",
+          "steps": [
+            "Đổi $\\sqrt[3]{x^2} = x^{2/3}$ và kiểm tra ý a).",
+            "Đổi $x^{-2024}$ để kiểm tra dấu ý b).",
+            "Dùng nguyên hàm hàm hợp bậc nhất cho ý c) và nguyên hàm $4x^3$ cho ý d)."
+          ],
+          "conclusion": "Đáp án: a) Đúng, b) Sai, c) Sai, d) Sai."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "$\\int (\\sqrt[3]{x^2} + x - 2)\\,\\mathrm{d}x = \\dfrac{3}{5}\\sqrt[3]{x^5} + \\dfrac{1}{2}x^2 - 2x + C$.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "content": "$\\int \\dfrac{1}{2023x^{2024}}\\,\\mathrm{d}x = \\dfrac{1}{2023^2 \\cdot x^{2023}} + C$.",
+            "answer": false
+          },
+          {
+            "key": "c",
+            "content": "$\\int (2x - 2024)^2\\,\\mathrm{d}x = x - 1012 + C$.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "content": "$\\int \\left(\\dfrac{1}{4}x^4 + 4x^3\\right)\\,\\mathrm{d}x = \\dfrac{1}{20}x^5 + \\dfrac{4}{3}x^4 + C$.",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "id": "t12-nh1-ds-03",
+        "content": "(THPT Trực Ninh - Nam Định 2025) Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = 8x^3 + \\sin x, \\forall x \\in \\mathbb{R}$. Biết $f(0) = 3$.",
+        "solution": "a) Đúng theo định nghĩa. b) Đúng. $f(x) = 2x^4 - \\cos x + C$, $f(0)=3 \\Rightarrow -1+C=3 \\Rightarrow C=4 \\Rightarrow f(x) = 2x^4 - \\cos x + 4$. Suy ra $F(x) = \\dfrac{2}{5}x^5 - \\sin x + 4x + C_1$, $F(0)=2 \\Rightarrow C_1=2$, nên $F(1) = \\dfrac{2}{5} - \\sin 1 + 4 + 2 = \\dfrac{32}{5} - \\sin 1$. c) Sai vì $C=4$. d) Sai vì hệ số của $x$ là $4$.",
+        "presentation": {
+          "summary": "Cho $f'(x) = 8x^3 + \\sin x$ và $f(0)=3$. Tìm $f(x)$ và nguyên hàm $F(x)$ thỏa $F(0)=2$.",
+          "keyIdea": "Chú ý $\\cos 0 = 1$ khi xác định hằng số $C$ của $f(x)$.",
+          "steps": [
+            "Tìm $f(x) = 2x^4 - \\cos x + 4$.",
+            "Tìm $F(x) = \\dfrac{2}{5}x^5 - \\sin x + 4x + 2$ và tính $F(1)$.",
+            "Đối chiếu các mệnh đề a, b, c, d."
+          ],
+          "conclusion": "Đáp án: a) Đúng, b) Đúng, c) Sai, d) Sai."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "Hàm số $y = f(x)$ là một nguyên hàm của hàm số $f'(x)$.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "content": "Biết $F(x)$ là nguyên hàm của $f(x)$ thoả $F(0) = 2$. Khi đó $F(1) = \\dfrac{32}{5} - \\sin 1$.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "content": "$f(x) = 2x^4 - \\cos x + 3$.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "content": "$\\int f(x)\\,\\mathrm{d}x = \\dfrac{2}{5}x^5 - \\sin x + 3x + C$, với $C$ là hằng số.",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "id": "t12-nh1-ds-05",
+        "content": "(THPT Nguyễn Gia Thiều - Hà Nội 2025) Gọi hàm số $F(x) = \\dfrac{2x^2 - 1}{x}$ là một nguyên hàm của hàm số $f(x)$, với $x \\neq 0$.",
+        "solution": "a) Sai. $f(x) = F'(x) = \\left(2x - \\dfrac{1}{x}\\right)' = 2 + \\dfrac{1}{x^2}$. b) Đúng theo định nghĩa nguyên hàm trên từng khoảng $(-\\infty;0)$ hoặc $(0;+\\infty)$. c) Sai vì $\\int f(x)\\,\\mathrm{d}x = F(x) + C$. d) Đúng trên từng khoảng không chứa 0. $\\int \\left(2x - \\dfrac{1}{x}\\right)\\,\\mathrm{d}x = x^2 - \\ln|x| + C$.",
+        "presentation": {
+          "summary": "Cho $F(x) = \\dfrac{2x^2-1}{x}$ ($x\\neq0$) là nguyên hàm của $f(x)$. Xét công thức của $f(x)$ và $\\int F(x)\\,\\mathrm{d}x$.",
+          "keyIdea": "Viết $F(x) = 2x - \\dfrac{1}{x}$, sau đó tính đạo hàm $F'(x)=f(x)$ và nguyên hàm $\\int F(x)\\,\\mathrm{d}x$.",
+          "steps": [
+            "Tính $f(x) = F'(x) = 2 + \\dfrac{1}{x^2}$.",
+            "Đối chiếu định nghĩa nguyên hàm cho ý b), c).",
+            "Tính $\\int (2x - \\frac{1}{x})\\,\\mathrm{d}x = x^2 - \\ln|x| + C$."
+          ],
+          "conclusion": "Đáp án: a) Sai, b) Đúng, c) Sai, d) Đúng."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "$f(x) = 2 - \\dfrac{1}{x^2}$.",
+            "answer": false
+          },
+          {
+            "key": "b",
+            "content": "$\\int f(x)\\,\\mathrm{d}x = \\dfrac{2x^2 - 1}{x} + C$.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "content": "$\\int F(x)\\,\\mathrm{d}x = f(x) + C$.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "content": "$\\int F(x)\\,\\mathrm{d}x = x^2 - \\ln|x| + C$.",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "id": "t12-nh1-ds-06",
+        "content": "(Chuyên Lê Quý Đôn - Đà Nẵng 2025) Một người đang điều khiển xe máy với vận tốc là $36$ km/h thì phát hiện đèn tín hiệu giao thông chuyển đỏ cách vị trí xe $80$ m. Ba giây sau đó, xe máy bắt đầu giảm tốc với vận tốc được cho bởi $v_1(t) = at + b$ (m/s), ($a, b \\in \\mathbb{R}, a \\lt 0$), trong đó $t$ là thời gian (tính bằng giây) kể từ khi xe bắt đầu giảm tốc. Khi xe máy đến vị trí đèn tín hiệu, đèn vẫn còn đỏ và xe dừng hẳn. Sau khi đèn chuyển xanh, xe tiếp tục di chuyển với vận tốc được cho bởi $v_2(t) = mt^2 + nt$ (m/s), ($m, n \\in \\mathbb{R}, m \\lt 0$), trong đó $t$ là thời gian (tính bằng giây) kể từ lúc đèn bắt đầu chuyển xanh. Cuối cùng, xe máy dừng lại tại một quán ăn trên đường. Biết rằng thời gian xe máy đi từ vị trí đèn tín hiệu đến quán ăn là $30$ giây và vận tốc lớn nhất trên đoạn đường này là $54$ km/h.",
+        "solution": "Đổi $36$ km/h $= 10$ m/s; $54$ km/h $= 15$ m/s. a) Sai. Trong $3$ giây đầu xe đi được $30$ m nên quãng đường giảm tốc là $80 - 30 = 50$ m. b) Đúng. $v_1(0) = b = 10$. c) Đúng. $s_1(t) = \\dfrac{at^2}{2} + 10t$, xe dừng khi $t = -\\dfrac{10}{a}$, từ $s_1(-10/a) = 50 \\Rightarrow a = -1 \\Rightarrow t = 10$ s. d) Sai. $v_2(30)=0 \\Rightarrow n = -30m$; $\\max v_2 = v_2(15) = 15 \\Rightarrow m = -\\dfrac{1}{15}, n = 2$. Suy ra $s_2(t) = -\\dfrac{t^3}{45} + t^2 \\Rightarrow s_2(30) = 300$ m.",
+        "presentation": {
+          "summary": "Xe máy chuyển động qua 3 giai đoạn: đều ($10$ m/s trong $3$ s), giảm tốc bậc nhất dừng ở đèn đỏ (tổng $80$ m), rồi tăng-giảm bậc hai trong $30$ s với $v_{\\max}=15$ m/s đến quán ăn.",
+          "keyIdea": "Đổi đơn vị sang m/s, lập hàm quãng đường $s(t) = \\int v(t)\\,\\mathrm{d}t$ cho từng giai đoạn và dùng điều kiện dừng để tìm hệ số.",
+          "steps": [
+            "Giai đoạn 1: $3$ s đi được $30$ m, còn $50$ m cho giai đoạn giảm tốc.",
+            "Giai đoạn 2: $b=10$, giải $s_1(-10/a)=50 \\Rightarrow a=-1, t=10$ s.",
+            "Giai đoạn 3: từ $v_2(30)=0$ và $v_2(15)=15$ tìm $m=-\\frac{1}{15}, n=2$, tính $s_2(30)=300$ m."
+          ],
+          "conclusion": "Đáp án: a) Sai, b) Đúng, c) Đúng, d) Sai."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "Quãng đường xe máy đi được từ lúc bắt đầu giảm tốc lần thứ nhất đến khi dừng hẳn tại vị trí đèn tín hiệu là $80$ m.",
+            "answer": false
+          },
+          {
+            "key": "b",
+            "content": "Giá trị của hệ số $b$ là $10$.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "content": "Xe máy dừng hẳn tại vị trí đèn tín hiệu sau $10$ giây kể từ khi bắt đầu giảm tốc lần thứ nhất.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "content": "Khoảng cách từ vị trí đèn tín hiệu đến vị trí quán ăn là $200$ m.",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "id": "t12-nh1-ds-07",
+        "content": "(Sở Yên Bái 2025) Một khinh khí cầu bay với độ cao (so với mặt nước biển) tại thời điểm $t$ là $h(t)$, trong đó $t$ tính bằng phút, $h(t)$ tính bằng mét. Tốc độ bay của khinh khí cầu được cho bởi hàm số $v(t) = -0{,}12t^2 + 1{,}2t$ với $v(t)$ tính bằng mét/phút. Tại thời điểm xuất phát ($t = 0$) khinh khí cầu ở độ cao $520$ m.",
+        "solution": "a) Sai. $h(t) = \\int (-0{,}12t^2+1{,}2t)\\,\\mathrm{d}t = -0{,}04t^3+0{,}6t^2+C$, $h(0)=520 \\Rightarrow C=520$. b) Đúng. $h(3) = 524{,}32$ m. c) Đúng. Xét vận tốc theo phương thẳng đứng có dấu: $h'(t)=0{,}12t(10-t)$ dương trước 10 phút và âm sau đó. $h'(t)=0 \\Leftrightarrow t=0$ hoặc $t=10$; độ cao cực đại $h(10) = 540$ m. d) Đúng. $h(t)=520 \\Leftrightarrow -0{,}04t^3+0{,}6t^2=0 \\Leftrightarrow t=0$ hoặc $t=15$.",
+        "presentation": {
+          "summary": "Khinh khí cầu có $v(t) = -0{,}12t^2+1{,}2t$ (m/phút) và $h(0)=520$ m. Xét hàm $h(t)$, $h(3)$, độ cao tối đa và thời điểm quay lại $520$ m.",
+          "keyIdea": "Tính $h(t) = \\int v(t)\\,\\mathrm{d}t$ với $h(0)=520$, sau đó khảo sát cực trị và giải phương trình $h(t)=520$.",
+          "steps": [
+            "Tìm $h(t) = -0{,}04t^3 + 0{,}6t^2 + 520$.",
+            "Tính $h(3) = 524{,}32$ m.",
+            "Tìm cực đại tại $t=10 \\Rightarrow h(10)=540$ m và giải $h(t)=520 \\Rightarrow t=15$ phút."
+          ],
+          "conclusion": "Đáp án: a) Sai, b) Đúng, c) Đúng, d) Đúng."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "$h(t) = -0{,}04t^3 + 0{,}6t^2$ ($0 \\le t \\le 29$).",
+            "answer": false
+          },
+          {
+            "key": "b",
+            "content": "Tại thời điểm $t = 3$ phút độ cao của khinh khí cầu là $524{,}32$ m.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "content": "Độ cao tối đa của khinh khí cầu bay là $540$ m.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "content": "Sau $15$ phút từ khi xuất phát thì khinh khí cầu trở lại độ cao khi bắt đầu xuất phát.",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "id": "t12-nh1-ds-08",
+        "content": "(Sở Vĩnh Phúc 2025) Một vật đang ở nhiệt độ $100^\\circ\\text{C}$ thì được đặt vào môi trường $X$ có nhiệt độ $35^\\circ\\text{C}$. Kể từ đó, nhiệt độ của vật giảm theo tốc độ $T'(t) = -130\\cdot e^{-2t}$ ($^\\circ\\text{C}$/phút), trong đó $T(t)$ là nhiệt độ tính theo $^\\circ\\text{C}$ tại thời điểm $t$ phút kể từ khi được đặt trong môi trường $X$. Khi đó:",
+        "solution": "a) Sai. $T(2)=100+\\int_0^2 T'(t)\\,\\mathrm{d}t=35+65e^{-4}$. b) Đúng. Vì $T'(t)=-130e^{-2t}\\lt 0$, độ lớn tốc độ giảm nhiệt độ là $-T'(t)=130e^{-2t}$; đạo hàm của đại lượng này bằng $-260e^{-2t}\\lt 0$, nên nó giảm dần. $T''(t)\\gt 0$ chỉ cho biết $T'(t)$ tăng về 0, không phải độ lớn tốc độ giảm tăng. c) Sai. Công thức tích phân có cận cố định không thỏa $T(0)=100$. d) Đúng. $T(t)=65e^{-2t}+C$; $T(0)=100\\Rightarrow C=35$.",
+        "presentation": {
+          "summary": "Vật có $T(0)=100^\\circ\\text{C}$ và $T'(t)=-130e^{-2t}$. Xét công thức $T(t)$ và tính đơn điệu của tốc độ giảm nhiệt độ.",
+          "keyIdea": "Phân biệt đạo hàm có dấu $T'(t)$ với tốc độ giảm dương $-T'(t)$. Dùng $T(0)=100$ để lập hàm nhiệt độ.",
+          "steps": [
+            "Tìm $T(t)=65e^{-2t}+35$.",
+            "Vì $T'(t)\\lt 0$, tốc độ giảm là $130e^{-2t}$; đạo hàm $-260e^{-2t}\\lt 0$.",
+            "Ý a và c thiếu điều kiện đầu; ý d đúng."
+          ],
+          "conclusion": "a) Sai; b) Đúng (độ lớn tốc độ giảm); c) Sai; d) Đúng. Đáp án nguồn b) Sai không được sử dụng."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "Nhiệt độ của vật tại thời điểm $t = 2$ phút là $T(t) = \\int_0^2 T'(t)\\,\\mathrm{d}t$.",
+            "answer": false
+          },
+          {
+            "key": "b",
+            "content": "Tốc độ giảm nhiệt độ của vật giảm dần theo thời gian.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "content": "$T(t) = \\int_0^2 T'(t)\\,\\mathrm{d}t$ với $T(0) = 100$.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "content": "$T(t) = 65\\cdot e^{-2t} + 35$.",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "id": "t12-nh1-ds-09",
+        "content": "(Sở Bình Phước 2025) Chủ một trung tâm thương mại muốn cho thuê một số gian hàng như nhau. Người đó muốn tăng giá cho thuê của mỗi gian hàng thêm $x$ (triệu đồng) ($x \\ge 0$). Tốc độ thay đổi doanh thu từ các gian hàng đó được biểu diễn bởi hàm số $T'(x) = -20x + 300$, trong đó $T'(x)$ tính bằng triệu đồng. Biết rằng nếu người đó tăng giá thuê cho mỗi gian hàng thêm $10$ triệu đồng thì doanh thu là $12$ tỷ đồng.",
+        "solution": "a) Đúng. $T(x) = -10x^2 + 300x + C$; $T(10) = 12000 \\Rightarrow C = 10000$. b) Sai. $T(12) = 12160$ triệu đồng. c) Đúng, d) Đúng. Đỉnh parabol tại $x = 15$, $T(15) = 12250$ triệu đồng ($12$ tỷ $250$ triệu đồng).",
+        "presentation": {
+          "summary": "Cho tốc độ thay đổi doanh thu $T'(x) = -20x + 300$ (triệu đồng) và $T(10) = 12000$ triệu đồng. Tìm $T(x)$, $T(12)$ và doanh thu cực đại.",
+          "keyIdea": "Lấy nguyên hàm tìm $T(x)$ với điều kiện $T(10)=12000$, rồi tìm cực đại của hàm bậc hai trên $[0;+\\infty)$.",
+          "steps": [
+            "Đặt biến $x \\ge 0$ là mức tăng giá; tính $T(x) = -10x^2 + 300x + 10000$.",
+            "Tính $T(12) = 12160$ triệu đồng.",
+            "Giải $T'(x)=0 \\Rightarrow x=15$, được $\\max T(x) = T(15) = 12250$ triệu đồng."
+          ],
+          "conclusion": "Đáp án: a) Đúng, b) Sai, c) Đúng, d) Đúng."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "Doanh thu của tất cả gian hàng được biểu diễn bởi hàm số $T(x) = -10x^2 + 300x + 10000$.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "content": "Doanh thu của tất cả gian hàng khi người đó tăng giá thêm $12$ triệu đồng là $12$ tỷ $250$ triệu đồng.",
+            "answer": false
+          },
+          {
+            "key": "c",
+            "content": "Doanh thu cao nhất của tất cả gian hàng mà người đó có thể thu về là $12$ tỷ $250$ triệu đồng.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "content": "Để doanh thu cao nhất của tất cả gian hàng thì mỗi gian hàng đã tăng giá cho thuê thêm $15$ triệu đồng.",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "id": "t12-nh1-ds-10",
+        "content": "(Sở Lai Châu 2025) Tại một khu di tích vào ngày lễ hội hằng năm, tốc độ thay đổi lượng khách tham quan được biểu diễn bằng hàm số $Q'(t) = 4t^3 - 72t^2 + 288t$, trong đó $t$ tính bằng giờ ($0 \\le t \\le 13$), $Q'(t)$ tính bằng khách/giờ. Tại thời điểm $t = 2$ giờ đã có $500$ người có mặt.",
+        "solution": "a) Sai. $Q(t) = t^4 - 24t^3 + 144t^2 + C$, $Q(2)=500 \\Rightarrow 400+C=500 \\Rightarrow C=100$. b) Đúng. $Q(5)=1325$. c) Sai. $Q'(t)=0 \\Leftrightarrow t \\in \\{0;6;12\\}$; $Q(0)=100, Q(6)=1396, Q(12)=100, Q(13)=269$. Vậy lớn nhất là $1396$ người. d) Sai. Đạt lớn nhất tại $t=6$ giờ.",
+        "presentation": {
+          "summary": "Cho $Q'(t) = 4t^3 - 72t^2 + 288t$ ($0 \\le t \\le 13$) và $Q(2) = 500$. Tìm $Q(t)$, $Q(5)$ và GTLN của $Q(t)$.",
+          "keyIdea": "Tìm $Q(t)$ bằng nguyên hàm + điều kiện $Q(2)=500$, rồi tìm GTLN trên $[0;13]$.",
+          "steps": [
+            "Tìm $Q(t) = t^4 - 24t^3 + 144t^2 + 100$.",
+            "Tính $Q(5) = 1325$.",
+            "Giải $Q'(t)=0 \\Rightarrow t \\in \\{0;6;12\\}$, so sánh được $\\max Q(t) = Q(6) = 1396$."
+          ],
+          "conclusion": "Đáp án: a) Sai, b) Đúng, c) Sai, d) Sai."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "Lượng khách tham quan được biểu diễn bởi hàm số $Q(t) = t^4 - 24t^3 + 144t^2$.",
+            "answer": false
+          },
+          {
+            "key": "b",
+            "content": "Tại thời điểm $t = 5$ giờ, lượng khách tham quan là $1325$ người.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "content": "Lượng khách tham quan lớn nhất là $1296$ người.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "content": "Tại thời điểm $t = 13$ giờ, lượng khách tham quan là lớn nhất.",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "id": "t12-nh1-ds-11",
+        "content": "(Liên trường Quảng Nam 2025) Một tên lửa phóng thẳng đứng từ mặt đất với vận tốc ban đầu $v_0 = 50$ m/s. Gia tốc của tên lửa (do lực đẩy và trọng lực) phụ thuộc vào thời gian theo công thức $a(t) = 10 - 2t$ (m/s$^2$). Sau thời gian $10$ s, tên lửa hết nhiên liệu và tiếp tục bay với gia tốc $a = -9{,}8$ m/s$^2$.",
+        "solution": "Giai đoạn 1 ($0 \\le t \\le 10$): $v(t) = -t^2 + 10t + 50 \\Rightarrow v(10) = 50$ m/s; $h(t) = -\\dfrac{t^3}{3} + 5t^2 + 50t \\Rightarrow h(10) = \\dfrac{2000}{3} \\approx 666{,}7$ m. Giai đoạn 2 ($t \\ge 10$): $v(t) = -9{,}8(t-10) + 50 = 0 \\Leftrightarrow t = \\dfrac{740}{49} \\approx 15{,}1 \\approx 15$ s. Độ cao lớn nhất $h\\left(\\dfrac{740}{49}\\right) = \\dfrac{2000}{3} + \\dfrac{50^2}{2\\cdot 9{,}8} \\approx 794$ m. Vậy a) Đúng, b) Đúng, c) Sai, d) Sai.",
+        "presentation": {
+          "summary": "Tên lửa phóng từ mặt đất với $v_0=50$ m/s, gia tốc $a(t)=10-2t$ trong $10$ s đầu, sau đó $a=-9{,}8$ m/s$^2$. Tìm $v(10)$, $h(10)$, thời điểm và giá trị $h_{\\max}$.",
+          "keyIdea": "Tính liên tiếp $v(t)=\\int a(t)\\,\\mathrm{d}t$ và $h(t)=\\int v(t)\\,\\mathrm{d}t$ cho 2 giai đoạn, nối liên tục tại $t=10$.",
+          "steps": [
+            "Giai đoạn $0 \\le t \\le 10$: $v(10)=50$ m/s, $h(10)=\\dfrac{2000}{3} \\approx 666{,}7$ m.",
+            "Giai đoạn $t \\ge 10$: giải $v(t)=0 \\Rightarrow t = \\dfrac{740}{49} \\approx 15$ s.",
+            "Tính $h_{\\max} \\approx 794$ m."
+          ],
+          "conclusion": "Đáp án: a) Đúng, b) Đúng, c) Sai, d) Sai."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "Tên lửa đạt độ cao lớn nhất tại thời điểm $t = 15$ s (làm tròn kết quả đến hàng đơn vị).",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "content": "Vận tốc của tên lửa đạt được tại thời điểm $t = 10$ s là $50$ m/s.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "content": "Độ cao của tên lửa đạt được tại thời điểm $t = 10$ s là $660$ m.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "content": "Độ cao lớn nhất tên lửa đạt được (làm tròn kết quả đến hàng đơn vị) là $766$ m.",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "id": "t12-nh1-ds-12",
+        "content": "(Sở Đà Nẵng 2025) Một bể chứa dầu ban đầu có $50\\,000$ lít dầu. Gọi $V(t)$ là thể tích dầu (lít) trong bể tại thời điểm $t$, trong đó $t$ tính theo giờ ($0 \\le t \\le 24$). Trong quá trình bơm dầu vào bể, thể tích dầu tăng theo tốc độ được biểu diễn bởi hàm số $V'(t) = k\\sqrt{t}$, với $k$ là hằng số dương. Sau $4$ giờ bơm liên tục, thể tích dầu trong bể đạt $58\\,000$ lít.",
+        "solution": "a) Đúng theo định nghĩa vì $V'=k\\sqrt t$. b) Đúng do lấy nguyên hàm của $k\\sqrt t$. c) Sai. $V(0)=50000 \\Rightarrow C=50000$; $V(4)=58000 \\Rightarrow \\dfrac{16k}{3}=8000 \\Rightarrow k=1500 \\Rightarrow V(t)=1000t\\sqrt{t}+50000$. Do đó $V(16)=114000$ lít. d) Sai. $V_1(t) = 1000t\\sqrt{t} + 50000 - 500t \\Rightarrow V_1(9) = 72500$ lít.",
+        "presentation": {
+          "summary": "Bể dầu có $V(0)=50000$ lít, $V'(t)=k\\sqrt{t}$ và $V(4)=58000$ lít. Tính $V(16)$ và thể tích tại $t=9$ nếu rò rỉ $500$ lít/giờ.",
+          "keyIdea": "Tìm $V(t)$ từ nguyên hàm và điều kiện ban đầu, sau đó trừ thêm lượng rò rỉ $500t$ cho ý d).",
+          "steps": [
+            "Tìm $V(t) = \\dfrac{2k}{3}t\\sqrt{t} + C$.",
+            "Giải hệ $V(0)=50000, V(4)=58000 \\Rightarrow k=1500, C=50000$.",
+            "Tính $V(16)=114000$ và $V_1(9)=72500$."
+          ],
+          "conclusion": "Đáp án: a) Đúng, b) Đúng, c) Sai, d) Sai."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "Hàm số $V(t)$ là một nguyên hàm của hàm số $f(t) = k\\sqrt{t}$.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "content": "$V(t) = \\dfrac{2k}{3}t\\sqrt{t} + C$, với $0 \\le t \\le 24$ và $k, C$ là các hằng số.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "content": "Sau $16$ giờ bơm liên tục, thể tích dầu trong bể đạt được là $148\\,000$ lít.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "content": "Trong quá trình bơm dầu, nếu sau mỗi giờ lượng dầu bị rò rỉ đều đặn với tốc độ $500$ lít/giờ, thì tại thời điểm $t$ bằng $9$ giờ, thể tích dầu trong bể là $72\\,000$ lít.",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "id": "t12-nh1-ds-13",
+        "content": "(Sở Sơn La 2025) Sữa chua được tạo từ sữa nhờ vi khuẩn lên men lactic; công đoạn lên men quyết định chất lượng. Số lượng vi khuẩn lactic trong bồn lên men tại thời điểm $t$ (giờ) được kí hiệu là $N(t)$. Ban đầu ($t = 0$ giờ), số lượng vi khuẩn $N(0) = 10$ (tỷ tế bào). Do sự thay đổi về nguồn dinh dưỡng (đường lactose giảm), độ pH (axit lactic tăng), tốc độ thay đổi số lượng vi khuẩn $N'(t)$ được mô hình hóa bởi công thức $N'(t) = 10\\cdot 2^{2t}$ (tỷ tế bào/giờ) với $0 \\le t \\le 5$. Quá trình lên men kết thúc sau $5$ giờ.",
+        "solution": "a) Đúng. $N(t) = \\dfrac{5}{\\ln 2}2^{2t} + C$; $N(0)=10 \\Rightarrow C = 10 - \\dfrac{5}{\\ln 2} \\Rightarrow N(t) = \\dfrac{5}{\\ln 2}(2^{2t}-1)+10$. b) Sai. $N(1) \\approx 31{,}64$. c) Đúng. $N(3) - N(0) = \\dfrac{5}{\\ln 2}(64-1) \\approx 454{,}4$. d) Đúng. $N(5) \\approx 7389{,}4 \\gt 7389$.",
+        "presentation": {
+          "summary": "Cho $N(0)=10$ tỷ và $N'(t)=10\\cdot 2^{2t}$ ($0 \\le t \\le 5$). Tìm $N(t)$, $N(1)$, $N(3)-N(0)$ và $N(5)$.",
+          "keyIdea": "Dùng công thức $\\int 2^{2t}\\,\\mathrm{d}t = \\dfrac{2^{2t}}{2\\ln 2}+C$ kết hợp $N(0)=10$.",
+          "steps": [
+            "Tìm $N(t) = \\dfrac{5}{\\ln 2}(2^{2t}-1)+10$.",
+            "Tính $N(1) \\approx 31{,}64$, $N(3)-N(0) \\approx 454{,}4$, $N(5) \\approx 7389{,}4$."
+          ],
+          "conclusion": "Đáp án: a) Đúng, b) Sai, c) Đúng, d) Đúng."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "Số lượng tế bào vi khuẩn lactic tại thời điểm $t$ được xác định bởi công thức $N(t) = \\dfrac{5}{\\ln 2}(2^{2t} - 1) + 10$.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "content": "Sau $1$ h lên men, số lượng vi khuẩn là $31{,}7$ tỷ tế bào.",
+            "answer": false
+          },
+          {
+            "key": "c",
+            "content": "So với lúc ban đầu ($t = 0$) số lượng vi khuẩn (làm tròn đến hàng phần mười) đã tăng thêm $454{,}4$ tỷ tế bào tại thời điểm $t = 3$.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "content": "Tại thời điểm kết thúc quá trình lên men, lượng vi khuẩn trong bồn lên men lớn hơn $7389$ tỷ tế bào.",
+            "answer": true
+          }
+        ]
+      },
+      {
+        "id": "t12-nh1-ds-14",
+        "content": "(Sở Vũng Tàu 2025) Vi nhựa là các hạt nhựa rất nhỏ có thể đi vào cơ thể qua nhiều con đường. Giả sử kể từ thời điểm người đó tròn $20$ tuổi, tốc độ xâm nhập của vi nhựa vào cơ thể được mô hình hóa bởi hàm số $m(t) = 2t + 4\\sqrt{t} + 100$ ($0 \\le t \\le 30$, đơn vị: microgram/năm), trong đó $t$ là số năm kể từ khi người đó tròn $20$ tuổi. Gọi $M(t)$ (microgram) là tổng lượng vi nhựa đã tích lũy tại thời điểm $t$ năm sau $20$ tuổi. Biết $M'(t) = m(t)$ và tại thời điểm tròn $20$ tuổi cơ thể đã tích lũy sẵn $800$ microgram vi nhựa.",
+        "solution": "a) Đúng. b) Sai. $M(t) = t^2 + \\dfrac{8}{3}t\\sqrt{t} + 100t + 800$. c) Sai. Tròn $30$ tuổi ứng với $t=10$: $M(10) \\approx 1984$ microgram. d) Sai. $M(10)-M(4)\\approx 746{,}994\\approx 747$ microgram.",
+        "presentation": {
+          "summary": "Cho $M'(t)=2t+4\\sqrt{t}+100$ ($0 \\le t \\le 30$, t tính từ tuổi 20) và $M(0)=800$. Xét $M(t)$, $M(10)$ và $M(10)-M(4)$.",
+          "keyIdea": "Tính nguyên hàm $M(t) = t^2 + \\dfrac{8}{3}t\\sqrt{t} + 100t + 800$, chú ý mốc $t=0$ là $20$ tuổi.",
+          "steps": [
+            "Tìm $M(t) = t^2 + \\dfrac{8}{3}\\sqrt{t^3} + 100t + 800$.",
+            "Tính $M(10) \\approx 1984$ và $M(10)-M(4) \\approx 747$."
+          ],
+          "conclusion": "Đáp án: a) Đúng, b) Sai, c) Sai, d) Sai."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "$M(0) = 800$ microgram.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "content": "$M(t) = t^2 + \\dfrac{4}{3}\\sqrt{t^3} + 100t + 800$ với $0 \\le t \\le 30$.",
+            "answer": false
+          },
+          {
+            "key": "c",
+            "content": "Tại thời điểm người đó tròn $30$ tuổi tổng lượng vi nhựa tích lũy khoảng $1184$ microgram (làm tròn kết quả đến hàng đơn vị).",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "content": "Lượng vi nhựa tích lũy trong cơ thể người trong khoảng thời gian từ khi người đó tròn $24$ tuổi đến khi tròn $30$ tuổi là $750$ microgram (làm tròn kết quả đến hàng đơn vị).",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "id": "t12-nh1-ds-15",
+        "content": "(Mã 0102 - BGD 2025) Trong nuôi trồng thủy sản, nghiên cứu kiểm soát thuốc tồn dư trong nước sau một lần sử dụng. Nồng độ thuốc $y(t)$ (mg/lít) tồn dư trong nước tại thời điểm $t$ ngày ($t \\ge 0$) thỏa mãn $y(t) \\gt 0$ và $y'(t) = k\\cdot y(t)$ ($k \\neq 0$). Biết $y(6) = 2$ mg/lít; $y(12) = 1$ mg/lít và $y(t) = e^{g(t)}$.",
+        "solution": "a) Đúng. $\\dfrac{y'(t)}{y(t)} = k \\Rightarrow \\ln y(t) = kt + C \\Rightarrow g(t) = kt + C$. b) Đúng. Từ $g(6)=\\ln 2$ và $g(12)=0$ suy ra $k = -\\dfrac{\\ln 2}{6}$. c) Sai. $C = 2\\ln 2$. d) Sai. $y(20) = e^{-\\frac{20}{6}\\ln 2 + 2\\ln 2} = 2^{-4/3} \\approx 0{,}3968 \\lt 0{,}4$.",
+        "presentation": {
+          "summary": "Cho $t\\ge0$, $y(t)\\gt0$, $k\\neq0$, $y'(t)=ky(t)$, $y(t)=e^{g(t)}$, $y(6)=2$, $y(12)=1$. Xác định $g(t)$, $k$, $C$ và $y(20)$.",
+          "keyIdea": "Lấy nguyên hàm hai vế của $\\dfrac{y'(t)}{y(t)}=k$ để suy ra $g(t)=kt+C$, rồi giải hệ 2 ẩn $k, C$.",
+          "steps": [
+            "Từ $y'=ky \\Rightarrow g(t)=kt+C$.",
+            "Giải hệ $6k+C=\\ln 2, 12k+C=0 \\Rightarrow k=-\\dfrac{\\ln 2}{6}, C=2\\ln 2$.",
+            "Tính $y(20) = 2^{-4/3} \\approx 0{,}3968 \\lt 0{,}4$."
+          ],
+          "conclusion": "Đáp án: a) Đúng, b) Đúng, c) Sai, d) Sai."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "$g(t) = kt + C$ ($t \\ge 0$) với $C$ là một hằng số xác định.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "content": "$k = -\\dfrac{\\ln 2}{6}$.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "content": "$C = 3\\ln 2$.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "content": "Nồng độ thuốc tồn dư trong nước tại thời điểm $t = 20$ (ngày) kể từ lúc sử dụng thuốc lớn hơn $0{,}4$ mg/lít.",
+            "answer": false
+          }
+        ]
+      },
+      {
+        "id": "t12-nh1-ds-16",
+        "content": "Một chiếc xe đang chuyển động đều với tốc độ $v_0 = 15$ m/s thì gặp chướng ngại vật rồi phanh gấp với gia tốc không đổi là $a = -3$ m/s$^2$. Kí hiệu $v(t)$ là tốc độ của xe, $a(t)$ là gia tốc xe, $s(t)$ là quãng đường xe đi được cho đến thời điểm $t$ giây kể từ lúc phanh xe.",
+        "solution": "a) Sai vì $v(t) = \\int a(t)\\,\\mathrm{d}t$. b) Đúng trong thời gian phanh $0\\le t\\le5$. $a(t) = v'(t) = s''(t)$. c) Sai. $v(t) = -3t + 15 = 0 \\Leftrightarrow t = 5$ giây. d) Đúng. $s(t) = -\\dfrac{3}{2}t^2 + 15t \\Rightarrow s(5) = 37{,}5 \\in (35; 40)$.",
+        "presentation": {
+          "summary": "Xe đang đi $15$ m/s thì phanh với gia tốc $a=-3$ m/s$^2$. Xét quan hệ $a, v, s$, thời gian dừng và quãng đường phanh.",
+          "keyIdea": "Dùng $v(t)=\\int a(t)\\,\\mathrm{d}t$ với $v(0)=15$ và $s(t)=\\int v(t)\\,\\mathrm{d}t$ với $s(0)=0$.",
+          "steps": [
+            "Kiểm tra quan hệ đạo hàm $a(t)=v'(t)=s''(t)$.",
+            "Tìm $v(t)=-3t+15$, giải $v(t)=0 \\Rightarrow t=5$ s.",
+            "Tính $s(5) = -\\dfrac{3}{2}\\cdot 25 + 75 = 37{,}5$ m."
+          ],
+          "conclusion": "Đáp án: a) Sai, b) Đúng, c) Sai, d) Đúng."
+        },
+        "statements": [
+          {
+            "key": "a",
+            "content": "$v(t) = a'(t)$.",
+            "answer": false
+          },
+          {
+            "key": "b",
+            "content": "$a(t) = s''(t)$.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "content": "Tính từ lúc phanh xe, sau $4$ giây thì xe dừng hẳn.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "content": "Quãng đường xe đi được tính từ lúc phanh xe đến khi dừng hẳn nằm trong khoảng từ $35$ mét đến $40$ mét.",
+            "answer": true
+          }
+        ]
+      }
+    ],
+    "tra-loi-ngan": []
+  }
+}

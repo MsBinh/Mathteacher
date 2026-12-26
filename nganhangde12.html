@@ -257,8 +257,14 @@ function isApprovedGrade10(exam) {
     Number(exam.grade) === 10 && Number(exam.version) === 1 &&
     exam.file === "JSON_03DE_TOAN10_HKI_2026/" + exam.id + ".json";
 }
+// Đề luyện Vectơ độc lập; không thuộc kho 12A1 hoặc kiểm tra online.
+const APPROVED_VECTOR_12 = "LATEX12_KTTX12_LAN101_VECTO";
+function isApprovedVector12(exam) {
+  return exam.id === APPROVED_VECTOR_12 && Number(exam.grade) === 12 && Number(exam.version) === 1 &&
+    exam.file === "JSON_LATEX12_VECTO/" + APPROVED_VECTOR_12 + "_v1_verified.json";
+}
 function isApprovedBankExam(exam) {
-  return isVerified12A1(exam) || isApprovedGrade11(exam) || isApprovedGrade10(exam);
+  return isVerified12A1(exam) || isApprovedGrade11(exam) || isApprovedGrade10(exam) || isApprovedVector12(exam);
 }
 function approvedBankOrder(a,b) {
   if (isApprovedGrade10(a) && isApprovedGrade10(b)) return a.id.localeCompare(b.id);
@@ -267,6 +273,8 @@ function approvedBankOrder(a,b) {
   if (isApprovedGrade11(a) && isApprovedGrade11(b)) return a.id.localeCompare(b.id);
   if (isApprovedGrade11(a)) return -1;
   if (isApprovedGrade11(b)) return 1;
+  if (isApprovedVector12(a)) return isApprovedVector12(b) ? 0 : 1;
+  if (isApprovedVector12(b)) return -1;
   return window.NtbExam12A1.catalogOrder(a,b);
 }
 
@@ -451,7 +459,7 @@ async function initBank() {
     const data = validateCatalog(await fetchBankJson(CATALOG_URL));
     fullExamList = data.exams.filter(isApprovedBankExam).sort(approvedBankOrder);
     examGroups = data.groups.filter(g => fullExamList.some(e => e.group === g.name));
-    const expected = window.NtbExam12A1.releases.length + APPROVED_GRADE11.size + APPROVED_GRADE10.size;
+    const expected = window.NtbExam12A1.releases.length + APPROVED_GRADE11.size + APPROVED_GRADE10.size + 1;
     catalogStatus = fullExamList.length === expected ? "" : "Chỉ tìm thấy " + fullExamList.length + "/" + expected + " đề trong danh mục.";
   } catch (e) {
     catalogStatus = "Không tải được danh mục đề: " + e.message;
@@ -845,7 +853,7 @@ function makeLmsQuestionRows(questions) {
     const id = "q" + (i + 1);
     const stem = q.text || q.content;
     const images = (Array.isArray(q.image) ? q.image : [q.image])
-      .filter(p => typeof p === "string" && /^data\/im\/DE(?:0[1-9]|1[0-9]|20)_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png$/.test(p))
+      .filter(p => typeof p === "string" && /^data\/im\/(?:DE(?:0[1-9]|1[0-9]|20)_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])|LATEX12_KTTX12_LAN101_VECTO_C(?:0[1-9]|1[0-9]|2[0-2]))\.png$/.test(p))
       .map(p => "[Hình: " + p + "]");
     const text = [stem, ...images].join("\n");
     const skill = typeof q.skill === "string" ? q.skill : "";
@@ -901,16 +909,17 @@ function sendToQuizSlide() {
     const rawText = q.text || q.content || ("Câu " + (i + 1));
     const content = rawText + questionImageMarkup(q, rawText, true);
     const explanation = q.solution || q.explanation || "";
+    const points = isApprovedVector12(currentExam) ? {points: q.type === "true_false" ? 1 : q.type === "short_answer" ? 0.5 : 0.25} : {};
     if (q.type === "true_false" && Array.isArray(q.statements)) {
-      return { id: q.id || ("q" + (i + 1)), type: "true_false", content, statements: q.statements, explanation, presentation:q.presentation };
+      return { id: q.id || ("q" + (i + 1)), type: "true_false", content, statements: q.statements, explanation, presentation:q.presentation, ...points };
     }
     if (q.type === "short_answer") {
-      return { id: q.id || ("q" + (i + 1)), type: "short_answer", content, answer: String(q.correct ?? q.answer ?? ""), explanation, presentation:q.presentation };
+      return { id: q.id || ("q" + (i + 1)), type: "short_answer", content, answer: String(q.correct ?? q.answer ?? ""), explanation, presentation:q.presentation, ...points };
     }
     const opts = Array.isArray(q.options)
       ? q.options.map((o, oi) => ({ key: o.key || String.fromCharCode(65 + oi), content: o.content || String(o) }))
       : Object.entries(q.options || {}).map(([k, v]) => ({ key: k, content: String(v) }));
-    return { id: q.id || ("q" + (i + 1)), type: "single", content, options: opts, answer: String(q.correct ?? q.answer ?? "A").toUpperCase(), explanation, presentation:q.presentation };
+    return { id: q.id || ("q" + (i + 1)), type: "single", content, options: opts, answer: String(q.correct ?? q.answer ?? "A").toUpperCase(), explanation, presentation:q.presentation, ...points };
   });
   const examObj = { id: "custom_" + Date.now(), title: currentExam.name, subject: "Toán", questions: qs };
   localStorage.setItem("quizslide_exam_" + examObj.id, JSON.stringify(examObj));

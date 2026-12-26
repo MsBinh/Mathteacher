@@ -809,12 +809,12 @@ function esc(s) { return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;"
 function renderLmsQuestionText(value) {
   const raw = String(value ?? "");
   const tableOpen = "<table border='1' style='border-collapse:collapse;text-align:center;width:100%'>";
-  const imagePath = /\[Hình:\s*data\/im\/(DE(?:0[1-9]|1[0-9]|20)_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png)\]/;
+  const imagePath = /\[Hình:\s*data\/im\/((?:DE(?:0[1-9]|1[0-9]|20)_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])|LATEX12_KTTX12_LAN101_VECTO_C(?:0[1-9]|1[0-9]|2[0-2]))\.png)\]/;
   if (!raw.includes(tableOpen) && !imagePath.test(raw)) return esc(raw).replace(/\n/g, "<br>");
 
-  // Recognize only the format of bank statistics tables or a local 12A1 image.
+  // Recognize only the format of bank statistics tables or a local approved bank image.
   // Escape everything else, including table cell text and unrecognized tags.
-  const tokens = /(<table border='1' style='border-collapse:collapse;text-align:center;width:100%'>[\s\S]*?<\/table>)|(<br>)|\[Hình:\s*data\/im\/(DE(?:0[1-9]|1[0-9]|20)_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])\.png)\]/g;
+  const tokens = /(<table border='1' style='border-collapse:collapse;text-align:center;width:100%'>[\s\S]*?<\/table>)|(<br>)|\[Hình:\s*data\/im\/((?:DE(?:0[1-9]|1[0-9]|20)_A1_HK1_12_C(?:[1-9]|1[0-9]|2[0-2])|LATEX12_KTTX12_LAN101_VECTO_C(?:0[1-9]|1[0-9]|2[0-2]))\.png)\]/g;
   let html = "", last = 0;
   for (const m of raw.matchAll(tokens)) {
     html += esc(raw.slice(last, m.index)).replace(/\n/g, "<br>");
