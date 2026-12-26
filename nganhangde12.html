@@ -965,6 +965,15 @@ function imageMarkup(value, forExport = false) {
 }
 
 function questionImageMarkup(q, text, forExport = false) {
+  // Keep approved Vecto illustrations available even during intermittent asset downloads.
+  // Only the fixed bank entry may use a vetted inline PNG; other formats remain URL-only.
+  if (currentExam && isApprovedVector12(currentExam) &&
+      typeof q.image === "string" && /^data\/im\/LATEX12_KTTX12_LAN101_VECTO_C(?:0[1-9]|1[0-9]|2[0-2])\.png$/.test(q.image) &&
+      typeof q.imageData === "string" && q.imageData.length < 150000 &&
+      /^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$/.test(q.imageData)) {
+    return '<img src="'+esc(q.imageData)+'" alt="Hình minh họa" style="max-width:100%;height:auto;display:block;margin:8px auto;">';
+  }
+
   const values = Array.isArray(q.image) ? q.image : [q.image];
   return values.filter(v => typeof v === "string" && v.trim()
     && !String(text || "").includes(v.trim().split("/").pop()))
