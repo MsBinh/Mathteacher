@@ -57,6 +57,7 @@
   </style>
 
 <link rel="stylesheet" href="../assets/desktop-study.css?v=20261225" media="screen and (min-width: 1024px)">
+  <link rel="stylesheet" href="css/teaching.css?v=20261226" />
 </head>
 
 <body>
@@ -165,7 +166,7 @@
 
   <script src="../exam-publisher/config.js"></script>
   <script src="../exam-publisher/client.js"></script>
-  <script src="../js/core/exam-12a1.js?release=20261216-hki-pv03-v2"></script>
+  <script src="../js/core/exam-12a1.js?release=20261226-teaching"></script>
   <script type="module">
     /* ---------------------------------------------------------
        IMPORT — KHỚP CHÍNH XÁC VỚI CÁC NAMED EXPORT TRONG config.js
@@ -174,9 +175,9 @@
                          getParam, DEBUG, log
        --------------------------------------------------------- */
     import { DEFAULTS, getParam } from './js/config.js';
-    import { loadExam }           from './js/data-loader.js?release=20261222-chuyen-de';
-    import { SlideEngine }        from './js/slide-engine.js';
-    import { bindInput }          from './js/input-handler.js';
+    import { loadExam }           from './js/data-loader.js?release=20261226-teaching';
+    import { SlideEngine }        from './js/slide-engine.js?release=20261226-teaching';
+    import { bindInput }          from './js/input-handler.js?release=20261226-teaching';
     import { submitResult, flushPendingResults } from './js/firebase-sync.js';
 
     /* ---------- 1. Đọc tham số URL ---------- */
@@ -253,6 +254,8 @@
         dom.btnPrev.disabled = snapshot.isFirst;
         dom.btnNext.disabled = snapshot.isLast;
         dom.btnSolution.classList.toggle('is-active', snapshot.solutionVisible);
+        dom.btnSolution.textContent = snapshot.solutionVisible ? '↩ Xem đề' : '💡 Lời giải';
+        dom.btnSolution.setAttribute('aria-pressed', String(snapshot.solutionVisible));
       }
     });
 
@@ -264,6 +267,7 @@
       if (localPractice) dom.btnSubmit.textContent = "Chấm thử";
       dom.loading.hidden = true;
       dom.app.hidden = false;
+      engine.requestFit();
     } catch (err) {
       console.error('[Bootstrap] Không tải được đề thi:', err);
       const errorMessage = document.createElement('p');
@@ -379,6 +383,25 @@
       onSubmitRequested: handleSubmit
     });
 
+    /* Click a diagram to inspect its original size without losing the slide. */
+    const zoomDialog = document.createElement('dialog');
+    zoomDialog.className = 'qs-image-dialog';
+    const closeImage = document.createElement('button');
+    closeImage.type = 'button';
+    closeImage.className = 'btn btn--ghost';
+    closeImage.textContent = 'Đóng hình';
+    const largeImage = document.createElement('img');
+    zoomDialog.append(closeImage, largeImage);
+    document.body.append(zoomDialog);
+    closeImage.addEventListener('click', () => zoomDialog.close());
+    zoomDialog.addEventListener('click', e => { if (e.target === zoomDialog) zoomDialog.close(); });
+    dom.stage.addEventListener('click', e => {
+      const img = e.target.closest('img');
+      if (!img || !img.closest('.slide.is-active') || !img.currentSrc) return;
+      largeImage.src = img.currentSrc;
+      largeImage.alt = img.alt || 'Hình minh họa';
+      zoomDialog.showModal();
+    });
     /* ---------- 9. Gửi lại bài làm tồn đọng ---------- */
     if (!localPractice) flushPendingResults().then(function (n) {
       if (n > 0) showToast('📤 Đã đồng bộ ' + n + ' bài làm tồn đọng.', 'success');
@@ -389,7 +412,8 @@
       // Zoom A-/A+
       let zoomPct = parseInt(localStorage.getItem('qs_stage_zoom') || '100', 10);
       function applyZoom() {
-        dom.stage.style.fontSize = zoomPct + '%';
+        dom.stage.dataset.zoom = String(zoomPct);
+        engine.requestFit();
         localStorage.setItem('qs_stage_zoom', String(zoomPct));
       }
       applyZoom();

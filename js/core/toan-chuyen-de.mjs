@@ -62,7 +62,7 @@ export function makeQuiz(topic,key){
   return {
     id:'chuyende-'+topic.id+'--'+key, title:topic.title+' · '+sections.find(x=>x[0]===key)[1], subject:'Toán',grade:topic.grade,
     questions:topic.sections[key].map(x=>{
-      const base={id:x.id,type:types[key],content:escLines(x.content)+(x.image?'<br><img src="'+escape(resolveImage(x.image))+'" alt="'+escape(x.imageAlt)+'" style="max-width:100%;max-height:55vh;object-fit:contain">':''),explanation:escLines(x.solution||'')};
+      const base={id:x.id,type:types[key],content:escLines(x.content)+(x.image?'<br><img src="'+escape(resolveImage(x.image))+'" alt="'+escape(x.imageAlt)+'" style="max-width:100%;max-height:55vh;object-fit:contain">':''),explanation:escLines(x.solution||''),presentation:x.presentation};
       if(key==='trac-nghiem')return {...base,options:x.options.map(o=>({key:o.key,content:escLines(o.content)})),answer:x.answer};
       if(key==='dung-sai')return {...base,statements:x.statements.map(o=>({key:o.key,content:escLines(o.content),answer:o.answer}))};
       return {...base,answer:x.answer,acceptableAnswers:x.acceptableAnswers||[]};
@@ -76,3 +76,4 @@ export async function loadTopicQuiz(id){
   if(!entry)err('Chuyên đề chưa công bố hoặc không tồn tại.');
   return makeQuiz(await loadTopic(entry),k.section);
 }
+
