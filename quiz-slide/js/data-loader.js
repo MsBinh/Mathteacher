@@ -46,7 +46,7 @@ export async function loadExam(examId, version) {
    ========================================================================= */
 async function fetchRawExam(examId) {
   if (String(examId).startsWith('chuyende-')) {
-    const { loadTopicQuiz } = await import('../../js/core/toan-chuyen-de.mjs?v=20261226');
+    const { loadTopicQuiz } = await import('../../js/core/toan-chuyen-de.mjs?v=20261226-nh1');
     return loadTopicQuiz(String(examId));
   }
   if (String(examId).startsWith('pub-')) {

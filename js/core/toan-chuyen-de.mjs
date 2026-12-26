@@ -6,6 +6,8 @@ const types = {'trac-nghiem':'single','dung-sai':'true_false','tra-loi-ngan':'sh
 const slug=/^[a-z0-9]{1,48}(?:-[a-z0-9]{1,48}){0,8}$/;
 const imageRx=/^img\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp)$/i;
 const root=new URL('../../data/toan-chuyen-de/',import.meta.url);
+// One revision per page load avoids stale directory/quiz data immediately after deployment.
+const dataRevision=String(Date.now());
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const txt=(x,n=20000)=>typeof x==='string'&&x.trim().length>0&&x.length<=n;
 const keyMatch=(xs,count,keyRx)=>Array.isArray(xs)&&xs.length===count&&new Set(xs.map(x=>x?.key)).size===count&&xs.every(x=>obj(x)&&keyRx.test(x.key||'')&&txt(x.content));
@@ -40,7 +42,9 @@ export function parseTopic(raw,entry){
   return {...entry,source:raw.source,sections:out};
 }
 async function request(name){
-  const response=await fetch(new URL(name,root),{cache:'no-cache',credentials:'same-origin'});
+  const url=new URL(name,root);
+  url.searchParams.set('v',dataRevision);
+  const response=await fetch(url,{cache:'no-store',credentials:'same-origin'});
   if(!response.ok)err('Không tải được dữ liệu.');
   return response.json();
 }

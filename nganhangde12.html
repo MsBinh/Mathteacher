@@ -935,6 +935,7 @@ function imageURLs(value) {
   function add(p, base) {
     try {
       const u = new URL(p, base);
+      if (u.origin === new URL(BANK_BASE).origin && /^LATEX12_KTTX12_LAN101_VECTO_C(?:0[1-9]|1[0-9]|2[0-2])\.png$/.test(u.pathname.split('/').pop())) u.searchParams.set('v','8afdef0');
       if (["http:", "https:"].includes(u.protocol) && !urls.includes(u.href)) urls.push(u.href);
     } catch (_) {}
   }
