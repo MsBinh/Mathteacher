@@ -263,8 +263,14 @@ function isApprovedVector12(exam) {
   return exam.id === APPROVED_VECTOR_12 && Number(exam.grade) === 12 && Number(exam.version) === 1 &&
     exam.file === "JSON_LATEX12_VECTO/" + APPROVED_VECTOR_12 + "_v1_verified.json";
 }
+// Đề kiểm tra đã đối chiếu hướng dẫn chấm Sở; chỉ tự luyện và trình chiếu.
+const APPROVED_VL1204 = "VL1204_HKI2026_TOAN12";
+function isApprovedVL1204(exam) {
+  return exam?.id === APPROVED_VL1204 && Number(exam.grade) === 12 && String(exam.version) === "2.1" &&
+    exam.file === "JSON_VL1204_HKI_2026/" + APPROVED_VL1204 + "_v2_1.json";
+}
 function isApprovedBankExam(exam) {
-  return isVerified12A1(exam) || isApprovedGrade11(exam) || isApprovedGrade10(exam) || isApprovedVector12(exam);
+  return isVerified12A1(exam) || isApprovedGrade11(exam) || isApprovedGrade10(exam) || isApprovedVector12(exam) || isApprovedVL1204(exam);
 }
 function approvedBankOrder(a,b) {
   if (isApprovedGrade10(a) && isApprovedGrade10(b)) return a.id.localeCompare(b.id);
@@ -273,6 +279,8 @@ function approvedBankOrder(a,b) {
   if (isApprovedGrade11(a) && isApprovedGrade11(b)) return a.id.localeCompare(b.id);
   if (isApprovedGrade11(a)) return -1;
   if (isApprovedGrade11(b)) return 1;
+  if (isApprovedVL1204(a)) return isApprovedVL1204(b) ? 0 : -1;
+  if (isApprovedVL1204(b)) return 1;
   if (isApprovedVector12(a)) return isApprovedVector12(b) ? 0 : 1;
   if (isApprovedVector12(b)) return -1;
   return window.NtbExam12A1.catalogOrder(a,b);
@@ -459,7 +467,7 @@ async function initBank() {
     const data = validateCatalog(await fetchBankJson(CATALOG_URL));
     fullExamList = data.exams.filter(isApprovedBankExam).sort(approvedBankOrder);
     examGroups = data.groups.filter(g => fullExamList.some(e => e.group === g.name));
-    const expected = window.NtbExam12A1.releases.length + APPROVED_GRADE11.size + APPROVED_GRADE10.size + 1;
+    const expected = window.NtbExam12A1.releases.length + APPROVED_GRADE11.size + APPROVED_GRADE10.size + 2;
     catalogStatus = fullExamList.length === expected ? "" : "Chỉ tìm thấy " + fullExamList.length + "/" + expected + " đề trong danh mục.";
   } catch (e) {
     catalogStatus = "Không tải được danh mục đề: " + e.message;
@@ -711,7 +719,7 @@ function renderExamView() {
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
         <button class="btn btn-ok btn-sm" onclick="gradePractice()">✅ Chấm thử</button>
         <button class="btn btn-sm" onclick="toggleSolutions()">💡 Hiện/Ẩn lời giải</button>
-        ${currentExam.published ? '' : '<button class="btn btn-primary btn-sm" onclick="copyLmsJson()">📋 Chép JSON sang LMS</button>'}
+        ${currentExam.published || isApprovedVL1204(currentExam) ? '' : '<button class="btn btn-primary btn-sm" onclick="copyLmsJson()">📋 Chép JSON sang LMS</button>'}
         ${isVerified12A1(currentExam) ? '<a class="btn btn-sm" href="lms.html?examId='+encodeURIComponent(currentExam.id)+'&amp;version=1">Mở bản luyện trong Bài giảng · v1</a>' : ''}
         <button class="btn btn-warn btn-sm" onclick="sendToQuizSlide()">🎞️ Chiếu bằng QuizSlide</button>
         <button class="btn btn-sm" onclick="window.print()">🖨️ In / Lưu PDF</button>
@@ -804,6 +812,7 @@ function gradePractice() {
   let correctCount = 0;
   let earned=0, max=0;
   const published=currentExam?.published;
+  const officialPractice=isApprovedVL1204(currentExam);
   currentQuestions.forEach((q, idx) => {
     const qid = q.id || ("q_" + idx);
     const card = document.getElementById("qcard_" + qid);
@@ -833,12 +842,25 @@ function gradePractice() {
       const sel = document.querySelector(`input[name="${CSS.escape("r-"+qid)}"]:checked`);
       ok = !!(sel && sel.value.toUpperCase() === String(q.correct ?? q.answer ?? "").toUpperCase());
     }
+    if (officialPractice) {
+      if (q.type === "true_false") {
+        const n = q.statements.filter((st, si) => {
+          const sel = document.querySelector(`input[name="${CSS.escape("tf-"+qid+"-"+si)}"]:checked`);
+          return sel && String(sel.value) === String(st.answer);
+        }).length;
+        earned += [0,0.1,0.25,0.5,1][n];
+        max += 1;
+      } else {
+        const points = q.type === "short_answer" ? 0.5 : 0.25;
+        earned += ok ? points : 0; max += points;
+      }
+    }
     if (ok) correctCount++;
     card.classList.remove("correct", "wrong");
     card.classList.add(ok ? "correct" : "wrong");
   });
   document.body.classList.add("show-solutions");
-  if(published){toast("Kết quả tự luyện: "+Number(earned.toFixed(2))+" / "+Number(max.toFixed(2))+" điểm");return;}
+  if(published || officialPractice){toast("Kết quả tự luyện: "+Number(earned.toFixed(2))+" / "+Number(max.toFixed(2))+" điểm");return;}
   const score = currentQuestions.length ? ((correctCount / currentQuestions.length) * 10).toFixed(2) : "0.00";
   toast(`Kết quả tự luyện: ${correctCount}/${currentQuestions.length} câu đúng (${score}/10 điểm)`);
 }
@@ -909,7 +931,7 @@ function sendToQuizSlide() {
     const rawText = q.text || q.content || ("Câu " + (i + 1));
     const content = rawText + questionImageMarkup(q, rawText, true);
     const explanation = q.solution || q.explanation || "";
-    const points = isApprovedVector12(currentExam) ? {points: q.type === "true_false" ? 1 : q.type === "short_answer" ? 0.5 : 0.25} : {};
+    const points = (isApprovedVector12(currentExam) || isApprovedVL1204(currentExam)) ? {points: q.type === "true_false" ? 1 : q.type === "short_answer" ? 0.5 : 0.25} : {};
     if (q.type === "true_false" && Array.isArray(q.statements)) {
       return { id: q.id || ("q" + (i + 1)), type: "true_false", content, statements: q.statements, explanation, presentation:q.presentation, ...points };
     }
