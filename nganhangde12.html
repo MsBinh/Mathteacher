@@ -996,6 +996,14 @@ function questionImageMarkup(q, text, forExport = false) {
     return '<img src="'+esc(q.imageData)+'" alt="Hình minh họa" style="max-width:100%;height:auto;display:block;margin:8px auto;">';
   }
 
+  // Approved exam only: use identical bundled TikZ PNGs when per-image CDN downloads lag.
+  if (isApprovedVL1204(currentExam) && typeof q.image === "string" &&
+      /^JSON_VL1204_HKI_2026\/img\/(?:I01|I02|I09|I11|I12|II03|II04|III04|III05)\.png$/.test(q.image) &&
+      typeof q.imageData === "string" && q.imageData.length < 150000 &&
+      /^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$/.test(q.imageData)) {
+    return '<img src="'+esc(q.imageData)+'" data-source="'+esc(q.image)+'" alt="Hình minh họa" style="max-width:100%;height:auto;display:block;margin:8px auto;">';
+  }
+
   const values = Array.isArray(q.image) ? q.image : [q.image];
   return values.filter(v => typeof v === "string" && v.trim()
     && !String(text || "").includes(v.trim().split("/").pop()))
