@@ -19,8 +19,8 @@ test('approved entry, 22 questions, 34 slots, 17 existing diagrams, no leaked so
  let stemImages=0,solutionImages=0;
  for (const q of data.questions) {
   assert.ok(q.text&&q.solution&&q.presentation.keyIdea&&q.presentation.steps.length);
-  if(q.image){stemImages++;assert.ok(existsSync(new URL('JSONDL/'+q.image,root)));assert.ok(!q.image.includes('bbt-'))}
-  for(const m of q.solution.matchAll(/src="([^"]+)"/g)){solutionImages++;assert.ok(existsSync(new URL(m[1].slice(1),root)))}
+  if(q.image){stemImages++;assert.ok(existsSync(new URL('JSONDL/'+q.image,root)));assert.ok(!q.image.includes('bbt-'));assert.deepEqual(Buffer.from(q.imageData.split(',')[1],'base64'),readFileSync(new URL('JSONDL/'+q.image,root)))}
+  for(const m of q.solution.matchAll(/src="(data:image\/png;base64,[^"]+)" data-source="([^"]+)"/g)){solutionImages++;assert.deepEqual(Buffer.from(m[1].split(',')[1],'base64'),readFileSync(new URL(m[2].slice(1),root)))}
  }
  assert.equal(stemImages,9);assert.equal(solutionImages,8);
  assert.match(data.questions[21].text,/mã 1202/);
