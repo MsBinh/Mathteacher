@@ -2563,35 +2563,101 @@ ul{list-style:none;}
     window.addEventListener("scroll", onScrollNav, { passive: true });
     onScrollNav();
 
+    var navGroups = Array.from(navMenu.querySelectorAll("details.nav-group"));
+    var desktopHover = window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)");
+    var leaveTimers = new Map();
+
+    function cancelLeave(group) {
+        if (leaveTimers.has(group)) {
+            window.clearTimeout(leaveTimers.get(group));
+            leaveTimers.delete(group);
+        }
+    }
+
+    function closeGroups(except) {
+        navGroups.forEach(function (group) {
+            if (group !== except) {
+                cancelLeave(group);
+                group.open = false;
+            }
+        });
+    }
+
     function closeMenu() {
+        closeGroups();
         navMenu.classList.remove("open");
         burger.classList.remove("open");
         burger.setAttribute("aria-expanded", "false");
         document.body.style.overflow = "";
     }
 
+    navGroups.forEach(function (group) {
+        // Native details remain keyboard- and touch-operable. Only mouse hover
+        // gets the short leave delay, so a finger can enter the submenu.
+        group.addEventListener("toggle", function () {
+            if (group.open) closeGroups(group);
+            else cancelLeave(group);
+        });
+        group.addEventListener("pointerenter", function (e) {
+            if (e.pointerType === "mouse") cancelLeave(group);
+        });
+        group.addEventListener("pointerleave", function (e) {
+            if (e.pointerType !== "mouse" || !desktopHover.matches || !group.open) return;
+            cancelLeave(group);
+            leaveTimers.set(group, window.setTimeout(function () {
+                group.open = false;
+                leaveTimers.delete(group);
+            }, 180));
+        });
+    });
+
     burger.addEventListener("click", function () {
-        var isOpen = navMenu.classList.toggle("open");
-        burger.classList.toggle("open", isOpen);
-        burger.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        document.body.style.overflow = isOpen ? "hidden" : "";
+        if (navMenu.classList.contains("open")) {
+            closeMenu();
+            return;
+        }
+        navMenu.classList.add("open");
+        burger.classList.add("open");
+        burger.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
     });
 
     navMenu.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", closeMenu);
     });
 
-    window.addEventListener("resize", function () {
-        if (window.innerWidth > 900) {
-            closeMenu();
-        }
+    // Close on an outside tap/click or keyboard focus moving away.
+    document.addEventListener("pointerdown", function (e) {
+        var group = e.target.closest && e.target.closest("details.nav-group");
+        if (!group || !navMenu.contains(group)) closeGroups();
+        if (navMenu.classList.contains("open") &&
+            (e.target === navMenu || (!navMenu.contains(e.target) && !burger.contains(e.target)))) closeMenu();
+    }, true);
+
+    document.addEventListener("focusin", function (e) {
+        var group = e.target.closest && e.target.closest("details.nav-group");
+        if (!group || !navMenu.contains(group)) closeGroups();
+        if (navMenu.classList.contains("open") &&
+            !navMenu.contains(e.target) && !burger.contains(e.target)) closeMenu();
     });
+
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 900) closeMenu();
+    });
+    window.addEventListener("blur", closeMenu);
+    window.addEventListener("pagehide", closeMenu);
+    window.addEventListener("pageshow", closeMenu);
 
     document.addEventListener("keydown", function (e) {
         if (e.key !== "Escape") return;
         var openGroup = navMenu.querySelector("details[open]");
-        if (openGroup) { openGroup.open = false; openGroup.querySelector("summary").focus(); }
-        else if (navMenu.classList.contains("open")) { closeMenu(); burger.focus(); }
+        if (openGroup) {
+            openGroup.open = false;
+            openGroup.querySelector("summary").focus();
+        } else if (navMenu.classList.contains("open")) {
+            closeMenu();
+            burger.focus();
+        }
     });
 
     /* --------------------------------------------------------

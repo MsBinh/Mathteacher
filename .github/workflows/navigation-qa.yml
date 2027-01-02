@@ -1,0 +1,16 @@
+name: Navigation menu QA
+on:
+  pull_request:
+    paths: ['index.html', 'tests/navigation-qa.cjs', '.github/workflows/navigation-qa.yml']
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --no-save playwright@1.55.0
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/navigation-qa.cjs
