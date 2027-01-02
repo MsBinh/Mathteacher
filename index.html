@@ -2637,7 +2637,6 @@ ul{list-style:none;}
     document.addEventListener("focusin", function (e) {
         var group = e.target.closest && e.target.closest("details.nav-group");
         if (!group || !navMenu.contains(group)) closeGroups();
-        else closeGroups(group);
         if (navMenu.classList.contains("open") &&
             !navMenu.contains(e.target) && !burger.contains(e.target)) closeMenu();
     });
